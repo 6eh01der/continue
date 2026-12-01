@@ -2,21 +2,21 @@
   "name": "continue",
   "icon": "media/icon.png",
   "author": "Continue Dev, Inc",
-  "version": "1.3.40",
+  "version": "1.3.41",
   "repository": {
     "type": "git",
-    "url": "https://github.com/continuedev/continue"
+    "url": "https://github.com/6eh01der/continue"
   },
   "extensionKind": [
     "ui",
     "workspace"
   ],
   "bugs": {
-    "url": "https://github.com/continuedev/continue/issues",
+    "url": "https://github.com/6eh01der/continue/issues",
     "email": "nate@continue.dev"
   },
   "homepage": "https://continue.dev",
-  "qna": "https://github.com/continuedev/continue/issues/new/choose",
+  "qna": "https://github.com/6eh01der/continue/issues/new/choose",
   "license": "Apache-2.0",
   "displayName": "Continue - open-source AI code agent",
   "pricing": "Free",
@@ -544,6 +544,31 @@
           "command": "continue.focusEdit",
           "group": "Continue",
           "when": "!editorReadonly"
+        },
+        {
+          "command": "continue.writeCommentsForCode",
+          "group": "Continue",
+          "when": "editorHasSelection && !editorReadonly"
+        },
+        {
+          "command": "continue.writeDocstringForCode",
+          "group": "Continue",
+          "when": "editorHasSelection && !editorReadonly"
+        },
+        {
+          "command": "continue.fixCode",
+          "group": "Continue",
+          "when": "editorHasSelection && !editorReadonly"
+        },
+        {
+          "command": "continue.optimizeCode",
+          "group": "Continue",
+          "when": "editorHasSelection && !editorReadonly"
+        },
+        {
+          "command": "continue.fixGrammar",
+          "group": "Continue",
+          "when": "editorHasSelection && editorLangId == 'markdown' && !editorReadonly"
         }
       ],
       "explorer/context": [
