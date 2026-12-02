@@ -137,6 +137,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "zAI",
   "tensorix",
   "saladcloud",
+  "denizenblu",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
