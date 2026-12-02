@@ -445,7 +445,6 @@ class IntelliJIDE(
                 command.setWorkDirectory(project.basePath)
                 val results = ExecUtil.execAndGetOutput(command).stdout
                 val files = results.lineSequence()
-                    .map { it.trim() }
                     .filter { it.isNotEmpty() }
                     .toList()
 
