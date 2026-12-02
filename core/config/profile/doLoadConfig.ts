@@ -20,14 +20,15 @@ import { stringifyMcpPrompt } from "../../commands/slash/mcpSlashCommand";
 import { convertRuleBlockToSlashCommand } from "../../commands/slash/ruleBlockSlashCommand";
 import { MCPManagerSingleton } from "../../context/mcp/MCPManagerSingleton";
 import MCPContextProvider from "../../context/providers/MCPContextProvider";
+import { guideSlashCommand } from "../../promptFiles/guidePrompt";
 import { initSlashCommand } from "../../promptFiles/initPrompt";
 import { getConfigDependentToolDefinitions } from "../../tools";
 import { encodeMCPToolUri } from "../../tools/callTool";
 import { getMCPToolName } from "../../tools/mcpToolName";
 import { GlobalContext } from "../../util/GlobalContext";
+import { IdeInfoService } from "../../util/IdeInfoService";
 import { getConfigJsonPath, getConfigYamlPath } from "../../util/paths";
 import { localPathOrUriToPath } from "../../util/pathToUri";
-import { IdeInfoService } from "../../util/IdeInfoService";
 import { TTS } from "../../util/tts";
 import { getWorkspaceContinueRuleDotFiles } from "../getWorkspaceContinueRuleDotFiles";
 import { loadContinueConfigFromJson } from "../load";
@@ -169,7 +170,14 @@ export default async function doLoadConfig(options: {
     }
   }
 
-  newConfig.slashCommands.push(initSlashCommand);
+  const slashCommands = (newConfig.slashCommands ??= []);
+  for (const builtInCommand of [initSlashCommand, guideSlashCommand]) {
+    if (
+      !slashCommands.some((command) => command.name === builtInCommand.name)
+    ) {
+      slashCommands.push(builtInCommand);
+    }
+  }
 
   // Show deprecation warnings for providers
   const globalContext = new GlobalContext();
