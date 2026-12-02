@@ -245,8 +245,7 @@ export {
   getAnthropicMediaTypeFromDataUrl,
 } from "./apis/AnthropicUtils.js";
 
-export { OPENROUTER_HEADERS, OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
+export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { ORCAROUTER_HEADERS } from "./apis/OrcaRouter.js";
 export { isResponsesModel } from "./apis/openaiResponses.js";
-export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { extractBase64FromDataUrl, parseDataUrl } from "./util/url.js";

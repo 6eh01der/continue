@@ -345,16 +345,9 @@ export class ConfigHandler {
       return;
     }
 
-    if (profile.profileDescription.profileType === "local") {
-      const configFile =
-        element?.sourceFile ??
-        profile.profileDescription.uri ??
-        getConfigYamlPath();
-      await this.ide.openFile(configFile);
-    } else {
-      const env = await getControlPlaneEnv(this.ide.getIdeSettings());
-      await this.ide.openUrl(`${env.APP_URL}${openProfileId}`);
-    }
+    getConfigYamlPath();
+    const configFile = element?.sourceFile ?? profile.profileDescription.uri;
+    await this.ide.openFile(configFile);
   }
 
   // Ancient method of adding custom providers through vs code
