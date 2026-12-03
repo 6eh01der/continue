@@ -32,11 +32,10 @@ object UriUtils {
         return try {
             URI(uriStr)
         } catch (e: Exception) {
-            // Handle unencoded file URIs (e.g. spaces in path from VirtualFile.toUriOrNull())
+            // Handle unencoded file URIs (e.g. spaces or brackets in path from VirtualFile.toUriOrNull())
             if (uriStr.startsWith("file:///")) {
                 val path = uriStr.removePrefix("file://")
-                val file = File(path)
-                file.toURI()
+                URI("file", "", path, null)
             } else {
                 throw Exception("Invalid URI: $uri ${e.message}")
             }

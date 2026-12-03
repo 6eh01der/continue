@@ -1,6 +1,6 @@
 {
   "name": "@continuedev/cli",
-  "version": "0.0.0-dev",
+  "version": "0.0.1-dev",
   "description": "Continue CLI",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
