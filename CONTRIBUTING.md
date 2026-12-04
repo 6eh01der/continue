@@ -62,6 +62,8 @@ an enhancement are:
   - If not, [create an issue](https://github.com/6eh01der/continue/issues)
   - Please describe the enhancement in as much detail as you can, and why it would be useful
 
+- Join the [GitHub Discussions](https://github.com/6eh01der/continue/discussions) and tell us about your idea
+
 ## 📖 Updating / Improving Documentation
 
 Work in progress.
