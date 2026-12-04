@@ -24,7 +24,7 @@ perform, sublicense, and distribute Your Contributions and derivative works.
 
 ## 3. Patent License
 
-You grant **Continue Dev, Inc.** and all recipients of the Project a perpetual,
+You grant all recipients of the Project a perpetual,
 worldwide, non‑exclusive, royalty‑free, irrevocable (except as below) patent
 license to make, have made, use, sell, offer to sell, import, and otherwise
 transfer Your Contributions alone or in combination with the Project.

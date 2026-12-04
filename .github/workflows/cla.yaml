@@ -14,7 +14,7 @@ permissions:
 jobs:
   CLAAssistant:
     runs-on: ubuntu-latest
-    # Only run this workflow on the main repository (continuedev/continue)
+    # Only run this workflow on the main repository (6eh01der/continue)
     if: github.repository == 'continuedev/continue'
     steps:
       - name: "CLA Assistant"
@@ -24,8 +24,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           path-to-signatures: "signatures/version1/cla.json"
-          path-to-document: "https://github.com/continuedev/continue/blob/main/CLA.md"
+          path-to-document: "https://github.com/6eh01der/continue/blob/main/CLA.md"
           branch: cla-signatures
           # Bots and CLAs signed outside of GitHub
-          allowlist: dependabot[bot],fbricon,panyamkeerthana,Jazzcort,owtaylor,halfline,agent@continue.dev,action@github.com,continue[bot],snyk-bot,noreply@continue.dev,google-labs-jules[bot]
+          allowlist: 6eh01der
           signed-commit-message: "CLA signed in $pullRequestNo"
