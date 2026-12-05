@@ -25,25 +25,25 @@
 
 ## VS Code Agent
 
-[Agent](https://continue.readthedocs.io/ide-extensions/agent/quick-start) to work on development tasks together with AI
+[Agent](https://continue.readthedocs.io/en/latest/ide-extensions/agent/quick-start) to work on development tasks together with AI
 
 ![agent](docs/images/agent.gif)
 
 ## VS Code Chat
 
-[Chat](https://continue.readthedocs.io/ide-extensions/chat/quick-start) to ask general questions and clarify code sections
+[Chat](https://continue.readthedocs.io/en/latest/ide-extensions/chat/quick-start) to ask general questions and clarify code sections
 
 ![chat](docs/images/chat.gif)
 
 ## VS Code Edit
 
-[Edit](https://continue.readthedocs.io/ide-extensions/edit/quick-start) to modify a code section without leaving your current file
+[Edit](https://continue.readthedocs.io/en/latest/ide-extensions/edit/quick-start) to modify a code section without leaving your current file
 
 ![edit](docs/images/edit.gif)
 
 ## VS Code Autocomplete
 
-[Autocomplete](https://continue.readthedocs.io/ide-extensions/autocomplete/quick-start) to receive inline code suggestions as you type
+[Autocomplete](https://continue.readthedocs.io/en/latest/ide-extensions/autocomplete/quick-start) to receive inline code suggestions as you type
 
 ![autocomplete](docs/images/autocomplete.gif)
 

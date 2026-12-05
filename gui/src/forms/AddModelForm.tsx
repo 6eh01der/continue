@@ -26,9 +26,9 @@ interface AddModelFormProps {
 }
 
 const MODEL_PROVIDERS_URL =
-  "https://continue.readthedocs.io/customize/model-providers";
+  "https://continue.readthedocs.io/en/latest/customize/model-providers";
 const CODESTRAL_URL = "https://console.mistral.ai/codestral";
-const CONTINUE_SETUP_URL = "https://continue.readthedocs.io/setup/overview";
+const CONTINUE_SETUP_URL = "https://continue.readthedocs.io/en/latest/setup/overview";
 
 export function AddModelForm({ onDone }: AddModelFormProps) {
   const [selectedProvider, setSelectedProvider] = useState<ProviderInfo>(

@@ -91,7 +91,7 @@ export function IndexingSettingsSection() {
             <div className="mt-1 text-xs">
               Learn how to{" "}
               <a
-                href="https://continue.readthedocs.io/guides/codebase-documentation-awareness"
+                href="https://continue.readthedocs.io/en/latest/guides/codebase-documentation-awareness"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-inherit underline hover:brightness-125"

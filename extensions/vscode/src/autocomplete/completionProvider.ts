@@ -52,7 +52,7 @@ export class ContinueCompletionProvider
       if (val === "Documentation") {
         vscode.env.openExternal(
           vscode.Uri.parse(
-            "https://continue.readthedocs.io/features/tab-autocomplete",
+            "https://continue.readthedocs.io/en/latest/features/tab-autocomplete",
           ),
         );
       }

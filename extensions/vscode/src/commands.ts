@@ -687,7 +687,7 @@ const getCommandsMap: (
         .then(async (selection) => {
           if (selection === "Read the docs") {
             await vscode.env.openExternal(
-              vscode.Uri.parse("https://continue.readthedocs.io/yaml-migration"),
+              vscode.Uri.parse("https://continue.readthedocs.io/en/latest/yaml-migration"),
             );
           }
         });

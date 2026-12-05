@@ -1442,7 +1442,7 @@ export class Core {
         //     .then((userSelection) => {
         //       if (userSelection === toastOption) {
         //         void this.ide.openUrl(
-        //           "https://continue.readthedocs.io/customize/model-roles/embeddings",
+        //           "https://continue.readthedocs.io/en/latest/customize/model-roles/embeddings",
         //         );
         //       }
         //     });

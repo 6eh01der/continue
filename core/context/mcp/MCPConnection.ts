@@ -182,7 +182,7 @@ class MCPConnection {
       this.errors.push(
         `${this.options.name} MCP Server has unresolved secrets: ${unrendered.join(", ")}.
 For personal use you can set the secret in the hub at https://continue.dev/settings/secrets.
-Org-level secrets can only be used for MCP by Background Agents (https://continue.readthedocs.io/hub/agents/overview) when \"Include in Env\" is enabled.`,
+Org-level secrets can only be used for MCP by Background Agents (https://continue.readthedocs.io/en/latest/hub/agents/overview) when \"Include in Env\" is enabled.`,
       );
     }
 

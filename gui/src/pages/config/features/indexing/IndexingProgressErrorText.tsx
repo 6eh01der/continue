@@ -34,11 +34,11 @@ function IndexingProgressErrorText({ update }: IndexingProgressErrorTextProps) {
           Add an Embeddings model to enable codebase indexing. See the docs for
           examples:
           <a
-            href="https://continue.readthedocs.io/walkthroughs/codebase-embeddings#embeddings-providers"
+            href="https://continue.readthedocs.io/en/latest/walkthroughs/codebase-embeddings#embeddings-providers"
             target="_blank"
             className="cursor-pointer text-inherit underline hover:text-inherit"
           >
-            https://continue.readthedocs.io/walkthroughs/codebase-embeddings#embeddings-providers
+            https://continue.readthedocs.io/en/latest/walkthroughs/codebase-embeddings#embeddings-providers
           </a>
         </span>
       </div>

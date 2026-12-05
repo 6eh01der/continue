@@ -2,14 +2,14 @@ import { IDE } from "..";
 import { joinPathsToUri } from "../util/uri";
 
 const DEFAULT_ASSISTANT_FILE = `# This is an example configuration file
-# To learn more, see the full config.yaml reference: https://continue.readthedocs.io/reference
+# To learn more, see the full config.yaml reference: https://continue.readthedocs.io/en/latest/reference
 
 name: Example Config
 version: 1.0.0
 schema: v1
 
 # Define which models can be used
-# https://continue.readthedocs.io/customization/models
+# https://continue.readthedocs.io/en/latest/customization/models
 models:
   - name: my gpt-5
     provider: openai

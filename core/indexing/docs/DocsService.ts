@@ -750,7 +750,7 @@ export default class DocsService {
       void this.ide.showToast(
         "error",
         "Set up an embeddings model to use the @docs context provider. See: " +
-          "https://continue.readthedocs.io/customize/model-roles/embeddings",
+          "https://continue.readthedocs.io/en/latest/customize/model-roles/embeddings",
       );
       return [];
     }

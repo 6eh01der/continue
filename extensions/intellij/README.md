@@ -15,23 +15,23 @@
 
 **[Source-controlled AI checks, enforceable in CI](https://continue.readthedocs.io)**
 
-> **Note:** The JetBrains plugin is now community-maintained. We strongly recommend using the [Continue CLI](https://continue.readthedocs.io/cli/quickstart) instead. It works in any environment, it's where our active development is happening, and it's a better experience than we can reliably provide through the plugin right now. Run `cn` in your terminal alongside your IDE and you get the same agent capabilities, the same model access, and the same configuration, without depending on a plugin framework we can't give the attention it deserves.
+> **Note:** The JetBrains plugin is now community-maintained. We strongly recommend using the [Continue CLI](https://continue.readthedocs.io/en/latest/cli/quickstart) instead. It works in any environment, it's where our active development is happening, and it's a better experience than we can reliably provide through the plugin right now. Run `cn` in your terminal alongside your IDE and you get the same agent capabilities, the same model access, and the same configuration, without depending on a plugin framework we can't give the attention it deserves.
 
 ## JetBrains Agent
 
-[Agent](https://continue.readthedocs.io/ide-extensions/agent/quick-start) to work on development tasks together with AI
+[Agent](https://continue.readthedocs.io/en/latest/ide-extensions/agent/quick-start) to work on development tasks together with AI
 
 ## JetBrains Chat
 
-[Chat](https://continue.readthedocs.io/ide-extensions/chat/quick-start) to ask general questions and clarify code sections
+[Chat](https://continue.readthedocs.io/en/latest/ide-extensions/chat/quick-start) to ask general questions and clarify code sections
 
 ## JetBrains Edit
 
-[Edit](https://continue.readthedocs.io/ide-extensions/edit/quick-start) to modify a code section without leaving your current file
+[Edit](https://continue.readthedocs.io/en/latest/ide-extensions/edit/quick-start) to modify a code section without leaving your current file
 
 ## JetBrains Autocomplete
 
-[Autocomplete](https://continue.readthedocs.io/ide-extensions/autocomplete/quick-start) to receive inline code suggestions as you type
+[Autocomplete](https://continue.readthedocs.io/en/latest/ide-extensions/autocomplete/quick-start) to receive inline code suggestions as you type
 
 </div>
 
