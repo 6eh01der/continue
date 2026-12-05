@@ -4,30 +4,30 @@ import { homedir } from "os";
 import { fileURLToPath } from "url";
 
 import {
-  decodeSecretLocation,
-  getTemplateVariables,
+    decodeSecretLocation,
+    getTemplateVariables,
 } from "@continuedev/config-yaml";
 import {
-  SSEClientTransport,
-  SseError,
+    SSEClientTransport,
+    SseError,
 } from "@modelcontextprotocol/sdk/client/sse.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { WebSocketClientTransport } from "@modelcontextprotocol/sdk/client/websocket.js";
 import { Agent as HttpsAgent } from "https";
 import {
-  IDE,
-  InternalMcpOptions,
-  InternalSseMcpOptions,
-  InternalStdioMcpOptions,
-  InternalStreamableHttpMcpOptions,
-  InternalWebsocketMcpOptions,
-  MCPConnectionStatus,
-  MCPPrompt,
-  MCPResource,
-  MCPResourceTemplate,
-  MCPServerStatus,
-  MCPTool,
+    IDE,
+    InternalMcpOptions,
+    InternalSseMcpOptions,
+    InternalStdioMcpOptions,
+    InternalStreamableHttpMcpOptions,
+    InternalWebsocketMcpOptions,
+    MCPConnectionStatus,
+    MCPPrompt,
+    MCPResource,
+    MCPResourceTemplate,
+    MCPServerStatus,
+    MCPTool,
 } from "../..";
 import { resolveRelativePathInDir } from "../../util/ideUtils";
 import { getEnvPathFromUserShell } from "../../util/shellPath";
@@ -182,7 +182,7 @@ class MCPConnection {
       this.errors.push(
         `${this.options.name} MCP Server has unresolved secrets: ${unrendered.join(", ")}.
 For personal use you can set the secret in the hub at https://continue.dev/settings/secrets.
-Org-level secrets can only be used for MCP by Background Agents (https://docs.continue.dev/hub/agents/overview) when \"Include in Env\" is enabled.`,
+Org-level secrets can only be used for MCP by Background Agents (https://continue.readthedocs.io/hub/agents/overview) when \"Include in Env\" is enabled.`,
       );
     }
 

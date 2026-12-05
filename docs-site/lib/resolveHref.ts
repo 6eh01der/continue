@@ -1,7 +1,7 @@
 /**
  * Resolve internal paths for the standalone docs app.
  *
- * On the docs subdomain, /docs/X becomes /X (we're already on docs.continue.dev).
+ * On the docs subdomain, /docs/X becomes /X (we're already on continue.readthedocs.io).
  * Cross-app links get absolute URLs.
  */
 export function resolveHref(path: string): string {

@@ -7,17 +7,17 @@ import { logger } from "../util/logger.js";
 
 import { BaseService, ServiceWithDependencies } from "./BaseService.js";
 import {
-  constructHttpTransport,
-  constructSseTransport,
-  constructStdioTransport,
+    constructHttpTransport,
+    constructSseTransport,
+    constructStdioTransport,
 } from "./mcpTransports.js";
 import { isAuthError } from "./mcpUtils.js";
 import { serviceContainer } from "./ServiceContainer.js";
 import {
-  MCPConnectionInfo,
-  MCPServerConfig,
-  MCPServiceState,
-  SERVICE_NAMES,
+    MCPConnectionInfo,
+    MCPServerConfig,
+    MCPServiceState,
+    SERVICE_NAMES,
 } from "./types.js";
 
 interface ServerConnection extends MCPConnectionInfo {
@@ -259,7 +259,7 @@ export class MCPService
       if (unrendered.length > 0) {
         const message = `${serverConfig.name} MCP Server has unresolved secrets: ${unrendered.join(", ")}
 For personal use you can set the secret in the hub at https://continue.dev/settings/secrets or pass it to the CLI environment.
-Org-level secrets can only be used for MCP by Background Agents (https://docs.continue.dev/hub/agents/overview) when \"Include in Env\" is enabled for the secret.`;
+Org-level secrets can only be used for MCP by Background Agents (https://continue.readthedocs.io/hub/agents/overview) when \"Include in Env\" is enabled for the secret.`;
         if (this.isHeadless) {
           throw new Error(message);
         } else {

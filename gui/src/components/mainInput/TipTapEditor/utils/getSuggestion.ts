@@ -1,8 +1,8 @@
 import { Editor, ReactRenderer } from "@tiptap/react";
 import {
-  ContextProviderDescription,
-  ContextSubmenuItem,
-  ContextSubmenuItemWithProvider,
+    ContextProviderDescription,
+    ContextSubmenuItem,
+    ContextSubmenuItemWithProvider,
 } from "core";
 import { MutableRefObject } from "react";
 import tippy from "tippy.js";
@@ -169,7 +169,7 @@ export function getContextProviderDropdownOptions(
         action: () => {
           ideMessenger.post(
             "openUrl",
-            "https://docs.continue.dev/customization/context-providers#built-in-context-providers",
+            "https://continue.readthedocs.io/customization/context-providers#built-in-context-providers",
           );
         },
         description: "",
