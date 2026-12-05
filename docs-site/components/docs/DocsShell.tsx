@@ -1,19 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
-import { useTheme } from "next-themes";
 import { type NavGroup, type NavItem, type NavTab } from "@/config/docsNav";
-import { TableOfContents } from "./TableOfContents";
-import { DocsSearch } from "./DocsSearch";
-import { resolveHref } from "@/lib/resolveHref";
 import { withBasePath } from "@/lib/basePath";
 import type { Heading } from "@/lib/docs";
-
+import { resolveHref } from "@/lib/resolveHref";
+import {
+  BookOpen,
+  ChevronDown,
+  Code,
+  Compass,
+  Menu,
+  Moon,
+  Rocket,
+  Sliders,
+  Star,
+  Sun,
+  Terminal,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { useTheme } from "next-themes";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { DocsSearch } from "./DocsSearch";
+import { TableOfContents } from "./TableOfContents";
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
 /* ------------------------------------------------------------------ */
+
+const ICON_MAP: Record<string, LucideIcon> = {
+  rocket: Rocket,
+  star: Star,
+  sliders: Sliders,
+  code: Code,
+  compass: Compass,
+  "book-open": BookOpen,
+  terminal: Terminal,
+};
+
+function GroupIcon({ name }: { name?: string }) {
+  if (!name) return null;
+  const Icon = ICON_MAP[name];
+  if (!Icon) return null;
+  return <Icon className="h-3.5 w-3.5 flex-shrink-0" />;
+}
 
 function containsSlug(group: NavGroup, slug: string): boolean {
   return group.pages.some((item) => {
@@ -107,25 +137,26 @@ function SidebarGroup({
 
   // Top-level groups are static section headers (always open, not toggleable)
   if (depth === 0) {
-    return (
-      <div>
-        <div className="py-2 text-[11px] font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
-          {group.group}
-        </div>
-        <div className="space-y-0.5">
-          {group.pages.map((item, i) => (
-            <SidebarItem
-              key={i}
-              item={item}
-              currentSlug={currentSlug}
-              titleMap={titleMap}
-              resolve={resolve}
-              depth={depth + 1}
-            />
-          ))}
-        </div>
+  return (
+    <div>
+      <div className="flex items-center gap-1.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-black/50 dark:text-white/50">
+        <GroupIcon name={group.icon} />
+        <span>{group.group}</span>
       </div>
-    );
+      <div className="space-y-0.5">
+        {group.pages.map((item, i) => (
+          <SidebarItem
+            key={i}
+            item={item}
+            currentSlug={currentSlug}
+            titleMap={titleMap}
+            resolve={resolve}
+            depth={depth + 1}
+          />
+        ))}
+      </div>
+    </div>
+  );
   }
 
   return (
@@ -134,7 +165,10 @@ function SidebarGroup({
         onClick={() => setOpen(!open)}
         className="-mx-2.5 flex w-full items-center justify-between px-2.5 py-1.5 text-[13px] text-black/45 hover:text-black/70 dark:text-white/45 dark:hover:text-white/70"
       >
-        <span>{group.group}</span>
+        <span className="flex items-center gap-2">
+          <GroupIcon name={group.icon} />
+          <span>{group.group}</span>
+        </span>
         <ChevronDown
           className={`h-3.5 w-3.5 text-black/30 transition-transform dark:text-white/30 ${
             open ? "rotate-0" : "-rotate-90"
