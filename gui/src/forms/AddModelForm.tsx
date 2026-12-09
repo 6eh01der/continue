@@ -1,6 +1,6 @@
 import {
-  ArrowPathIcon,
-  ArrowTopRightOnSquareIcon,
+    ArrowPathIcon,
+    ArrowTopRightOnSquareIcon,
 } from "@heroicons/react/24/outline";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -12,13 +12,13 @@ import { useAuth } from "../context/Auth";
 import { IdeMessengerContext } from "../context/IdeMessenger";
 import { completionParamsInputs } from "../pages/AddNewModel/configs/completionParamsInputs";
 import {
-  fetchProviderModels,
-  initializeDynamicModels,
+    fetchProviderModels,
+    initializeDynamicModels,
 } from "../pages/AddNewModel/configs/fetchProviderModels";
 import { DisplayInfo, ModelPackage } from "../pages/AddNewModel/configs/models";
 import {
-  ProviderInfo,
-  providers,
+    ProviderInfo,
+    providers,
 } from "../pages/AddNewModel/configs/providers";
 
 interface AddModelFormProps {
@@ -26,9 +26,9 @@ interface AddModelFormProps {
 }
 
 const MODEL_PROVIDERS_URL =
-  "https://docs.continue.dev/customize/model-providers";
+  "https://continue.readthedocs.io/en/latest/customize/model-providers";
 const CODESTRAL_URL = "https://console.mistral.ai/codestral";
-const CONTINUE_SETUP_URL = "https://docs.continue.dev/setup/overview";
+const CONTINUE_SETUP_URL = "https://continue.readthedocs.io/en/latest/setup/overview";
 
 export function AddModelForm({ onDone }: AddModelFormProps) {
   const [selectedProvider, setSelectedProvider] = useState<ProviderInfo>(

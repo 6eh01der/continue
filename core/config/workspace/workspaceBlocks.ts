@@ -1,9 +1,9 @@
 import {
-  BlockType,
-  ConfigYaml,
-  createPromptMarkdown,
-  createRuleMarkdown,
-  sanitizeRuleName,
+    BlockType,
+    ConfigYaml,
+    createPromptMarkdown,
+    createRuleMarkdown,
+    sanitizeRuleName,
 } from "@continuedev/config-yaml";
 import * as YAML from "yaml";
 import { IDE } from "../..";
@@ -56,7 +56,7 @@ function getContentsForNewBlock(blockType: BlockType): ConfigYaml {
       configYaml.docs = [
         {
           name: "New docs",
-          startUrl: "https://docs.continue.dev",
+          startUrl: "https://continue.readthedocs.io",
         },
       ];
       break;

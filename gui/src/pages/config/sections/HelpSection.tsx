@@ -1,9 +1,9 @@
 import {
-  DocumentArrowUpIcon,
-  LinkIcon,
-  NumberedListIcon,
-  PaintBrushIcon,
-  TableCellsIcon,
+    DocumentArrowUpIcon,
+    LinkIcon,
+    NumberedListIcon,
+    PaintBrushIcon,
+    TableCellsIcon,
 } from "@heroicons/react/24/outline";
 import { useContext, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
@@ -184,7 +184,7 @@ export function HelpSection() {
                 description="Learn how to configure and use Continue"
                 icon={LinkIcon}
                 onClick={() =>
-                  ideMessenger.post("openUrl", "https://docs.continue.dev/")
+                  ideMessenger.post("openUrl", "https://continue.readthedocs.io/en/latest/")
                 }
               />
             </div>

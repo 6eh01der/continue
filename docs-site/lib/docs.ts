@@ -1,7 +1,7 @@
-import fs from "fs";
-import path from "path";
-import matter from "gray-matter";
 import { type NavItem, type NavTab } from "@/config/docsNav";
+import fs from "fs";
+import matter from "gray-matter";
+import path from "path";
 
 const DOCS_DIR = process.env.DOCS_DIR || path.resolve(process.cwd(), "../docs");
 
@@ -40,7 +40,7 @@ export const docsRedirects: Map<string, string> = loadDocsRedirects();
 // Whitelist of allowed external redirect domains for security
 const ALLOWED_REDIRECT_DOMAINS = [
   "continue.dev",
-  "docs.continue.dev",
+  "continue.readthedocs.io",
   "www.continue.dev",
   "changelog.continue.dev",
 ];

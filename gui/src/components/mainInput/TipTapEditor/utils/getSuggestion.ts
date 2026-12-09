@@ -169,7 +169,7 @@ export function getContextProviderDropdownOptions(
         action: () => {
           ideMessenger.post(
             "openUrl",
-            "https://docs.continue.dev/customization/context-providers#built-in-context-providers",
+            "https://continue.readthedocs.io/en/latest/customize/deep-dives/custom-providers",
           );
         },
         description: "",

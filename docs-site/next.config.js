@@ -1,16 +1,18 @@
 /** @type {import('next').NextConfig} */
 
-// Served at the root of the custom domain docs.continue.dev (via GitHub Pages),
+// Served at the root of the custom domain continue.readthedocs.io (via GitHub Pages),
 // so there is no base path. (public/CNAME sets the custom domain.)
-const basePath = "";
+
+const rtdLang = process.env.READTHEDOCS_LANGUAGE || "en";
+const rtdVersion = process.env.READTHEDOCS_VERSION || "latest";
+const basePath =
+  process.env.READTHEDOCS === "True" ? `/${rtdLang}/${rtdVersion}` : "";
 
 const nextConfig = {
   output: "export",
+  trailingSlash: true,
   basePath,
   assetPrefix: basePath || undefined,
-  // Expose the base path to client/runtime code so raw string asset paths
-  // (search index fetch, <img> src, etc.) can be prefixed manually — Next only
-  // applies basePath automatically to <Link>, next/image and /_next assets.
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
@@ -23,3 +25,4 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
+

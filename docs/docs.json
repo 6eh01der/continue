@@ -7,6 +7,9 @@
     "light": "#ffffff",
     "dark": "#000000"
   },
+  "icons": {
+    "library": "lucide"
+  },
   "favicon": "/favicon.png",
   "navigation": {
     "tabs": [
@@ -15,7 +18,7 @@
         "groups": [
           {
             "group": "Getting Started",
-            "icon": "rocket-launch",
+            "icon": "rocket",
             "pages": [
               "ide-extensions/install",
               "ide-extensions/quick-start",
@@ -216,7 +219,7 @@
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg",
-    "href": "https://docs.continue.dev"
+    "href": "https://continue.readthedocs.io"
   },
   "background": {
     "color": {

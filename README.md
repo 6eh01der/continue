@@ -5,7 +5,7 @@
 <div align="center">
 
 <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" /></a>
-<a href="https://docs.continue.dev"><img src="https://img.shields.io/badge/Docs-docs.continue.dev-blue" /></a>
+<a href="https://continue.readthedocs.io"><img src="https://img.shields.io/badge/Docs-continue.readthedocs.io-blue" /></a>
 <a href="https://github.com/6eh01der/continue/releases"><img src="https://img.shields.io/badge/Changelog-GitHub_Releases-blue" /></a>
 
 </div>
@@ -22,7 +22,7 @@ Continue is a coding agent available as a [CLI](#cli), [VS Code extension](#vs-c
 
 ## Documentation
 
-To learn how to configure Continue, how it works, and how to customize it, check out the [Continue Docs](https://docs.continue.dev).
+To learn how to configure Continue, how it works, and how to customize it, check out the [Continue Docs](https://continue.readthedocs.io).
 
 ### VS Code
 

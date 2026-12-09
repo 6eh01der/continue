@@ -18,7 +18,7 @@ export async function retrieveContextItemsFromEmbeddings(
   //   void extras.ide.showToast(
   //     "warning",
   //     "Set up an embeddings model to use this feature. Visit the docs to learn more: " +
-  //       "https://docs.continue.dev/customize/model-roles/embeddings",
+  //       "https://continue.readthedocs.io/en/latest/customize/model-roles/embeddings",
   //   );
   //   return [];
   // }
