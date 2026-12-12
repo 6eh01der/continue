@@ -48,6 +48,7 @@ import MockLLM from "./Mock";
 import Moonshot from "./Moonshot";
 import Msty from "./Msty";
 import NCompass from "./NCompass";
+import NanoGPT from "./NanoGPT";
 import Nebius from "./Nebius";
 import Nous from "./Nous";
 import Novita from "./Novita";
@@ -131,6 +132,7 @@ export const LLMClasses = [
   TestLLM,
   Cerebras,
   Asksage,
+  NanoGPT,
   Nebius,
   Nous,
   Venice,
