@@ -116,6 +116,7 @@
                       "customize/model-providers/more/deepinfra",
                       "customize/model-providers/more/denizenblu",
                       "customize/model-providers/more/groq",
+                      "customize/model-providers/more/inferock",
                       "customize/model-providers/more/llamacpp",
                       "customize/model-providers/more/llamastack",
                       "customize/model-providers/more/mimo",

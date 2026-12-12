@@ -63,6 +63,7 @@ export const modelDescriptionSchema = z.object({
     "scaleway",
     "watsonx",
     "minimax",
+    "inferock",
   ]),
   model: z.string(),
   apiKey: z.string().optional(),

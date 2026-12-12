@@ -243,7 +243,8 @@
             "venice",
             "inception",
             "tars",
-            "outrcore"
+            "outrcore",
+            "inferock"
           ],
           "markdownEnumDescriptions": [
             "### OpenAI\nUse gpt-4, gpt-3.5-turbo, or any other OpenAI model. See [here](https://openai.com/product#made-for-developers) to obtain an API key.\n\n> [Reference](https://continue.readthedocs.io/en/latest/reference/Model%20Providers/openai)",
@@ -303,7 +304,8 @@
             "### Venice\n Venice.AI is a privacy-focused generative AI platform, allowing users to interact with open-source LLMs without storing any private user data.\nHosted models support the OpenAI API standard, providing seamless integration for users seeking privacy and flexibility.\nTo get started with the Venice API, either purchase a pro account, stake $VVV for daily inference allotments, or fund your account with USD.\nVisit the [API settings page](https://venice.ai/settings/api) or learn more at the [Venice API documentation](https://venice.ai/api).",
             "### Inception\n Inception Labs offer a new generation of diffusion-based LLMs.\nVisit the [API settings page](https://platform.inceptionlabs.ai/) or learn more at the [Inception docs](https://platform.inceptionlabs.ai/docs).",
             "### TARS\nTARS is an OpenAI-compatible proxy router. To get started, obtain an API key and configure the provider in your config.json.",
-            "### OutrCore\nOutrCore Cloud provides OpenAI-compatible inference with Strict Zero Data Retention (`X-OutrCore-ZDR: strict`) and prompt caching.\nTo get started, obtain an API key or claim a $5 GitHub free trial at [outrcore.com/cloud](https://outrcore.com/cloud).\n> [Models](https://api.outrcore.com/v1/models)"
+            "### OutrCore\nOutrCore Cloud provides OpenAI-compatible inference with Strict Zero Data Retention (`X-OutrCore-ZDR: strict`) and prompt caching.\nTo get started, obtain an API key or claim a $5 GitHub free trial at [outrcore.com/cloud](https://outrcore.com/cloud).\n> [Models](https://api.outrcore.com/v1/models)",
+            "### Inferock\nInferock Serve featuring Dane, a hybrid frontier-class reasoning model with a 1M context window and tool calling. Copy your API key and Gateway base URL from Settings -> Inferock keys at [inferock.ai](https://inferock.ai/docs/dane/)."
           ],
           "type": "string"
         },
