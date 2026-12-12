@@ -36,6 +36,7 @@ import LlamaStack from "./LlamaStack.js";
 import NCompass from "./NCompass.js";
 import Nebius from "./Nebius.js";
 import OVHcloud from "./OVHcloud.js";
+import Tokenless from "./Tokenless.js";
 
 // Base OpenAI tests
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -476,4 +477,9 @@ createOpenAISubclassTests(OutrCore, {
 createOpenAISubclassTests(AmdTokenLab, {
   providerName: "amd-tokenlab",
   defaultApiBase: "https://api.tokenlab.amd.com/v1/",
+});
+
+createOpenAISubclassTests(Tokenless, {
+  providerName: "tokenless",
+  defaultApiBase: "https://api.tokenless.store/api/v1/",
 });
