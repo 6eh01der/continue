@@ -74,6 +74,7 @@ import Vllm from "./Vllm";
 import Voyage from "./Voyage";
 import WatsonX from "./WatsonX";
 import xAI from "./xAI";
+import XiuAI from "./XiuAI";
 import zAI from "./zAI";
 export const LLMClasses = [
   Anthropic,
@@ -135,6 +136,7 @@ export const LLMClasses = [
   SaladCloud,
   FuturMix,
   OutrCore,
+  XiuAI,
   Scaleway,
   Relace,
   Inception,

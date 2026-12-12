@@ -77,6 +77,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "outrcore",
   "tensorix",
   "saladcloud",
+  "xiuai",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -140,6 +141,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "tensorix",
   "saladcloud",
   "denizenblu",
+  "xiuai",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
@@ -266,6 +268,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "outrcore",
   "tensorix",
   "saladcloud",
+  "xiuai",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {
@@ -546,5 +549,6 @@ export {
   llmCanGenerateInParallel,
   modelSupportsImages,
   modelSupportsNextEdit,
-  modelSupportsReasoning,
+  modelSupportsReasoning
 };
+

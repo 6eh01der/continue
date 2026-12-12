@@ -62,6 +62,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("scaleway"),
     z.literal("tensorix"),
     z.literal("saladcloud"),
+    z.literal("xiuai"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),

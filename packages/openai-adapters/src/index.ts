@@ -181,6 +181,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://ai.salad.cloud/v1/", config);
     case "outrcore":
       return openAICompatible("https://api.outrcore.com/v1/", config);
+    case "xiuai":
+      return openAICompatible("https://router-api.xiu.ai/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":
