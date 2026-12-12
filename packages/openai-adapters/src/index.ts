@@ -179,6 +179,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.tensorix.ai/v1/", config);
     case "saladcloud":
       return openAICompatible("https://ai.salad.cloud/v1/", config);
+    case "outrcore":
+      return openAICompatible("https://api.outrcore.com/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":
@@ -222,7 +224,7 @@ export {
   type Completion,
   type CompletionCreateParams,
   type CompletionCreateParamsNonStreaming,
-  type CompletionCreateParamsStreaming,
+  type CompletionCreateParamsStreaming
 } from "openai/resources/index";
 
 // export
@@ -235,17 +237,18 @@ export type {
   AskSageTool,
   AskSageToolCall,
   AskSageToolChoice,
-  LLMConfig,
+  LLMConfig
 } from "./types.js";
 
 export {
   addCacheControlToLastTwoUserMessages,
   getAnthropicErrorMessage,
   getAnthropicHeaders,
-  getAnthropicMediaTypeFromDataUrl,
+  getAnthropicMediaTypeFromDataUrl
 } from "./apis/AnthropicUtils.js";
 
 export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { ORCAROUTER_HEADERS } from "./apis/OrcaRouter.js";
 export { isResponsesModel } from "./apis/openaiResponses.js";
 export { extractBase64FromDataUrl, parseDataUrl } from "./util/url.js";
+

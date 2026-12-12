@@ -54,6 +54,7 @@ import Ollama from "./Ollama";
 import OpenAI from "./OpenAI";
 import OpenRouter from "./OpenRouter";
 import OrcaRouter from "./OrcaRouter";
+import OutrCore from "./OutrCore";
 import OVHcloud from "./OVHcloud";
 import { Relace } from "./Relace";
 import Replicate from "./Replicate";
@@ -133,6 +134,7 @@ export const LLMClasses = [
   Tensorix,
   SaladCloud,
   FuturMix,
+  OutrCore,
   Scaleway,
   Relace,
   Inception,
