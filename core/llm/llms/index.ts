@@ -20,6 +20,7 @@ import ClawRouter from "./ClawRouter";
 import Cloudflare from "./Cloudflare";
 import Cohere from "./Cohere";
 import CometAPI from "./CometAPI";
+import CrowLLM from "./CrowLLM";
 import DeepInfra from "./DeepInfra";
 import Deepseek from "./Deepseek";
 import DenizenBlu from "./DenizenBlu";
@@ -86,6 +87,7 @@ export const LLMClasses = [
   Anthropic,
   Cohere,
   CometAPI,
+  CrowLLM,
   FunctionNetwork,
   Gemini,
   Llamafile,

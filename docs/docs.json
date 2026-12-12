@@ -112,6 +112,7 @@
                       "customize/model-providers/more/asksage",
                       "customize/model-providers/more/clawrouter",
                       "customize/model-providers/more/rapidrouter",
+                      "customize/model-providers/more/crowllm",
                       "customize/model-providers/more/deepseek",
                       "customize/model-providers/more/deepinfra",
                       "customize/model-providers/more/denizenblu",
