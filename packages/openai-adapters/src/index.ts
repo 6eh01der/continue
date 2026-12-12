@@ -183,6 +183,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.outrcore.com/v1/", config);
     case "xiuai":
       return openAICompatible("https://router-api.xiu.ai/v1/", config);
+    case "uncensoredlabs":
+      return openAICompatible("https://uncensoredlabs.dev/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

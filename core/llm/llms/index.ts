@@ -68,6 +68,7 @@ import Tensorix from "./Tensorix";
 import TestLLM from "./Test";
 import TextGenWebUI from "./TextGenWebUI";
 import Together from "./Together";
+import UncensoredLabs from "./UncensoredLabs";
 import Venice from "./Venice";
 import VertexAI from "./VertexAI";
 import Vllm from "./Vllm";
@@ -137,6 +138,7 @@ export const LLMClasses = [
   FuturMix,
   OutrCore,
   XiuAI,
+  UncensoredLabs,
   Scaleway,
   Relace,
   Inception,
