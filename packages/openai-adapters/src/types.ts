@@ -64,6 +64,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("saladcloud"),
     z.literal("xiuai"),
     z.literal("uncensoredlabs"),
+    z.literal("amd-tokenlab"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),
