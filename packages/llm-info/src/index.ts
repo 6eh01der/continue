@@ -9,6 +9,7 @@ import { Inception } from "./providers/inception.js";
 import { Inferock } from "./providers/inferock.js";
 import { MiniMax } from "./providers/minimax.js";
 import { Mistral } from "./providers/mistral.js";
+import { Mixlayer } from "./providers/mixlayer.js";
 import { Ollama } from "./providers/ollama.js";
 import { OpenAi } from "./providers/openai.js";
 import { Vllm } from "./providers/vllm.js";
@@ -33,6 +34,7 @@ export const allModelProviders: ModelProvider[] = [
   Inferock,
   MiniMax,
   AmdTokenLab,
+  Mixlayer,
   xAI,
   zAI,
 ];

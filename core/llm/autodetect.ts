@@ -75,6 +75,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "xAI",
   "minimax",
   "inferock",
+  "mixlayer",
   "groq",
   "gemini",
   "docker",
@@ -167,6 +168,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "hopbase",
   "gisoo",
   "synap",
+  "mixlayer",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
@@ -189,6 +191,10 @@ const MODEL_SUPPORTS_IMAGES: RegExp[] = [
   /qwen(.*)vl/,
   /qwen3\.6-35b-a3b/,
   /minicpm-v/,
+  /qwen\/qwen3\.8-27b$/,
+  /qwen\/qwen3\.6-35b-a3b$/,
+  /qwen\/qwen3\.5-9b$/,
+  /qwen\/qwen3\.5-4b-free$/,
   /mistral-small/,
   /mistral-medium/,
 ];
@@ -294,6 +300,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "minimax",
   "outrcore",
   "inferock",
+  "mixlayer",
   "tensorix",
   "saladcloud",
   "xiuai",

@@ -14,6 +14,7 @@ import Kindo from "./Kindo.js";
 import LMStudio from "./LMStudio.js";
 import Mimo from "./Mimo.js";
 import Mistral from "./Mistral.js";
+import Mixlayer from "./Mixlayer.js";
 import Moonshot from "./Moonshot.js";
 import Novita from "./Novita.js";
 import Nvidia from "./Nvidia.js";
@@ -310,6 +311,11 @@ createOpenAISubclassTests(Mistral, {
 createOpenAISubclassTests(Mimo, {
   providerName: "mimo",
   defaultApiBase: "https://api.xiaomimimo.com/v1/",
+});
+
+createOpenAISubclassTests(Mixlayer, {
+  providerName: "mixlayer",
+  defaultApiBase: "https://mixlayer.ai/v1/",
 });
 
 createOpenAISubclassTests(LMStudio, {
