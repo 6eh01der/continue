@@ -26,6 +26,7 @@ import DeepInfra from "./DeepInfra";
 import Deepseek from "./Deepseek";
 import DenizenBlu from "./DenizenBlu";
 import Docker from "./Docker";
+import Fantastico from "./Fantastico";
 import Fireworks from "./Fireworks";
 import Flowise from "./Flowise";
 import FunctionNetwork from "./FunctionNetwork";
@@ -120,6 +121,7 @@ export const LLMClasses = [
   DeepInfra,
   Flowise,
   Groq,
+  Fantastico,
   Fireworks,
   NCompass,
   Cloudflare,

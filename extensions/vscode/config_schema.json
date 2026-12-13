@@ -250,7 +250,8 @@
             "inception",
             "tars",
             "outrcore",
-            "inferock"
+            "inferock",
+            "fantastico"
           ],
           "markdownEnumDescriptions": [
             "### OpenAI\nUse gpt-4, gpt-3.5-turbo, or any other OpenAI model. See [here](https://openai.com/product#made-for-developers) to obtain an API key.\n\n> [Reference](https://continue.readthedocs.io/en/latest/reference/Model%20Providers/openai)",
@@ -316,7 +317,8 @@
             "### Inception\n Inception Labs offer a new generation of diffusion-based LLMs.\nVisit the [API settings page](https://platform.inceptionlabs.ai/) or learn more at the [Inception docs](https://platform.inceptionlabs.ai/docs).",
             "### TARS\nTARS is an OpenAI-compatible proxy router. To get started, obtain an API key and configure the provider in your config.json.",
             "### OutrCore\nOutrCore Cloud provides OpenAI-compatible inference with Strict Zero Data Retention (`X-OutrCore-ZDR: strict`) and prompt caching.\nTo get started, obtain an API key or claim a $5 GitHub free trial at [outrcore.com/cloud](https://outrcore.com/cloud).\n> [Models](https://api.outrcore.com/v1/models)",
-            "### Inferock\nInferock Serve featuring Dane, a hybrid frontier-class reasoning model with a 1M context window and tool calling. Copy your API key and Gateway base URL from Settings -> Inferock keys at [inferock.ai](https://inferock.ai/docs/dane/)."
+            "### Inferock\nInferock Serve featuring Dane, a hybrid frontier-class reasoning model with a 1M context window and tool calling. Copy your API key and Gateway base URL from Settings -> Inferock keys at [inferock.ai](https://inferock.ai/docs/dane/).",
+            "### Fantastico\nFantastico lets a company give each developer their own account key with a preallocated budget, while paying a single, controlled bill. It does not proxy inference: requests go directly to the model provider. To get started, ask your Fantastico administrator for an account key (`ck-fant-…`).\n> [Reference](https://docs.continue.dev/customize/model-providers/more/fantastico)"
           ],
           "type": "string"
         },
@@ -567,7 +569,8 @@
                   "ovhcloud",
                   "venice",
                   "uncensoredlabs",
-                  "hopbase"
+                  "hopbase",
+                  "fantastico"
                 ]
               }
             },
