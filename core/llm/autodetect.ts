@@ -45,6 +45,7 @@ import {
 
 const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "cheaper-inference",
+  "acedatacloud",
   "lmstudio",
   "lemonade",
   "openai",
@@ -132,6 +133,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
 
 const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "cheaper-inference",
+  "acedatacloud",
   "openai",
   "nanogpt",
   "ollama",

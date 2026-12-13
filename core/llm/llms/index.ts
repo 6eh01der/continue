@@ -9,6 +9,7 @@ import {
 } from "../..";
 import { renderTemplatedString } from "../../util/handlebars/renderTemplatedString";
 import { BaseLLM } from "../index";
+import AceDataCloud from "./AceDataCloud";
 import AmdTokenLab from "./AmdTokenLab";
 import Anthropic from "./Anthropic";
 import Asksage from "./Asksage";
@@ -93,6 +94,7 @@ import XiuAI from "./XiuAI";
 import zAI from "./zAI";
 export const LLMClasses = [
   AmdTokenLab,
+  AceDataCloud,
   Anthropic,
   Cohere,
   CometAPI,

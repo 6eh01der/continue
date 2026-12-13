@@ -35,6 +35,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("openai"),
     z.literal("nanogpt"),
     z.literal("cheaper-inference"),
+    z.literal("acedatacloud"),
     z.literal("mistral"),
     z.literal("mixlayer"),
     z.literal("voyage"),

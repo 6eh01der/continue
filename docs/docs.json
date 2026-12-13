@@ -109,6 +109,7 @@
                     "group": "More Providers",
                     "pages": [
                       "customize/model-providers/more/amd-tokenlab",
+                      "customize/model-providers/more/acedatacloud",
                       "customize/model-providers/more/asksage",
                       "customize/model-providers/more/cheaper-inference",
                       "customize/model-providers/more/clawrouter",
