@@ -74,6 +74,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("hopbase"),
     z.literal("ionet"),
     z.literal("gisoo"),
+    z.literal("synap"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),

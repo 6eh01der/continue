@@ -74,6 +74,7 @@ import SaladCloud from "./SaladCloud";
 import SambaNova from "./SambaNova";
 import Scaleway from "./Scaleway";
 import SiliconFlow from "./SiliconFlow";
+import Synap from "./Synap";
 import TARS from "./TARS";
 import Tensorix from "./Tensorix";
 import TestLLM from "./Test";
@@ -161,6 +162,7 @@ export const LLMClasses = [
   HopBase,
   IONet,
   Gisoo,
+  Synap,
   Scaleway,
   Relace,
   Inception,

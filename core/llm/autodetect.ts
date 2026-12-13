@@ -91,6 +91,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "hopbase",
   "ionet",
   "gisoo",
+  "synap",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -165,6 +166,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "tokenless",
   "hopbase",
   "gisoo",
+  "synap",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
@@ -302,6 +304,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "hopbase",
   "ionet",
   "gisoo",
+  "synap",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {

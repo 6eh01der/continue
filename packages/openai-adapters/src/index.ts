@@ -210,6 +210,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       );
     case "gisoo":
       return openAICompatible("https://gisoo.pro/api/v1/", config);
+    case "synap":
+      return openAICompatible("https://pool.linkrra.com/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":
