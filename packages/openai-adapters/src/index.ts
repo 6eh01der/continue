@@ -194,6 +194,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.tokenlab.amd.com/v1/", config);
     case "tokenless":
       return openAICompatible("https://api.tokenless.store/api/v1/", config);
+    case "infer":
+      return openAICompatible("https://infer.flow7.org/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

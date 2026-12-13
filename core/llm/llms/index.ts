@@ -35,6 +35,7 @@ import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
 import HuggingFaceTEIEmbeddingsProvider from "./HuggingFaceTEI";
 import HuggingFaceTGI from "./HuggingFaceTGI";
 import Inception from "./Inception";
+import Infer from "./Infer";
 import Inferock from "./Inferock";
 import Kindo from "./Kindo";
 import Lemonade from "./Lemonade";
@@ -48,8 +49,8 @@ import Mistral from "./Mistral";
 import MockLLM from "./Mock";
 import Moonshot from "./Moonshot";
 import Msty from "./Msty";
-import NCompass from "./NCompass";
 import NanoGPT from "./NanoGPT";
+import NCompass from "./NCompass";
 import Nebius from "./Nebius";
 import Nous from "./Nous";
 import Novita from "./Novita";
@@ -152,6 +153,7 @@ export const LLMClasses = [
   Relace,
   Inception,
   Inferock,
+  Infer,
   Voyage,
   LlamaStack,
   TARS,
