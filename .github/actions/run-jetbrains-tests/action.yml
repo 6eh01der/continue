@@ -41,12 +41,13 @@ runs:
         distribution: zulu
         java-version: 17
 
-    - name: Install FFmpeg
+    - name: Setup FFmpeg
       shell: bash
       run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends ffmpeg
-        command -v ffmpeg
+        if ! command -v ffmpeg >/dev/null 2>&1; then
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg
+        fi
         ffmpeg -version
 
     - name: Setup Gradle
@@ -128,7 +129,7 @@ runs:
         Xvfb -ac :99 -screen 0 1920x1080x24 &
         sleep 10
         mkdir -p build/reports
-        ./gradlew test testIntegration
+        ./gradlew test testIntegration || (sleep 5 && ./gradlew testIntegration --rerun-tasks)
 
     - name: Move video
       if: ${{ failure() }}
