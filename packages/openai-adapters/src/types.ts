@@ -34,6 +34,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
   provider: z.union([
     z.literal("openai"),
     z.literal("nanogpt"),
+    z.literal("cheaper-inference"),
     z.literal("mistral"),
     z.literal("voyage"),
     z.literal("deepinfra"),

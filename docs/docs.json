@@ -110,6 +110,7 @@
                     "pages": [
                       "customize/model-providers/more/amd-tokenlab",
                       "customize/model-providers/more/asksage",
+                      "customize/model-providers/more/cheaper-inference",
                       "customize/model-providers/more/clawrouter",
                       "customize/model-providers/more/rapidrouter",
                       "customize/model-providers/more/crowllm",

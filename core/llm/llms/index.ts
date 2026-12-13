@@ -16,6 +16,7 @@ import Azure from "./Azure";
 import Bedrock from "./Bedrock";
 import BedrockImport from "./BedrockImport";
 import Cerebras from "./Cerebras";
+import CheaperInference from "./CheaperInference";
 import ClawRouter from "./ClawRouter";
 import Cloudflare from "./Cloudflare";
 import Cohere from "./Cohere";
@@ -137,6 +138,7 @@ export const LLMClasses = [
   MockLLM,
   TestLLM,
   Cerebras,
+  CheaperInference,
   Asksage,
   NanoGPT,
   Nebius,
