@@ -125,6 +125,7 @@
                       "customize/model-providers/more/ionet",
                       "customize/model-providers/more/llamacpp",
                       "customize/model-providers/more/llamastack",
+                      "customize/model-providers/more/llamay",
                       "customize/model-providers/more/mimo",
                       "customize/model-providers/more/mistral",
                       "customize/model-providers/more/moonshot",
