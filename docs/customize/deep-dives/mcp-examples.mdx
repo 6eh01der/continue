@@ -1,6 +1,6 @@
 ---
 title: "Example MCP Servers"
-keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana]
+keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana, misarmail, misarblog, misarreach, email, blogging, sales, outreach]
 ---
 
 Ready-to-use MCP server configurations for popular tools and services. Copy these into your `config.yaml` to get started.
@@ -263,6 +263,93 @@ mcpServers:
 Reload Continue and inspect the available tools in Agent mode. The GPT Image entry connects to the OpenAI MCP server, which also exposes chat, audio, and embedding tools subject to your token's permissions. Generation may incur charges. If a tool returns a pending task ID, use its task lookup tool with that ID to check progress.
 
 Server details are available in [AceMusicMCP](https://github.com/AceDataCloud/AceMusicMCP), [SunoMCP](https://github.com/AceDataCloud/SunoMCP), [SeedanceMCP](https://github.com/AceDataCloud/SeedanceMCP), [HappyHorseMCP](https://github.com/AceDataCloud/HappyHorseMCP), [OpenAIMCP](https://github.com/AceDataCloud/OpenAIMCP), and [NanoBananaMCP](https://github.com/AceDataCloud/NanoBananaMCP).
+
+## MisarMail
+
+MisarMail's MCP server provides 55 tools for sending email, running campaigns, managing contacts and automations, A/B testing, and auditing deliverability.
+
+**Remote (Streamable HTTP)**:
+
+```yaml
+mcpServers:
+  - name: MisarMail
+    type: streamable-http
+    url: https://api.misar.io/mail/mcp
+    apiKey: ${{ secrets.MISARMAIL_API_KEY }}
+```
+
+**Local (stdio)**:
+
+```yaml
+mcpServers:
+  - name: MisarMail
+    command: npx
+    args:
+      - "-y"
+      - "@misarmail/mcp@latest"
+    env:
+      MISARMAIL_API_KEY: ${{ secrets.MISARMAIL_API_KEY }}
+```
+
+Get your API key at [mail.misar.io/developers](https://mail.misar.io/developers).
+
+## Misar.Blog
+
+Misar.Blog's MCP server provides 23 tools for publishing articles, managing series, generating AI cover images, sending newsletters, and viewing analytics.
+
+**Remote (Streamable HTTP)**:
+
+```yaml
+mcpServers:
+  - name: MisarBlog
+    type: streamable-http
+    url: https://www.misar.blog/api/mcp
+    apiKey: ${{ secrets.MISARBLOG_API_KEY }}
+```
+
+**Local (stdio)**:
+
+```yaml
+mcpServers:
+  - name: MisarBlog
+    command: npx
+    args:
+      - "-y"
+      - "@misarblog/mcp@latest"
+    env:
+      MISARBLOG_API_KEY: ${{ secrets.MISARBLOG_API_KEY }}
+```
+
+Get your API key at [misar.blog/dashboard/settings/api-keys](https://www.misar.blog/dashboard/settings/api-keys).
+
+## MisarReach
+
+MisarReach's MCP server provides 27 tools for finding and enriching leads, verifying emails, running multi-channel outreach sequences, and managing the sales pipeline.
+
+**Remote (Streamable HTTP)**:
+
+```yaml
+mcpServers:
+  - name: MisarReach
+    type: streamable-http
+    url: https://api.misar.io/reach/mcp
+    apiKey: ${{ secrets.MISARREACH_API_KEY }}
+```
+
+**Local (stdio)**:
+
+```yaml
+mcpServers:
+  - name: MisarReach
+    command: npx
+    args:
+      - "-y"
+      - "@misarreach/mcp@latest"
+    env:
+      MISARREACH_API_KEY: ${{ secrets.MISARREACH_API_KEY }}
+```
+
+Get your API key at [reach.misar.io/settings/api-keys](https://reach.misar.io/settings/api-keys).
 
 ## Other guides
 
