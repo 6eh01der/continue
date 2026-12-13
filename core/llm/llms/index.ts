@@ -38,6 +38,7 @@ import HuggingFaceTGI from "./HuggingFaceTGI";
 import Inception from "./Inception";
 import Infer from "./Infer";
 import Inferock from "./Inferock";
+import IONet from "./IONet";
 import Kindo from "./Kindo";
 import Kitani from "./Kitani";
 import Lemonade from "./Lemonade";
@@ -153,6 +154,7 @@ export const LLMClasses = [
   UncensoredLabs,
   Tokenless,
   HopBase,
+  IONet,
   Scaleway,
   Relace,
   Inception,

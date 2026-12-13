@@ -87,6 +87,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "tokenless",
   "infer",
   "hopbase",
+  "ionet",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -293,6 +294,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "tokenless",
   "infer",
   "hopbase",
+  "ionet",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {

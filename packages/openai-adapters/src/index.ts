@@ -200,6 +200,11 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://infer.flow7.org/v1/", config);
     case "hopbase":
       return openAICompatible("https://api.hop-base.com/v1/", config);
+    case "ionet":
+      return openAICompatible(
+        "https://api.intelligence.io.solutions/api/v1/",
+        config,
+      );
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

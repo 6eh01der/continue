@@ -70,6 +70,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("tokenless"),
     z.literal("infer"),
     z.literal("hopbase"),
+    z.literal("ionet"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),
