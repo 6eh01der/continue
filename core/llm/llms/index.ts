@@ -31,6 +31,7 @@ import FunctionNetwork from "./FunctionNetwork";
 import FuturMix from "./FuturMix";
 import Gemini from "./Gemini";
 import Groq from "./Groq";
+import HopBase from "./HopBase";
 import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
 import HuggingFaceTEIEmbeddingsProvider from "./HuggingFaceTEI";
 import HuggingFaceTGI from "./HuggingFaceTGI";
@@ -38,6 +39,7 @@ import Inception from "./Inception";
 import Infer from "./Infer";
 import Inferock from "./Inferock";
 import Kindo from "./Kindo";
+import Kitani from "./Kitani";
 import Lemonade from "./Lemonade";
 import LlamaCpp from "./LlamaCpp";
 import Llamafile from "./Llamafile";
@@ -52,7 +54,6 @@ import Msty from "./Msty";
 import NanoGPT from "./NanoGPT";
 import NCompass from "./NCompass";
 import Nebius from "./Nebius";
-import Kitani from "./Kitani";
 import Nous from "./Nous";
 import Novita from "./Novita";
 import Nvidia from "./Nvidia";
@@ -151,6 +152,7 @@ export const LLMClasses = [
   XiuAI,
   UncensoredLabs,
   Tokenless,
+  HopBase,
   Scaleway,
   Relace,
   Inception,
