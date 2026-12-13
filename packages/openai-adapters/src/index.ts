@@ -208,6 +208,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
         "https://api.intelligence.io.solutions/api/v1/",
         config,
       );
+    case "gisoo":
+      return openAICompatible("https://gisoo.pro/api/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

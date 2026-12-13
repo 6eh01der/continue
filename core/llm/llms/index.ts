@@ -32,6 +32,7 @@ import Flowise from "./Flowise";
 import FunctionNetwork from "./FunctionNetwork";
 import FuturMix from "./FuturMix";
 import Gemini from "./Gemini";
+import Gisoo from "./Gisoo";
 import Groq from "./Groq";
 import HopBase from "./HopBase";
 import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
@@ -159,6 +160,7 @@ export const LLMClasses = [
   Tokenless,
   HopBase,
   IONet,
+  Gisoo,
   Scaleway,
   Relace,
   Inception,

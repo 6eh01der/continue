@@ -7,6 +7,7 @@ import DeepInfra from "./DeepInfra.js";
 import Deepseek from "./Deepseek.js";
 import Docker from "./Docker.js";
 import Fireworks from "./Fireworks.js";
+import Gisoo from "./Gisoo.js";
 import Groq from "./Groq.js";
 import Inception from "./Inception.js";
 import Kindo from "./Kindo.js";
@@ -32,10 +33,10 @@ import xAI from "./xAI.js";
 // import Relace from "./Relace.js"; // Skip - causing import issues
 import AmdTokenLab from "./AmdTokenLab.js";
 import FunctionNetwork from "./FunctionNetwork.js";
+import Kitani from "./Kitani.js";
 import LlamaStack from "./LlamaStack.js";
 import NCompass from "./NCompass.js";
 import Nebius from "./Nebius.js";
-import Kitani from "./Kitani.js";
 import OVHcloud from "./OVHcloud.js";
 import Tokenless from "./Tokenless.js";
 
@@ -391,6 +392,11 @@ createOpenAISubclassTests(Novita, {
 createOpenAISubclassTests(SiliconFlow, {
   providerName: "siliconflow",
   defaultApiBase: "https://api.siliconflow.cn/v1/",
+});
+
+createOpenAISubclassTests(Gisoo, {
+  providerName: "gisoo",
+  defaultApiBase: "https://gisoo.pro/api/v1/",
 });
 
 createOpenAISubclassTests(Kindo, {
