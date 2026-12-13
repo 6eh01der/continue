@@ -176,6 +176,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.novita.ai/v3/openai", config);
     case "nanogpt":
       return openAICompatible("https://nano-gpt.com/api/v1/", config);
+    case "kitani":
+      return openAICompatible("https://api.kitani.ai/v1/", config);
     case "nebius":
       return openAICompatible("https://api.studio.nebius.ai/v1/", config);
     case "function-network":

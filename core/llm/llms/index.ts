@@ -52,6 +52,7 @@ import Msty from "./Msty";
 import NanoGPT from "./NanoGPT";
 import NCompass from "./NCompass";
 import Nebius from "./Nebius";
+import Kitani from "./Kitani";
 import Nous from "./Nous";
 import Novita from "./Novita";
 import Nvidia from "./Nvidia";
@@ -137,6 +138,7 @@ export const LLMClasses = [
   Asksage,
   NanoGPT,
   Nebius,
+  Kitani,
   Nous,
   Venice,
   VertexAI,
