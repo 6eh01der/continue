@@ -157,7 +157,8 @@
                       "customize/model-providers/more/tokenless",
                       "customize/model-providers/more/xAI",
                       "customize/model-providers/more/xiuai",
-                      "customize/model-providers/more/zai"
+                      "customize/model-providers/more/zai",
+                      "customize/model-providers/more/vuto"
                     ]
                   }
                 ]
