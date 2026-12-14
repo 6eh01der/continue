@@ -113,6 +113,7 @@
                       "customize/model-providers/more/apiroute",
                       "customize/model-providers/more/asksage",
                       "customize/model-providers/more/cheaper-inference",
+                      "customize/model-providers/more/bee",
                       "customize/model-providers/more/clawrouter",
                       "customize/model-providers/more/rapidrouter",
                       "customize/model-providers/more/crowllm",
