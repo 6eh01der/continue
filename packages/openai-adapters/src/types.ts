@@ -79,6 +79,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("gisoo"),
     z.literal("synap"),
     z.literal("demonroute"),
+    z.literal("inferenceapis"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),

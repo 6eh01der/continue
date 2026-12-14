@@ -25,7 +25,6 @@ import Cohere from "./Cohere";
 import CometAPI from "./CometAPI";
 import CrowLLM from "./CrowLLM";
 import DeepInfra from "./DeepInfra";
-import GitGot from "./GitGot";
 import Deepseek from "./Deepseek";
 import DemonRoute from "./DemonRoute";
 import DenizenBlu from "./DenizenBlu";
@@ -37,6 +36,7 @@ import FunctionNetwork from "./FunctionNetwork";
 import FuturMix from "./FuturMix";
 import Gemini from "./Gemini";
 import Gisoo from "./Gisoo";
+import GitGot from "./GitGot";
 import Groq from "./Groq";
 import HopBase from "./HopBase";
 import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
@@ -44,6 +44,7 @@ import HuggingFaceTEIEmbeddingsProvider from "./HuggingFaceTEI";
 import HuggingFaceTGI from "./HuggingFaceTGI";
 import Inception from "./Inception";
 import Infer from "./Infer";
+import InferenceAPIs from "./InferenceAPIs";
 import Inferock from "./Inferock";
 import IONet from "./IONet";
 import Kindo from "./Kindo";
@@ -173,6 +174,7 @@ export const LLMClasses = [
   Gisoo,
   Synap,
   DemonRoute,
+  InferenceAPIs,
   Scaleway,
   Relace,
   Inception,

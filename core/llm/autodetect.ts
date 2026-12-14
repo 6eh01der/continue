@@ -96,6 +96,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "gisoo",
   "synap",
   "demonroute",
+  "inferenceapis",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -173,6 +174,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "gisoo",
   "synap",
   "mixlayer",
+  "inferenceapis",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
@@ -319,6 +321,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "gisoo",
   "synap",
   "demonroute",
+  "inferenceapis",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {
