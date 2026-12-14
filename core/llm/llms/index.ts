@@ -95,6 +95,7 @@ import Voyage from "./Voyage";
 import WatsonX from "./WatsonX";
 import xAI from "./xAI";
 import XiuAI from "./XiuAI";
+import YApi from "./YApi";
 import zAI from "./zAI";
 export const LLMClasses = [
   AmdTokenLab,
@@ -184,6 +185,7 @@ export const LLMClasses = [
   LlamaStack,
   TARS,
   zAI,
+  YApi,
 ];
 
 export async function llmFromDescription(

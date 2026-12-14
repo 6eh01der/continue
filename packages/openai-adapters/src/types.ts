@@ -84,6 +84,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("outrcore"),
     z.literal("relace"),
     z.literal("huggingface-inference-api"),
+    z.literal("y-api"),
   ]),
 });
 export type OpenAIConfig = z.infer<typeof OpenAIConfigSchema>;

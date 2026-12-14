@@ -226,6 +226,11 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.demonroute.com/v1/", config);
     case "inferenceapis":
       return openAICompatible("https://api.inferenceapis.com/v1/", config);
+    case "y-api":
+      return openAICompatible(
+        "https://api.y-api.bestvirtualgoods.com/v1/",
+        config,
+      );
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

@@ -42,6 +42,7 @@ import NCompass from "./NCompass.js";
 import Nebius from "./Nebius.js";
 import OVHcloud from "./OVHcloud.js";
 import Tokenless from "./Tokenless.js";
+import YApi from "./YApi.js";
 
 // Base OpenAI tests
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -512,4 +513,9 @@ createOpenAISubclassTests(AmdTokenLab, {
 createOpenAISubclassTests(Tokenless, {
   providerName: "tokenless",
   defaultApiBase: "https://api.tokenless.store/api/v1/",
+});
+
+createOpenAISubclassTests(YApi, {
+  providerName: "y-api",
+  defaultApiBase: "https://api.y-api.bestvirtualgoods.com/v1/",
 });
