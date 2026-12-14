@@ -15,10 +15,34 @@ We recommend configuring DeepSeek-V4.1-Flash-1017 or Qwen4-35B-A3B as your chat 
 
 <Tabs>
   <Tab title="YAML">
-    yaml title="config.yaml" name: My Config version: 0.0.1 schema: v1 models: - name: DeepSeek V4.1 Flash (Selectel) provider: selectel model: DeepSeek-V4.1-Flash-1017 apiKey: ${{ secrets.SELECTEL_API_KEY }} roles: - chat - edit - apply 
+    ``` yaml title="config.yaml"
+    name: My Config
+    version: 0.0.1
+    schema: v1
+    models:
+      - name: DeepSeek V4.1 Flash (Selectel)
+        provider: selectel
+        model: DeepSeek-V4.1-Flash-1017
+        apiKey: ${{ secrets.SELECTEL_API_KEY }}
+        roles:
+          - chat
+          - edit
+          - apply 
+    ```
   </Tab>
   <Tab title="JSON (Deprecated)">
-    json title="config.json" { "models": [ { "title": "DeepSeek V4.1 Flash (Selectel)", "provider": "selectel", "model": "DeepSeek-V4.1-Flash-1017", "apiKey": "&lt;YOUR_SELECTEL_API_KEY&gt;" } ] } 
+    ``` json title="config.json"
+    {
+        "models": [
+            {
+                "title": "DeepSeek V4.1 Flash (Selectel)",
+                "provider": "selectel",
+                "model": "DeepSeek-V4.1-Flash-1017",
+                "apiKey": "<YOUR_SELECTEL_API_KEY>"
+            }
+        ]
+    } 
+    ```
   </Tab>
 </Tabs>
 
@@ -26,11 +50,28 @@ We recommend configuring DeepSeek-V4.1-Flash-1017 or Qwen4-35B-A3B as your chat 
 
 <Tabs>
   <Tab title="YAML">
-    yaml title="config.yaml" models: - name: GLM 5.3 Flash (Selectel) provider: selectel model: GLM-5.3-flash apiKey: ${{ secrets.SELECTEL_API_KEY }} roles: - autocomplete 
+    ``` yaml title="config.yaml"
+    models:
+      - name: GLM 5.3 Flash (Selectel)
+        provider: selectel
+        model: GLM-5.3-flash
+        apiKey: ${{ secrets.SELECTEL_API_KEY }}
+        roles:
+          - autocomplete 
+    ```
   </Tab>
   <Tab title="JSON (Deprecated)">
-    json title="config.json" { "tabAutocompleteModel": { "title": "GLM 5.3 Flash (Selectel)", "provider": "selectel", "model": "GLM-5.3-flash", "apiKey": "&lt;YOUR_SELECTEL_API_KEY&gt;" } } 
+    ``` json title="config.json"
+    {
+        "tabAutocompleteModel": {
+            "title": "GLM 5.3 Flash (Selectel)",
+            "provider": "selectel",
+            "model": "GLM-5.3-flash",
+            "apiKey": "<YOUR_SELECTEL_API_KEY>"
+        }
+    } 
+    ```
   </Tab>
 </Tabs>
 
-[View the source](https://docs.selectel.ru/en/token-factory/)
+[View the source](https://github.com/continuedev/continue/blob/main/core/llm/llms/Selectel.ts)
