@@ -33,6 +33,7 @@ import Voyage from "./Voyage.js";
 import xAI from "./xAI.js";
 // import Relace from "./Relace.js"; // Skip - causing import issues
 import AmdTokenLab from "./AmdTokenLab.js";
+import DemonRoute from "./DemonRoute.js";
 import FunctionNetwork from "./FunctionNetwork.js";
 import Kitani from "./Kitani.js";
 import LlamaStack from "./LlamaStack.js";
@@ -403,6 +404,11 @@ createOpenAISubclassTests(SiliconFlow, {
 createOpenAISubclassTests(Gisoo, {
   providerName: "gisoo",
   defaultApiBase: "https://gisoo.pro/api/v1/",
+});
+
+createOpenAISubclassTests(DemonRoute, {
+  providerName: "demonroute",
+  defaultApiBase: "https://api.demonroute.com/v1/",
 });
 
 createOpenAISubclassTests(Kindo, {

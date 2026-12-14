@@ -25,6 +25,7 @@ import CometAPI from "./CometAPI";
 import CrowLLM from "./CrowLLM";
 import DeepInfra from "./DeepInfra";
 import Deepseek from "./Deepseek";
+import DemonRoute from "./DemonRoute";
 import DenizenBlu from "./DenizenBlu";
 import Docker from "./Docker";
 import Fantastico from "./Fantastico";
@@ -167,6 +168,7 @@ export const LLMClasses = [
   IONet,
   Gisoo,
   Synap,
+  DemonRoute,
   Scaleway,
   Relace,
   Inception,

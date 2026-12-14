@@ -94,6 +94,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "ionet",
   "gisoo",
   "synap",
+  "demonroute",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -314,6 +315,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "ionet",
   "gisoo",
   "synap",
+  "demonroute",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {
