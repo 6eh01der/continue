@@ -27,6 +27,7 @@ import {
 } from "./types";
 
 import type * as LanceType from "vectordb";
+import { escapeLanceSqlString } from "./escapeLanceSqlString";
 import { tagToString } from "./utils";
 
 interface LanceDbRow {
@@ -367,7 +368,7 @@ export class LanceDbIndex implements CodebaseIndex {
 
       for (const { path, cacheKey } of toDel) {
         await lanceTable.delete(
-          `cachekey = '${cacheKey}' AND path = '${path}'`,
+          `cachekey = '${escapeLanceSqlString(cacheKey)}' AND path = '${escapeLanceSqlString(path)}'`,
         );
 
         accumulatedProgress += 1 / toDel.length / 3;
@@ -422,7 +423,7 @@ export class LanceDbIndex implements CodebaseIndex {
     const table = await db.openTable(tableName);
     let query = table.search(vector);
     if (directory) {
-      query = query.where(`path LIKE '${directory}%'`).limit(300);
+      query = query.where(`path LIKE '${escapeLanceSqlString(directory)}%'`).limit(300);
     } else {
       query = query.limit(n);
     }
@@ -480,7 +481,7 @@ export class LanceDbIndex implements CodebaseIndex {
     const sqliteDb = await SqliteDb.get();
     const data = await sqliteDb.all(
       `SELECT * FROM lance_db_cache WHERE uuid in (${allResults
-        .map((r) => `'${r.uuid}'`)
+        .map((r) => `'${escapeLanceSqlString(r.uuid)}'`)
         .join(",")})`,
     );
 
