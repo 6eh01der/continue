@@ -12,6 +12,7 @@ import { BaseLLM } from "../index";
 import AceDataCloud from "./AceDataCloud";
 import AmdTokenLab from "./AmdTokenLab";
 import Anthropic from "./Anthropic";
+import ApiRoute from "./ApiRoute";
 import Asksage from "./Asksage";
 import AtlasCloud from "./AtlasCloud";
 import Azure from "./Azure";
@@ -176,6 +177,7 @@ export const LLMClasses = [
   Synap,
   DemonRoute,
   InferenceAPIs,
+  ApiRoute,
   Scaleway,
   Relace,
   Inception,

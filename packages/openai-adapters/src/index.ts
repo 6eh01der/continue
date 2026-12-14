@@ -231,6 +231,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
         "https://api.y-api.bestvirtualgoods.com/v1/",
         config,
       );
+    case "api-route":
+      return openAICompatible("https://global.api-route.com/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":
