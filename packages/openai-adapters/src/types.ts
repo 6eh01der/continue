@@ -260,6 +260,8 @@ export type InferockConfig = z.infer<typeof InferockConfigSchema>;
 
 export const VertexAIConfigSchema = BasePlusConfig.extend({
   provider: z.literal("vertexai"),
+  region: z.string().optional(),
+  projectId: z.string().optional(),
   env: z
     .object({
       region: z.string().optional(),
