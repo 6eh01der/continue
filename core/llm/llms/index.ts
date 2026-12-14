@@ -56,6 +56,7 @@ import LlamaCpp from "./LlamaCpp";
 import Llamafile from "./Llamafile";
 import LlamaStack from "./LlamaStack";
 import LMStudio from "./LMStudio";
+import Malibu from "./Malibu";
 import Mimo from "./Mimo";
 import MiniMax from "./MiniMax";
 import Mistral from "./Mistral";
@@ -126,6 +127,7 @@ export const LLMClasses = [
   OVHcloud,
   Lemonade,
   LMStudio,
+  Malibu,
   Mistral,
   Mimo,
   MiniMax,

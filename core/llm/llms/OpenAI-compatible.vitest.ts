@@ -13,6 +13,7 @@ import Groq from "./Groq.js";
 import Inception from "./Inception.js";
 import Kindo from "./Kindo.js";
 import LMStudio from "./LMStudio.js";
+import Malibu from "./Malibu.js";
 import Mimo from "./Mimo.js";
 import Mistral from "./Mistral.js";
 import Mixlayer from "./Mixlayer.js";
@@ -321,6 +322,11 @@ createOpenAISubclassTests(Mimo, {
 createOpenAISubclassTests(Mixlayer, {
   providerName: "mixlayer",
   defaultApiBase: "https://mixlayer.ai/v1/",
+});
+
+createOpenAISubclassTests(Malibu, {
+  providerName: "malibu",
+  defaultApiBase: "https://api.malibu.tech/v1/",
 });
 
 createOpenAISubclassTests(LMStudio, {

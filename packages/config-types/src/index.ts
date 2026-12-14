@@ -71,6 +71,7 @@ export const modelDescriptionSchema = z.object({
     "mixlayer",
     "demonroute",
     "atlascloud",
+    "malibu",
   ]),
   model: z.string(),
   apiKey: z.string().optional(),

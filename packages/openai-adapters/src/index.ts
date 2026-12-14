@@ -195,6 +195,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.kitani.ai/v1/", config);
     case "nebius":
       return openAICompatible("https://api.studio.nebius.ai/v1/", config);
+    case "malibu":
+      return openAICompatible("https://api.malibu.tech/v1/", config);
     case "function-network":
       return openAICompatible("https://api.function.network/v1/", config);
     case "tensorix":

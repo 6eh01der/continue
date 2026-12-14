@@ -49,6 +49,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("novita"),
     z.literal("nebius"),
     z.literal("kitani"),
+    z.literal("malibu"),
     z.literal("function-network"),
     z.literal("llama.cpp"),
     z.literal("llamafile"),
