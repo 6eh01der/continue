@@ -15,14 +15,14 @@ We recommend configuring deepseek-ai/DeepSeek-V4-Pro or Qwen/Qwen3-Coder-Next as
 
 <Tabs>
   <Tab title="YAML">
-    ``` yaml title="config.yaml"
+    ```yaml title="config.yaml"
     name: My Config
     version: 0.0.1
     schema: v1
     models:
-      - name: DeepSeek V4 Pro (Cloud.ru)
+      - name: GigaChat 4 708B (Cloud.ru)
         provider: cloudru
-        model: deepseek-ai/DeepSeek-V4-Pro
+        model: GigaChat/GigaChat-4-708B-A41
         apiKey: ${{ secrets.CLOUDRU_API_KEY }}
         roles:
           - chat
@@ -31,13 +31,13 @@ We recommend configuring deepseek-ai/DeepSeek-V4-Pro or Qwen/Qwen3-Coder-Next as
     ```
   </Tab>
   <Tab title="JSON (Deprecated)">
-    ``` json title="config.json"
+    ```json title="config.json"
     {
         "models": [
             {
-                "title": "DeepSeek V4 Pro (Cloud.ru)",
+                "title": "GigaChat 4 708B (Cloud.ru)",
                 "provider": "cloudru",
-                "model": "deepseek-ai/DeepSeek-V4-Pro",
+                "model": "GigaChat/GigaChat-4-708B-A41",
                 "apiKey": "<YOUR_CLOUDRU_API_KEY>"
             }
         ]
@@ -75,7 +75,7 @@ You can also use Cloud.ru models for autocomplete (Qwen/Qwen3-Coder-Next), embed
     ```
   </Tab>
   <Tab title="JSON (Deprecated)">
-    ``` json title="config.json"
+    ```json title="config.json"
     {
         "tabAutocompleteModel": {
             "title": "Qwen3 Coder Next (Cloud.ru)",
@@ -102,4 +102,4 @@ You can also use Cloud.ru models for autocomplete (Qwen/Qwen3-Coder-Next), embed
   </Tab>
 </Tabs>
 
-[View the source](https://github.com/continuedev/continue/blob/main/core/llm/llms/CloudRu.ts)
+[View the source](https://github.com/6eh01der/continue/blob/main/core/llm/llms/CloudRu.ts)
