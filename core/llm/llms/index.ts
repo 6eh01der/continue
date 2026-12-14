@@ -25,6 +25,7 @@ import Cohere from "./Cohere";
 import CometAPI from "./CometAPI";
 import CrowLLM from "./CrowLLM";
 import DeepInfra from "./DeepInfra";
+import GitGot from "./GitGot";
 import Deepseek from "./Deepseek";
 import DemonRoute from "./DemonRoute";
 import DenizenBlu from "./DenizenBlu";
@@ -128,6 +129,7 @@ export const LLMClasses = [
   BedrockImport,
   SageMaker,
   DeepInfra,
+  GitGot,
   Flowise,
   Groq,
   Fantastico,

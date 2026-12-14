@@ -40,6 +40,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("mixlayer"),
     z.literal("voyage"),
     z.literal("deepinfra"),
+    z.literal("gitgot"),
     z.literal("groq"),
     z.literal("nvidia"),
     z.literal("ovhcloud"),

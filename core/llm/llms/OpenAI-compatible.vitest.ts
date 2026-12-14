@@ -8,6 +8,7 @@ import Deepseek from "./Deepseek.js";
 import Docker from "./Docker.js";
 import Fireworks from "./Fireworks.js";
 import Gisoo from "./Gisoo.js";
+import GitGot from "./GitGot.js";
 import Groq from "./Groq.js";
 import Inception from "./Inception.js";
 import Kindo from "./Kindo.js";
@@ -346,6 +347,11 @@ createOpenAISubclassTests(DeepInfra, {
   customEmbeddingsBody: {
     inputs: ["Hello", "World"],
   },
+});
+
+createOpenAISubclassTests(GitGot, {
+  providerName: "gitgot",
+  defaultApiBase: "https://inference.gitgot.ai/v1/",
 });
 
 createOpenAISubclassTests(Nvidia, {
