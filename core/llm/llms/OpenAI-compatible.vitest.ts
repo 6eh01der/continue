@@ -41,6 +41,7 @@ import Kitani from "./Kitani.js";
 import LlamaStack from "./LlamaStack.js";
 import NCompass from "./NCompass.js";
 import Nebius from "./Nebius.js";
+import NeuroRouters from "./NeuroRouters.js";
 import OVHcloud from "./OVHcloud.js";
 import Tokenless from "./Tokenless.js";
 import YApi from "./YApi.js";
@@ -499,6 +500,11 @@ createOpenAISubclassTests(Kitani, {
 createOpenAISubclassTests(Nebius, {
   providerName: "nebius",
   defaultApiBase: "https://api.studio.nebius.ai/v1/",
+});
+
+createOpenAISubclassTests(NeuroRouters, {
+  providerName: "neurorouters",
+  defaultApiBase: "https://neurorouters.com/api/v1/",
 });
 
 createOpenAISubclassTests(OVHcloud, {

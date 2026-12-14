@@ -237,6 +237,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://global.api-route.com/v1/", config);
     case "aigateway":
       return openAICompatible("https://api.aigateway.sh/v1", config);
+    case "neurorouters":
+      return openAICompatible("https://neurorouters.com/api/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

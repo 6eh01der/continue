@@ -66,6 +66,7 @@ import Msty from "./Msty";
 import NanoGPT from "./NanoGPT";
 import NCompass from "./NCompass";
 import Nebius from "./Nebius";
+import NeuroRouters from "./NeuroRouters";
 import Nous from "./Nous";
 import Novita from "./Novita";
 import Nvidia from "./Nvidia";
@@ -166,6 +167,7 @@ export const LLMClasses = [
   VertexAI,
   xAI,
   SiliconFlow,
+  NeuroRouters,
   Tensorix,
   SaladCloud,
   FuturMix,
