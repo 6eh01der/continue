@@ -68,6 +68,7 @@ export const modelDescriptionSchema = z.object({
     "inferock",
     "mixlayer",
     "demonroute",
+    "atlascloud",
   ]),
   model: z.string(),
   apiKey: z.string().optional(),

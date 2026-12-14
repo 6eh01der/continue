@@ -13,6 +13,7 @@ import AceDataCloud from "./AceDataCloud";
 import AmdTokenLab from "./AmdTokenLab";
 import Anthropic from "./Anthropic";
 import Asksage from "./Asksage";
+import AtlasCloud from "./AtlasCloud";
 import Azure from "./Azure";
 import Bedrock from "./Bedrock";
 import BedrockImport from "./BedrockImport";
@@ -122,6 +123,7 @@ export const LLMClasses = [
   Mimo,
   MiniMax,
   Mixlayer,
+  AtlasCloud,
   Bedrock,
   BedrockImport,
   SageMaker,
