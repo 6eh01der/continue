@@ -24,6 +24,7 @@ import OpenRouter from "./OpenRouter.js";
 import OutrCore from "./OutrCore.js";
 import SaladCloud from "./SaladCloud.js";
 import SambaNova from "./SambaNova.js";
+import Scalattice from "./Scalattice.js";
 import Scaleway from "./Scaleway.js";
 import SiliconFlow from "./SiliconFlow.js";
 import TextGenWebUI from "./TextGenWebUI.js";
@@ -380,6 +381,11 @@ createOpenAISubclassTests(SaladCloud, {
   defaultApiBase: "https://ai.salad.cloud/v1/",
   defaultModel: "qwen3.6-35b-a3b",
   skipEmbeddings: true,
+});
+
+createOpenAISubclassTests(Scalattice, {
+  providerName: "scalattice",
+  defaultApiBase: "https://api.scalattice.cloud/v1/",
 });
 
 createOpenAISubclassTests(Scaleway, {
