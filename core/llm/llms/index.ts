@@ -10,6 +10,7 @@ import {
 import { renderTemplatedString } from "../../util/handlebars/renderTemplatedString";
 import { BaseLLM } from "../index";
 import AceDataCloud from "./AceDataCloud";
+import AIgateway from "./AIgateway";
 import AmdTokenLab from "./AmdTokenLab";
 import Anthropic from "./Anthropic";
 import ApiRoute from "./ApiRoute";
@@ -178,6 +179,7 @@ export const LLMClasses = [
   DemonRoute,
   InferenceAPIs,
   ApiRoute,
+  AIgateway,
   Scaleway,
   Relace,
   Inception,

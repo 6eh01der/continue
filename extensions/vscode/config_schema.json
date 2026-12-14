@@ -245,6 +245,7 @@
             "gisoo",
             "demonroute",
             "inferenceapis",
+            "aigateway",
             "function-network",
             "scaleway",
             "relace",
@@ -318,6 +319,7 @@
             "### Synap\nSynap is a hosted OpenAI-compatible inference API from Linkrra. The synap-v1 model auto-routes each request to the cheapest model that can handle it, billed per token actually used.\nTo get started, sign in with Google at [synap.linkrra.com](https://synap.linkrra.com) (free daily tier, no card required).\n> [Pricing](https://synap.linkrra.com/pricing)",
             "### DemonRoute\nDemonRoute is an OpenAI-compatible API gateway for open-weight models such as Hermes, Dolphin, and Qwen2.5-Coder finetunes. Prepaid, pay-as-you-go pricing.\nTo get started, create an account and get an API key at [demonroute.com](https://demonroute.com).\n> [Models](https://demonroute.com/models)",
             "### Inference APIs\nInference APIs hosts open-weight models (DeepSeek V4, GLM 5.3, Kimi K2.7, MiniMax M3, GPT-OSS, Qwen3-VL) in the United States with zero data retention, billed per token with no subscription.\nTo get started, create an account and get an API key at [inferenceapis.com/api-keys](https://inferenceapis.com/api-keys).\n> [Models](https://inferenceapis.com/models)",
+            "### AIgateway\nAIgateway is an OpenAI-compatible model aggregator with 1,000+ models from 85+ labs at pass-through pricing plus a flat 5% platform fee on top-ups.\nTo get started, create an account and get an API key at [aigateway.sh](https://aigateway.sh/dashboard/keys).\n> [Models](https://aigateway.sh/models)",
             "### Function Network offers private, affordable user-owned AI\nTo get started with Function Network, obtain your API key from [Function Network](https://www.function.network/join-waitlist). Function Network provides a variety of models for chat, completion, and embeddings.",
             "### Scaleway\n Generative APIs are serverless endpoints for the most popular AI models.\nHosted in European data centers and priced competitively per million tokens used, models served by Scaleway are ideal for users requiring low latency, full data privacy, and 100% compliance with EU AI Act. To get access to the Scaleway Generative APIs, read the [Quickstart guide](https://www.scaleway.com/en/docs/ai-data/generative-apis/quickstart/) and get a [valid API key](https://www.scaleway.com/en/docs/identity-and-access-management/iam/how-to/create-api-keys/).",
             "### Relace\n Relace provides a fast apply model. To get started, obtain an API key from [here](https://app.relace.ai/settings/api-keys).",
@@ -2924,6 +2926,7 @@
                 "ionet",
                 "gisoo",
                 "inferenceapis",
+                "aigateway",
                 "function-network",
                 "scaleway",
                 "gitgot",
@@ -3000,7 +3003,8 @@
                       "gisoo",
                       "inferenceapis",
                       "tensorix",
-                      "api-route"
+                      "api-route",
+                      "aigateway"
                     ]
                   }
                 },
@@ -3071,6 +3075,7 @@
                 "siliconflow",
                 "synap",
                 "tensorix",
+                "aigateway",
                 "xiuai",
                 "ionet",
                 "gisoo",
