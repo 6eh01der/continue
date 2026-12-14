@@ -1,0 +1,57 @@
+---
+title: "Cloud.ru"
+description: "Configure Cloud.ru Evolution Foundation Models with Continue for chat, autocomplete, embeddings, and reranking via an OpenAI-compatible API"
+---
+
+[CloudRu](https://cloud.ru/products/evolution-foundation-models) Evolution Foundation Models provides an OpenAI-compatible inference API for open and frontier LLMs, embedding models, and rerankers.
+
+<Info>
+  You can obtain an API key in the Cloud.ru Console and browse available models in the Cloud.ru Documentation.
+</Info>
+
+## Chat Model
+
+We recommend configuring deepseek-ai/DeepSeek-V4-Pro or Qwen/Qwen3-Coder-Next as your chat model.
+<Tabs>
+  <Tab title="YAML">
+    yaml title="config.yaml" name: My Config version: 0.0.1 schema: v1 models: - name: DeepSeek V4 Pro (Cloud.ru) provider: cloudru model: deepseek-ai/DeepSeek-V4-Pro apiKey: ${{ secrets.CLOUDRU_API_KEY }} roles: - chat - edit - apply 
+  </Tab>
+  <Tab title="JSON (Deprecated)">
+    json title="config.json" { "models": [ { "title": "DeepSeek V4 Pro (Cloud.ru)", "provider": "cloudru", "model": "deepseek-ai/DeepSeek-V4-Pro", "apiKey": "&lt;YOUR_CLOUDRU_API_KEY&gt;" } ] } 
+  </Tab>
+</Tabs>
+
+## Autocomplete, Embeddings, and Reranking
+
+You can also use Cloud.ru models for autocomplete (Qwen/Qwen3-Coder-Next), embed (BAAI/bge-m3), and rerank (BAAI/bge-reranker-v2-m3) by adding them to models in config.yaml with the corresponding roles field:
+
+<Tabs>
+  <Tab title="YAML">
+    ```yaml title="config.yaml"
+    models:
+      - name: Qwen3 Coder Next (Cloud.ru)
+        provider: cloudru
+        model: Qwen/Qwen3-Coder-Next
+        apiKey: ${{ secrets.CLOUDRU_API_KEY }}
+        roles:
+          - autocomplete
+      - name: BAAI bge-m3 (Cloud.ru)
+        provider: cloudru
+        model: BAAI/bge-m3
+        apiKey: ${{ secrets.CLOUDRU_API_KEY }}
+        roles:
+          - embed
+      - name: BAAI bge-reranker-v2-m3 (Cloud.ru)
+        provider: cloudru
+        model: BAAI/bge-reranker-v2-m3
+        apiKey: ${{ secrets.CLOUDRU_API_KEY }}
+        roles:
+          - rerank
+    ```
+  </Tab>
+  <Tab title="JSON (Deprecated)">
+    json title="config.json" { "tabAutocompleteModel": { "title": "Qwen3 Coder Next (Cloud.ru)", "provider": "cloudru", "model": "Qwen/Qwen3-Coder-Next", "apiKey": "&lt;YOUR_CLOUDRU_API_KEY&gt;" }, "embeddingsProvider": { "provider": "cloudru", "model": "BAAI/bge-m3", "apiKey": "&lt;YOUR_CLOUDRU_API_KEY&gt;" }, "rerankers": [ { "name": "cloudru", "params": { "model": "BAAI/bge-reranker-v2-m3", "apiKey": "&lt;YOUR_CLOUDRU_API_KEY&gt;" } } ] } 
+  </Tab>
+</Tabs>
+
+[View the source](https://cloud.ru/products/evolution-foundation-models)

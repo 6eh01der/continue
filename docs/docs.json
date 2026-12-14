@@ -144,6 +144,8 @@
                       "customize/model-providers/more/nous",
                       "customize/model-providers/more/nvidia",
                       "customize/model-providers/more/saladcloud",
+                      "customize/model-providers/more/cloudru",
+                      "customize/model-providers/more/selectel",
                       "customize/model-providers/more/orcarouter",
                       "customize/model-providers/more/outrcore",
                       "customize/model-providers/more/teamorouter",
@@ -160,7 +162,8 @@
                       "customize/model-providers/more/xAI",
                       "customize/model-providers/more/xiuai",
                       "customize/model-providers/more/zai",
-                      "customize/model-providers/more/vuto"
+                      "customize/model-providers/more/vuto",
+                      "customize/model-providers/more/yandex"
                     ]
                   }
                 ]

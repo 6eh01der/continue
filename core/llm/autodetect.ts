@@ -45,6 +45,9 @@ import {
 
 const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "cheaper-inference",
+  "cloudru",
+  "selectel",
+  "yandex",
   "acedatacloud",
   "lmstudio",
   "lemonade",
@@ -140,6 +143,9 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
 
 const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "cheaper-inference",
+  "cloudru",
+  "selectel",
+  "yandex",
   "acedatacloud",
   "openai",
   "nanogpt",
@@ -291,6 +297,9 @@ function modelSupportsReasoning(
 
 const PARALLEL_PROVIDERS: string[] = [
   "anthropic",
+  "cloudru",
+  "selectel",
+  "yandex",
   "bedrock",
   "cohere",
   "sagemaker",

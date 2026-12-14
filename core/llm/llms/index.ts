@@ -23,6 +23,7 @@ import Cerebras from "./Cerebras";
 import CheaperInference from "./CheaperInference";
 import ClawRouter from "./ClawRouter";
 import Cloudflare from "./Cloudflare";
+import CloudRu from "./CloudRu";
 import Cohere from "./Cohere";
 import CometAPI from "./CometAPI";
 import CrowLLM from "./CrowLLM";
@@ -84,6 +85,7 @@ import SaladCloud from "./SaladCloud";
 import SambaNova from "./SambaNova";
 import Scalattice from "./Scalattice";
 import Scaleway from "./Scaleway";
+import Selectel from "./Selectel";
 import SiliconFlow from "./SiliconFlow";
 import Synap from "./Synap";
 import TARS from "./TARS";
@@ -100,12 +102,16 @@ import Voyage from "./Voyage";
 import WatsonX from "./WatsonX";
 import xAI from "./xAI";
 import XiuAI from "./XiuAI";
+import Yandex from "./Yandex";
 import YApi from "./YApi";
 import zAI from "./zAI";
 export const LLMClasses = [
   AmdTokenLab,
   AceDataCloud,
   Anthropic,
+  CloudRu,
+  Selectel,
+  Yandex,
   Cohere,
   CometAPI,
   CrowLLM,

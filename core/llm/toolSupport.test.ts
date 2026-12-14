@@ -411,6 +411,53 @@ describe("PROVIDER_TOOL_SUPPORT", () => {
     });
   });
 
+  describe("cloudru", () => {
+    const supportsFn = PROVIDER_TOOL_SUPPORT["cloudru"];
+
+    it("should return true for tool-capable Cloud.ru models", () => {
+      expect(supportsFn("deepseek-ai/DeepSeek-V4-Pro")).toBe(true);
+      expect(supportsFn("Qwen/Qwen3-Coder-Next")).toBe(true);
+      expect(supportsFn("ai-sage/GigaChat3.5-432B-A28B")).toBe(true);
+    });
+
+    it("should return false for embedding, reranker, and non-tool models", () => {
+      expect(supportsFn("BAAI/bge-m3")).toBe(false);
+      expect(supportsFn("Qwen/Qwen3-Embedding-0.6B")).toBe(false);
+      expect(supportsFn("BAAI/bge-reranker-v2-m3")).toBe(false);
+      expect(supportsFn("GigaChat/GigaChat-2-Max")).toBe(false);
+    });
+  });
+
+  describe("selectel", () => {
+    const supportsFn = PROVIDER_TOOL_SUPPORT["selectel"];
+
+    it("should return true for tool-capable Selectel models", () => {
+      expect(supportsFn("DeepSeek-V4.1-Flash-1017")).toBe(true);
+      expect(supportsFn("Qwen4-35B-A3B")).toBe(true);
+      expect(supportsFn("GLM-5.3-flash")).toBe(true);
+    });
+
+    it("should return false for unknown models", () => {
+      expect(supportsFn("some-other-model")).toBe(false);
+    });
+  });
+
+  describe("yandex", () => {
+    const supportsFn = PROVIDER_TOOL_SUPPORT["yandex"];
+
+    it("should return true for tool-capable Yandex AI Studio models", () => {
+      expect(supportsFn("aliceai-llm")).toBe(true);
+      expect(supportsFn("gpt://b1g12345/yandexgpt-5.1")).toBe(true);
+      expect(supportsFn("gpt://b1g12345/deepseek-v4.1-flash")).toBe(true);
+    });
+
+    it("should return false for embedding, image, and unknown models", () => {
+      expect(supportsFn("emb://b1g12345/text-embeddings/latest")).toBe(false);
+      expect(supportsFn("art://b1g12345/yandex-art/latest")).toBe(false);
+      expect(supportsFn("some-other-model")).toBe(false);
+    });
+  });
+
   describe("tokenless", () => {
     const supportsFn = PROVIDER_TOOL_SUPPORT["tokenless"];
 

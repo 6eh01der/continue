@@ -3,6 +3,7 @@ import { createOpenAISubclassTests } from "./test-utils/openai-test-utils.js";
 // Import all OpenAI-compatible providers
 import Azure from "./Azure.js";
 import Cerebras from "./Cerebras.js";
+import CloudRu from "./CloudRu.js";
 import DeepInfra from "./DeepInfra.js";
 import Deepseek from "./Deepseek.js";
 import Docker from "./Docker.js";
@@ -27,6 +28,7 @@ import SaladCloud from "./SaladCloud.js";
 import SambaNova from "./SambaNova.js";
 import Scalattice from "./Scalattice.js";
 import Scaleway from "./Scaleway.js";
+import Selectel from "./Selectel.js";
 import SiliconFlow from "./SiliconFlow.js";
 import TextGenWebUI from "./TextGenWebUI.js";
 import Together from "./Together.js";
@@ -45,6 +47,7 @@ import Nebius from "./Nebius.js";
 import NeuroRouters from "./NeuroRouters.js";
 import OVHcloud from "./OVHcloud.js";
 import Tokenless from "./Tokenless.js";
+import Yandex from "./Yandex.js";
 import YApi from "./YApi.js";
 
 // Base OpenAI tests
@@ -536,4 +539,19 @@ createOpenAISubclassTests(Tokenless, {
 createOpenAISubclassTests(YApi, {
   providerName: "y-api",
   defaultApiBase: "https://api.y-api.bestvirtualgoods.com/v1/",
+});
+
+createOpenAISubclassTests(CloudRu, {
+  providerName: "cloudru",
+  defaultApiBase: "https://foundation-models.api.cloud.ru/v1/",
+});
+
+createOpenAISubclassTests(Selectel, {
+  providerName: "selectel",
+  defaultApiBase: "https://api.tf.selcloud.ru/v1/",
+});
+
+createOpenAISubclassTests(Yandex, {
+  providerName: "yandex",
+  defaultApiBase: "https://llm.api.cloud.yandex.net/v1/",
 });

@@ -90,6 +90,8 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("relace"),
     z.literal("huggingface-inference-api"),
     z.literal("y-api"),
+    z.literal("cloudru"),
+    z.literal("selectel"),
   ]),
 });
 export type OpenAIConfig = z.infer<typeof OpenAIConfigSchema>;
@@ -286,6 +288,13 @@ export const VertexAIConfigSchema = BasePlusConfig.extend({
 });
 export type VertexAIConfig = z.infer<typeof VertexAIConfigSchema>;
 
+export const YandexConfigSchema = BasePlusConfig.extend({
+  provider: z.literal("yandex"),
+  projectId: z.string().optional(),
+});
+
+export type YandexConfig = z.infer<typeof YandexConfigSchema>;
+
 export const AiSdkConfigSchema = BasePlusConfig.extend({
   provider: z.literal("ai-sdk"),
   model: z.string(),
@@ -315,5 +324,6 @@ export const LLMConfigSchema = z.discriminatedUnion("provider", [
   CometAPIConfigSchema,
   AskSageConfigSchema,
   AiSdkConfigSchema,
+  YandexConfigSchema
 ]);
 export type LLMConfig = z.infer<typeof LLMConfigSchema>;
