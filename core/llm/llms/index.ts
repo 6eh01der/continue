@@ -87,6 +87,7 @@ import Scalattice from "./Scalattice";
 import Scaleway from "./Scaleway";
 import Selectel from "./Selectel";
 import SiliconFlow from "./SiliconFlow";
+import Spark from "./Spark";
 import Synap from "./Synap";
 import TARS from "./TARS";
 import Tensorix from "./Tensorix";
@@ -139,6 +140,7 @@ export const LLMClasses = [
   MiniMax,
   Mixlayer,
   AtlasCloud,
+  Spark,
   Bedrock,
   BedrockImport,
   SageMaker,

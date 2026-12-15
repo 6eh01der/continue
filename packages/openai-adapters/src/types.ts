@@ -116,6 +116,11 @@ export const AtlasCloudConfigSchema = OpenAIConfigSchema.extend({
 });
 export type AtlasCloudConfig = z.infer<typeof AtlasCloudConfigSchema>;
 
+export const SparkConfigSchema = OpenAIConfigSchema.extend({
+  provider: z.literal("spark"),
+});
+export type SparkConfig = z.infer<typeof SparkConfigSchema>;
+
 export const BedrockConfigSchema = OpenAIConfigSchema.extend({
   provider: z.literal("bedrock"),
   // cacheBehavior: z.object({
@@ -310,6 +315,7 @@ export const LLMConfigSchema = z.discriminatedUnion("provider", [
   DeepseekConfigSchema,
   MiniMaxConfigSchema,
   AtlasCloudConfigSchema,
+  SparkConfigSchema,
   CohereConfigSchema,
   AzureConfigSchema,
   GeminiConfigSchema,

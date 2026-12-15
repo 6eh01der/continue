@@ -13,6 +13,7 @@ import { Mistral } from "./providers/mistral.js";
 import { Mixlayer } from "./providers/mixlayer.js";
 import { Ollama } from "./providers/ollama.js";
 import { OpenAi } from "./providers/openai.js";
+import { Spark } from "./providers/spark.js";
 import { Vllm } from "./providers/vllm.js";
 import { Voyage } from "./providers/voyage.js";
 import { xAI } from "./providers/xAI.js";
@@ -37,6 +38,7 @@ export const allModelProviders: ModelProvider[] = [
   MiniMax,
   AmdTokenLab,
   Mixlayer,
+  Spark,
   xAI,
   zAI,
 ];
