@@ -59,7 +59,12 @@ export class OpenAIApi implements BaseLlmApi {
   }
   modifyChatBody<T extends ChatCompletionCreateParams>(body: T): T {
     // Add stream_options to include usage in streaming responses
-    if (body.stream && this.config.streamOptions !== false) {
+    const isOfficialOpenAIAPI = this.apiBase === "https://api.openai.com/v1/";
+    const shouldIncludeStreamOptions =
+      this.config.streamOptions ?? isOfficialOpenAIAPI;
+
+    // Add stream_options to include usage in streaming responses
+    if (body.stream && shouldIncludeStreamOptions) {
       (body as any).stream_options = { include_usage: true };
     }
 
@@ -74,7 +79,6 @@ export class OpenAIApi implements BaseLlmApi {
     }
 
     // o-series models - only apply for official OpenAI API
-    const isOfficialOpenAIAPI = this.apiBase === "https://api.openai.com/v1/";
     if (isOfficialOpenAIAPI) {
       const modelLower = body.model.toLowerCase();
       if (modelLower.startsWith("o") || modelLower.includes("gpt-5")) {
