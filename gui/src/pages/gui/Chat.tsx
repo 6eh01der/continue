@@ -397,7 +397,9 @@ export function Chat() {
       {widget}
 
       <StepsDiv
-        ref={stepsDivRef}
+        role="log"
+        aria-label="Message history"
+        aria-live="polite"
         className={`min-w-0 pt-[8px] ${showScrollbar ? "thin-scrollbar" : "no-scrollbar"} ${history.length > 0 ? "min-h-0 flex-1 overflow-x-hidden overflow-y-scroll" : "shrink-0"}`}
       >
         <DeprecationBanner dismissable={true} />
@@ -407,6 +409,8 @@ export function Chat() {
           .map((item, index: number) => (
             <div
               key={item.message.id}
+              tabIndex={0}
+              aria-label={`${item.message.role === "user" ? "You" : "Assistant"}, message ${index + 1}`}
               style={{
                 minHeight: index === history.length - 1 ? "200px" : 0,
               }}
