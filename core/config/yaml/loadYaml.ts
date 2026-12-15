@@ -522,7 +522,7 @@ export async function loadContinueConfigFromYaml(options: {
   // TODO: override several of these values with user/org shared config
   // Don't try catch this - has security implications and failure should be fatal
   const sharedConfig = new GlobalContext().getSharedConfig();
-  const withShared = modifyAnyConfigWithSharedConfig(
+  let withShared = modifyAnyConfigWithSharedConfig(
     continueConfig,
     sharedConfig,
   );
