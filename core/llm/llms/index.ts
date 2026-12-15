@@ -11,6 +11,7 @@ import { renderTemplatedString } from "../../util/handlebars/renderTemplatedStri
 import { BaseLLM } from "../index";
 import Abliteration from "./Abliteration";
 import AceDataCloud from "./AceDataCloud";
+import AGIone from "./AGIone";
 import AIgateway from "./AIgateway";
 import AmdTokenLab from "./AmdTokenLab";
 import Anthropic from "./Anthropic";
@@ -122,6 +123,7 @@ export const LLMClasses = [
   AceDataCloud,
   Abliteration,
   Gonkabroker,
+  AGIone,
   Anthropic,
   CloudRu,
   Selectel,

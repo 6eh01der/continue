@@ -1,3 +1,4 @@
+import { AGIone } from "./providers/agione.js";
 import { AmdTokenLab } from "./providers/amdTokenLab.js";
 import { Anthropic } from "./providers/anthropic.js";
 import { AtlasCloud } from "./providers/atlascloud.js";
@@ -22,6 +23,7 @@ import { LlmInfoWithProvider, ModelProvider, UseCase } from "./types.js";
 
 export const allModelProviders: ModelProvider[] = [
   OpenAi,
+  AGIone,
   Gemini,
   Anthropic,
   AtlasCloud,
