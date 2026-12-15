@@ -27,6 +27,31 @@ describe("OpenAI Adapter Tests", () => {
     },
   });
 
+  it("includes streaming usage by default unless stream options are disabled", () => {
+    const body = {
+      model: "gpt-4",
+      messages: [{ role: "user" as const, content: "hello" }],
+      stream: true as const,
+    };
+    const defaultApi = new OpenAIApi({
+      provider: "openai",
+      apiKey: "test-api-key",
+    });
+    const disabledApi = new OpenAIApi({
+      provider: "openai",
+      apiKey: "test-api-key",
+      streamOptions: false,
+    });
+
+    expect(defaultApi.modifyChatBody({ ...body })).toHaveProperty(
+      "stream_options.include_usage",
+      true,
+    );
+    expect(disabledApi.modifyChatBody({ ...body })).not.toHaveProperty(
+      "stream_options",
+    );
+  });
+
   describe("shouldUseResponsesEndpoint", () => {
     it("should use responses endpoint on official apiBase for responses models", () => {
       const api = new OpenAIApi({

@@ -332,6 +332,7 @@ export abstract class BaseLLM implements ILLM {
             ...this._llmOptions.env,
           },
       useResponsesApi: this._llmOptions.useResponsesApi,
+      streamOptions: this._llmOptions.streamOptions,
     });
   }
 
