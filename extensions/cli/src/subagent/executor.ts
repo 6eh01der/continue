@@ -8,6 +8,8 @@ import type { ToolCallPreview } from "../tools/types.js";
 import { escapeEvents } from "../util/cli.js";
 import { logger } from "../util/logger.js";
 
+let isInsideSubagent = false;
+
 /**
  * Options for executing a subagent
  */
@@ -112,6 +114,14 @@ async function withSubagentExecutionLock<T>(fn: () => Promise<T>): Promise<T> {
 export async function executeSubAgent(
   options: SubAgentExecutionOptions,
 ): Promise<SubAgentResult> {
+  if (isInsideSubagent) {
+    return {
+      success: false,
+      response: "",
+      error: "Nested subagent invocation is not allowed",
+    };
+  }
+
   return withSubagentExecutionLock(() => executeSubAgentImpl(options));
 }
 
@@ -137,6 +147,8 @@ async function executeSubAgentImpl(
     onToolPermissionRequest,
     permissionSnapshot,
   } = options;
+
+  isInsideSubagent = true;
 
   try {
     logger.debug("Starting subagent execution", {
@@ -269,5 +281,7 @@ async function executeSubAgentImpl(
       response: "",
       error: error.message,
     };
+  } finally {
+    isInsideSubagent = false;
   }
 }
