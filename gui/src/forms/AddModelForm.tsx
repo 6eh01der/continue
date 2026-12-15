@@ -1,6 +1,6 @@
 import {
-    ArrowPathIcon,
-    ArrowTopRightOnSquareIcon,
+  ArrowPathIcon,
+  ArrowTopRightOnSquareIcon,
 } from "@heroicons/react/24/outline";
 import { useCallback, useContext, useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
@@ -12,13 +12,13 @@ import { useAuth } from "../context/Auth";
 import { IdeMessengerContext } from "../context/IdeMessenger";
 import { completionParamsInputs } from "../pages/AddNewModel/configs/completionParamsInputs";
 import {
-    fetchProviderModels,
-    initializeDynamicModels,
+  fetchProviderModels,
+  initializeDynamicModels,
 } from "../pages/AddNewModel/configs/fetchProviderModels";
 import { DisplayInfo, ModelPackage } from "../pages/AddNewModel/configs/models";
 import {
-    ProviderInfo,
-    providers,
+  ProviderInfo,
+  providers,
 } from "../pages/AddNewModel/configs/providers";
 
 interface AddModelFormProps {
