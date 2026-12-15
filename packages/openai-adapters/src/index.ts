@@ -247,6 +247,26 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return new OrcaRouterApi(config);
     case "clawrouter":
       return new ClawRouterApi(config);
+    case "cloudru":
+      return openAICompatible("https://foundation-models.api.cloud.ru/v1/", config);
+    case "selectel":
+      return openAICompatible("https://api.tf.selcloud.ru/v1/", config);
+    case "yandex":
+      return openAICompatible(
+        "https://llm.api.cloud.yandex.net/v1/",
+        {
+          ...config,
+          requestOptions: {
+            ...config.requestOptions,
+            headers: {
+              ...config.requestOptions?.headers,
+              ...(config.projectId
+                ? { "OpenAI-Project": config.projectId }
+                : {}),
+            },
+          },
+        },
+      );
     case "fantastico":
       return new FantasticoApi(config);
     case "llama.cpp":

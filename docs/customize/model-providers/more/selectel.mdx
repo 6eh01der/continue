@@ -1,0 +1,77 @@
+---
+title: "Selectel Token Factory"
+description: "Configure Selectel Token Factory with Continue to use DeepSeek, Qwen, and GLM models hosted in Selectel data centers"
+---
+
+Selectel Token Factory provides an OpenAI-compatible inference API for open generative models deployed on Selectel infrastructure.
+
+<Info>
+  Sign in to the Selectel Control Panel, open Products → Token Factory, and click Create API key to get your key.
+</Info>
+
+## Chat Model
+
+We recommend configuring DeepSeek-V4.1-Flash-1017 or Qwen4-35B-A3B as your chat model.
+
+<Tabs>
+  <Tab title="YAML">
+    ```yaml title="config.yaml"
+    name: My Config
+    version: 0.0.1
+    schema: v1
+    models:
+      - name: DeepSeek V4.1 Flash (Selectel)
+        provider: selectel
+        model: DeepSeek-V4.1-Flash-1017
+        apiKey: ${{ secrets.SELECTEL_API_KEY }}
+        roles:
+          - chat
+          - edit
+          - apply 
+    ```
+  </Tab>
+  <Tab title="JSON (Deprecated)">
+    ```json title="config.json"
+    {
+        "models": [
+            {
+                "title": "DeepSeek V4.1 Flash (Selectel)",
+                "provider": "selectel",
+                "model": "DeepSeek-V4.1-Flash-1017",
+                "apiKey": "<YOUR_SELECTEL_API_KEY>"
+            }
+        ]
+    } 
+    ```
+  </Tab>
+</Tabs>
+
+## Autocomplete Model
+
+<Tabs>
+  <Tab title="YAML">
+    ```yaml title="config.yaml"
+    models:
+      - name: GLM 5.3 Flash (Selectel)
+        provider: selectel
+        model: GLM-5.3-flash
+        apiKey: ${{ secrets.SELECTEL_API_KEY }}
+        roles:
+          - autocomplete 
+    ```
+  </Tab>
+  <Tab title="JSON (Deprecated)">
+    ```json title="config.json"
+    {
+        "tabAutocompleteModel": {
+            "title": "GLM 5.3 Flash (Selectel)",
+            "provider": "selectel",
+            "model": "GLM-5.3-flash",
+            "apiKey": "<YOUR_SELECTEL_API_KEY>"
+        }
+    } 
+    ```
+  </Tab>
+</Tabs>
+
+[View the source](https://github.com/6eh01der/continue/blob/main/core/llm/llms/Selectel.ts)

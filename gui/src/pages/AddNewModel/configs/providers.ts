@@ -1459,6 +1459,91 @@ To get started, [register](https://dataplatform.cloud.ibm.com/registration/stepo
       },
     ],
   },
+  cloudru: {
+    title: "Cloud.ru",
+    provider: "cloudru",
+    refPage: "cloudru",
+    description:
+      "OpenAI-compatible inference API for LLMs, embeddings, and rerankers on Cloud.ru.",
+    longDescription:
+      "Access LLMs, embedding models, and rerankers through the [Cloud.ru Console](https://cloud.ru).",
+    tags: [ModelProviderTags.RequiresApiKey, ModelProviderTags.OpenSource],
+    collectInputFor: [
+      {
+        inputType: "text",
+        key: "apiKey",
+        label: "API Key",
+        placeholder: "Enter your Cloud.ru API key",
+        required: true,
+      },
+    ],
+    packages: [
+      models.cloudRuDeepSeekV4Pro,
+      models.cloudRuQwen3CoderNext,
+      models.cloudRuBgeM3,
+      models.cloudRuBgeRerankerV2M3,
+      { ...models.AUTODETECT },
+    ],
+    apiKeyUrl: "https://cloud.ru",
+  },
+  selectel: {
+    title: "Selectel Token Factory",
+    provider: "selectel",
+    refPage: "selectel",
+    description:
+      "OpenAI-compatible inference for DeepSeek, Qwen, and GLM models on Selectel infrastructure.",
+    longDescription:
+      "Selectel Token Factory provides an OpenAI-compatible API for generative models hosted in Selectel data centers. Create an API key in the [Selectel Control Panel](https://selectel.ru).",
+    tags: [ModelProviderTags.RequiresApiKey, ModelProviderTags.OpenSource],
+    collectInputFor: [
+      {
+        inputType: "text",
+        key: "apiKey",
+        label: "API Key",
+        placeholder: "Enter your Selectel Token Factory API key",
+        required: true,
+      },
+    ],
+    packages: [
+      models.selectelDeepSeekV41,
+      models.selectelQwen4_35B,
+      models.selectelGlm53Flash,
+      { ...models.AUTODETECT },
+    ],
+    apiKeyUrl: "https://selectel.ru",
+  },
+  yandex: {
+    title: "Yandex AI Studio",
+    provider: "yandex",
+    refPage: "yandex",
+    description:
+      "OpenAI-compatible API for Alice AI, YandexGPT, open models, and embeddings on Yandex Cloud.",
+    longDescription:
+      "Yandex Cloud AI Studio provides an OpenAI-compatible API for generative and embedding models. Obtain an API key and Folder ID in the [Yandex Cloud Console](https://yandex.cloud).",
+    tags: [ModelProviderTags.RequiresApiKey],
+    collectInputFor: [
+      {
+        inputType: "text",
+        key: "apiKey",
+        label: "API Key",
+        placeholder: "Enter your Yandex Cloud API key",
+        required: true,
+      },
+      {
+        inputType: "text",
+        key: "projectId",
+        label: "Folder ID",
+        placeholder: "Enter your Yandex Cloud folder ID (e.g. b1g...)",
+        required: true,
+      },
+    ],
+    packages: [
+      models.yandexAliceAiLlm,
+      models.yandexTextEmbeddings,
+      { ...models.AUTODETECT },
+    ],
+    apiKeyUrl: "https://console.yandex.cloud",
+  },
   nebius: {
     title: "Nebius AI Studio",
     provider: "nebius",

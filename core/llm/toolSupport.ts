@@ -613,6 +613,44 @@ export const PROVIDER_TOOL_SUPPORT: Record<string, (model: string) => boolean> =
 
       return !unsupported.includes(model.toLowerCase());
     },
+    cloudru: (model) => {
+      const lower = model.toLowerCase();
+      if (
+        lower.includes("embedding") ||
+        lower.includes("reranker") ||
+        lower.includes("whisper") ||
+        lower.includes("ocr") ||
+        lower.includes("gigachat-2-max")
+      ) {
+        return false;
+      }
+      return [
+        "deepseek",
+        "qwen",
+        "glm",
+        "kimi",
+        "minimax",
+        "gpt-oss",
+        "gigachat",
+        "claude",
+        "hivetrace",
+      ].some((prefix) => lower.includes(prefix));
+    },
+    selectel: (model) => {
+      const lower = model.toLowerCase();
+      return ["deepseek", "qwen", "glm"].some((prefix) =>
+        lower.includes(prefix),
+      );
+    },
+    yandex: (model) => {
+      const lower = model.toLowerCase();
+      if (lower.startsWith("emb://") || lower.startsWith("art://")) {
+        return false;
+      }
+      return ["aliceai", "yandexgpt", "deepseek", "qwen", "glm"].some((name) =>
+        lower.includes(name),
+      );
+    },
   };
 
 export function isRecommendedAgentModel(modelName: string): boolean {

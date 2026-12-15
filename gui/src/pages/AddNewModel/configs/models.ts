@@ -97,6 +97,112 @@ export const models: { [key: string]: ModelPackage } = {
     providerOptions: ["nanogpt"],
     isOpenSource: false,
   },
+  // Cloud.ru Foundation Models
+  cloudRuDeepSeekV4Pro: {
+    title: "DeepSeek V4 Pro",
+    description:
+      "DeepSeek V4 Pro reasoning and coding model with tool calling.",
+    params: {
+      title: "DeepSeek V4 Pro",
+      model: "deepseek-ai/DeepSeek-V4-Pro",
+      contextLength: 131_072,
+      roles: ["chat", "edit", "apply"],
+    },
+    providerOptions: ["cloudru"],
+    isOpenSource: true,
+  },
+  cloudRuQwen3CoderNext: {
+    title: "Qwen3 Coder Next",
+    description:
+      "Fast coding model suitable for chat and tab autocomplete.",
+    params: {
+      title: "Qwen3 Coder Next",
+      model: "Qwen/Qwen3-Coder-Next",
+      contextLength: 131_072,
+      roles: ["chat", "edit", "apply", "autocomplete"],
+    },
+    providerOptions: ["cloudru"],
+    isOpenSource: true,
+  },
+  cloudRuGigaChat35: {
+    title: "GigaChat 3.5 432B",
+    description:
+      "Flagship GigaChat 3.5 MoE model on Cloud.ru Evolution.",
+    params: {
+      title: "GigaChat 3.5 432B",
+      model: "ai-sage/GigaChat3.5-432B-A28B",
+      contextLength: 131_072,
+      roles: ["chat", "edit", "apply"],
+    },
+    providerOptions: ["cloudru"],
+    isOpenSource: false,
+  },
+  cloudRuBgeM3: {
+    title: "BAAI bge-m3 (Embeddings)",
+    description: "Multilingual embedding model for codebase indexing.",
+    params: {
+      title: "BAAI bge-m3",
+      model: "BAAI/bge-m3",
+      roles: ["embed"],
+    },
+    providerOptions: ["cloudru"],
+    isOpenSource: true,
+  },
+  cloudRuBgeRerankerV2M3: {
+    title: "BAAI bge-reranker-v2-m3 (Rerank)",
+    description: "Multilingual reranker model for codebase retrieval.",
+    params: {
+      title: "BAAI bge-reranker-v2-m3",
+      model: "BAAI/bge-reranker-v2-m3",
+      roles: ["rerank"],
+    },
+    providerOptions: ["cloudru"],
+    isOpenSource: true,
+  },
+  selectelQwen4_35B: {
+    title: "Qwen4 35B A3B",
+    description: "Qwen4 35B MoE model on Selectel Token Factory.",
+    params: {
+      title: "Qwen4 35B A3B",
+      model: "Qwen4-35B-A3B",
+      contextLength: 1_048_576,
+    },
+    providerOptions: ["selectel"],
+    isOpenSource: true,
+  },
+  selectelGlm53Flash: {
+    title: "GLM 5.3 Flash",
+    description: "Fast GLM 5.3 Flash model on Selectel Token Factory.",
+    params: {
+      title: "GLM 5.3 Flash",
+      model: "GLM-5.3-flash",
+      contextLength: 262_144,
+    },
+    providerOptions: ["selectel"],
+    isOpenSource: true,
+  },
+  yandexAliceAiLlm: {
+    title: "Alice AI LLM",
+    description: "Yandex's flagship generative and reasoning model.",
+    params: {
+      title: "Alice AI LLM",
+      model: "aliceai-llm",
+      contextLength: 131_072,
+    },
+    providerOptions: ["yandex"],
+    isOpenSource: false,
+  },
+  yandexTextEmbeddings: {
+    title: "Yandex Text Embeddings",
+    description: "Text embedding model for semantic search and RAG.",
+    params: {
+      title: "Yandex Text Embeddings",
+      model: "text-embeddings/latest",
+      contextLength: 2_048,
+    },
+    providerOptions: ["yandex"],
+    isOpenSource: false,
+  },
   aceDataCloudSol: {
     title: "GPT-5.6 Sol",
     description: "A chat model available from Ace Data Cloud.",
