@@ -27,6 +27,7 @@ import CloudRu from "./CloudRu";
 import Cohere from "./Cohere";
 import CometAPI from "./CometAPI";
 import CrowLLM from "./CrowLLM";
+import Crusoe from "./Crusoe";
 import DeepInfra from "./DeepInfra";
 import Deepseek from "./Deepseek";
 import DemonRoute from "./DemonRoute";
@@ -174,6 +175,7 @@ export const LLMClasses = [
   NanoGPT,
   Nebius,
   Kitani,
+  Crusoe,
   Nous,
   Venice,
   VertexAI,
