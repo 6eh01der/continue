@@ -43,6 +43,7 @@ import FuturMix from "./FuturMix";
 import Gemini from "./Gemini";
 import Gisoo from "./Gisoo";
 import GitGot from "./GitGot";
+import Gonkabroker from "./Gonkabroker";
 import Groq from "./Groq";
 import HopBase from "./HopBase";
 import HuggingFaceInferenceAPI from "./HuggingFaceInferenceAPI";
@@ -117,6 +118,7 @@ export const LLMClasses = [
   AmdTokenLab,
   AceDataCloud,
   Abliteration,
+  Gonkabroker,
   Anthropic,
   CloudRu,
   Selectel,

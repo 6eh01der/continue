@@ -89,6 +89,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("aigateway"),
     z.literal("neurorouters"),
     z.literal("abliteration"),
+    z.literal("gonkabroker"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),

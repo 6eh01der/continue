@@ -110,6 +110,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "aigateway",
   "neurorouters",
   "abliteration",
+  "gonkabroker",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -355,6 +356,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "aigateway",
   "neurorouters",
   "abliteration",
+  "gonkabroker",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {

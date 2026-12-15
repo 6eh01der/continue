@@ -252,6 +252,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://neurorouters.com/api/v1/", config);
     case "abliteration":
       return openAICompatible("https://api.abliteration.ai/v1/", config);
+    case "gonkabroker":
+      return openAICompatible("https://proxy.gonkabroker.com/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":
