@@ -51,6 +51,11 @@ const PROVIDER_MAP: Record<string, AiSdkProviderCreator> = {
       ...options,
       baseURL: options.baseURL ?? "https://api.orcarouter.ai/v1/",
     }),
+  manifest: (options) =>
+    createOpenAI({
+      ...options,
+      baseURL: options.baseURL ?? "https://app.manifest.build/v1/",
+    }),
 };
 
 export class AiSdkApi implements BaseLlmApi {

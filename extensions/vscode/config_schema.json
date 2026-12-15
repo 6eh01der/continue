@@ -218,6 +218,7 @@
             "openrouter",
             "orcarouter",
             "clawrouter",
+            "manifest",
             "sambanova",
             "nvidia",
             "vllm",

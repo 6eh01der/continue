@@ -62,6 +62,7 @@ import Llamafile from "./Llamafile";
 import LlamaStack from "./LlamaStack";
 import LMStudio from "./LMStudio";
 import Malibu from "./Malibu";
+import Manifest from "./Manifest";
 import Mimo from "./Mimo";
 import MiniMax from "./MiniMax";
 import Mistral from "./Mistral";
@@ -143,6 +144,7 @@ export const LLMClasses = [
   LiteLLM,
   LMStudio,
   Malibu,
+  Manifest,
   Mistral,
   Mimo,
   MiniMax,

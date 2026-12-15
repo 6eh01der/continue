@@ -18,6 +18,7 @@ import { InceptionApi } from "./apis/Inception.js";
 import { InferockApi } from "./apis/Inferock.js";
 import { JinaApi } from "./apis/Jina.js";
 import { LlamastackApi } from "./apis/LlamaStack.js";
+import { ManifestApi } from "./apis/Manifest.js";
 import { MiniMaxApi } from "./apis/MiniMax.js";
 import { MockApi } from "./apis/Mock.js";
 import { MoonshotApi } from "./apis/Moonshot.js";
@@ -279,6 +280,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       );
     case "fantastico":
       return new FantasticoApi(config);
+    case "manifest":
+      return new ManifestApi(config);
     case "llama.cpp":
     case "llamafile":
       return openAICompatible("http://localhost:8000/", config);
