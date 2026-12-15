@@ -89,6 +89,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "atlascloud",
   "spark",
   "groq",
+  "chutes",
   "gemini",
   "docker",
   "nous",

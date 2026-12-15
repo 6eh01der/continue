@@ -24,6 +24,7 @@ import Bedrock from "./Bedrock";
 import BedrockImport from "./BedrockImport";
 import Cerebras from "./Cerebras";
 import CheaperInference from "./CheaperInference";
+import Chutes from "./Chutes";
 import ClawRouter from "./ClawRouter";
 import Cloudflare from "./Cloudflare";
 import CloudRu from "./CloudRu";
@@ -191,6 +192,7 @@ export const LLMClasses = [
   TestLLM,
   Cerebras,
   CheaperInference,
+  Chutes,
   Asksage,
   NanoGPT,
   Nebius,

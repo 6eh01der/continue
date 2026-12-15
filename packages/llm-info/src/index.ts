@@ -5,6 +5,7 @@ import { AtlasCloud } from "./providers/atlascloud.js";
 import { Avian } from "./providers/avian.js";
 import { Azure } from "./providers/azure.js";
 import { Bedrock } from "./providers/bedrock.js";
+import { Chutes } from "./providers/chutes.js";
 import { Cohere } from "./providers/cohere.js";
 import { CometAPI } from "./providers/cometapi.js";
 import { Forge } from "./providers/forge.js";
@@ -47,6 +48,7 @@ export const allModelProviders: ModelProvider[] = [
   xAI,
   zAI,
   Avian,
+  Chutes,
 ];
 
 export const allLlms: LlmInfoWithProvider[] = allModelProviders.flatMap(
