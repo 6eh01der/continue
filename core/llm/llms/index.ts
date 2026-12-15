@@ -34,6 +34,7 @@ import Deepseek from "./Deepseek";
 import DemonRoute from "./DemonRoute";
 import DenizenBlu from "./DenizenBlu";
 import Docker from "./Docker";
+import EdenAI from "./EdenAI";
 import Fantastico from "./Fantastico";
 import Fireworks from "./Fireworks";
 import Flowise from "./Flowise";
@@ -161,6 +162,7 @@ export const LLMClasses = [
   Deepseek,
   DenizenBlu,
   Docker,
+  EdenAI,
   Msty,
   Azure,
   WatsonX,
