@@ -37,7 +37,7 @@ export class ContinueServerClient implements IContinueServerClient {
   public async getConfig(): Promise<{ configJson: string }> {
     const userToken = await this.userToken;
     const response = await fetchwithRequestOptions(
-      new URL("sync", this.url).href,
+      new URL("sync", this.url),
       {
         method: "GET",
         headers: {
