@@ -255,14 +255,10 @@ function TipTapEditorInner(props: TipTapEditorProps) {
           }
           if (result) {
             const [_, dataUrl] = result;
-            editor
-              .chain()
-              .focus()
-              .insertContent({
-                type: "image",
-                attrs: { src: dataUrl },
-              })
-              .run();
+            editor.commands.insertContentAt(0, {
+              type: "image",
+              attrs: { src: dataUrl },
+            });
           }
         });
         event.preventDefault();
@@ -293,14 +289,10 @@ function TipTapEditorInner(props: TipTapEditorProps) {
               }
               if (result) {
                 const [_, dataUrl] = result;
-                editor
-                  .chain()
-                  .focus()
-                  .insertContent({
-                    type: "image",
-                    attrs: { src: dataUrl },
-                  })
-                  .run();
+                editor.commands.insertContentAt(0, {
+                  type: "image",
+                  attrs: { src: dataUrl },
+                });
               }
             });
           }}
