@@ -39,7 +39,6 @@ const StyledMarkdown = styled.div<{
 }>`
   min-width: 0;
   max-width: 100%;
-
   h1 {
     font-size: 1.25em;
   }
