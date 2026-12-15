@@ -9,7 +9,7 @@ import {
   countTokens,
   getTokenCountingBufferSafety,
   pruneLinesFromBottom,
-  pruneLinesFromTop,
+  pruneLinesFromTop
 } from "../../llm/countTokens";
 import { getUriPathBasename } from "../../util/uri";
 import { SnippetPayload } from "../snippets";

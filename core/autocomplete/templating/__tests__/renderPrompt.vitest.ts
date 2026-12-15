@@ -26,12 +26,14 @@ vi.mock("../../../llm/countTokens", () => {
   const pruneLinesFromBottom = (str: string, allowed: number) =>
     str.slice(0, allowed);
   const getTokenCountingBufferSafety = () => 0;
+  const MIN_RESPONSE_TOKENS = 1000;
 
   return {
     countTokens,
     pruneLinesFromTop,
     pruneLinesFromBottom,
     getTokenCountingBufferSafety,
+    MIN_RESPONSE_TOKENS,
   };
 });
 
