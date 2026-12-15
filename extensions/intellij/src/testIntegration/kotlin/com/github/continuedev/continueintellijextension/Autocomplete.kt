@@ -38,6 +38,10 @@ class Autocomplete {
                 codeEditor {
                     click()
                     keyboard {
+                        escape() // close any popups
+                        enter()
+                        enter()
+                        enter()
                         enterText("TEST_USER_MESSAGE_0")
                         space()
                     }

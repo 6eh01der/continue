@@ -50,6 +50,8 @@ export async function activateExtension(context: vscode.ExtensionContext) {
       "config-yaml-schema.json",
     ).toString();
 
+  const yamlExtension = vscode.extensions.getExtension("redhat.vscode-yaml");
+  if (yamlExtension) {
     try {
       await yamlConfig.update(
         "schemas",
