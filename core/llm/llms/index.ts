@@ -103,6 +103,7 @@ import TextGenWebUI from "./TextGenWebUI";
 import Together from "./Together";
 import TokenLab from "./TokenLab";
 import Tokenless from "./Tokenless";
+import Tokenmix from "./Tokenmix";
 import UncensoredLabs from "./UncensoredLabs";
 import UnoRouter from "./UnoRouter";
 import Venice from "./Venice";
@@ -212,6 +213,7 @@ export const LLMClasses = [
   AIgateway,
   Scalattice,
   TokenLab,
+  Tokenmix,
   Scaleway,
   Relace,
   Inception,
