@@ -99,6 +99,7 @@ import TextGenWebUI from "./TextGenWebUI";
 import Together from "./Together";
 import Tokenless from "./Tokenless";
 import UncensoredLabs from "./UncensoredLabs";
+import UnoRouter from "./UnoRouter";
 import Venice from "./Venice";
 import VertexAI from "./VertexAI";
 import Vllm from "./Vllm";
@@ -179,6 +180,7 @@ export const LLMClasses = [
   Kitani,
   Crusoe,
   Nous,
+  UnoRouter,
   Venice,
   VertexAI,
   xAI,

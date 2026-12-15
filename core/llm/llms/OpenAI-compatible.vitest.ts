@@ -32,6 +32,7 @@ import Selectel from "./Selectel.js";
 import SiliconFlow from "./SiliconFlow.js";
 import TextGenWebUI from "./TextGenWebUI.js";
 import Together from "./Together.js";
+import UnoRouter from "./UnoRouter.js";
 import Venice from "./Venice.js";
 import Vllm from "./Vllm.js";
 import Voyage from "./Voyage.js";
@@ -330,6 +331,11 @@ createOpenAISubclassTests(Mixlayer, {
 createOpenAISubclassTests(Malibu, {
   providerName: "malibu",
   defaultApiBase: "https://api.malibu.tech/v1/",
+});
+
+createOpenAISubclassTests(UnoRouter, {
+  providerName: "unorouter",
+  defaultApiBase: "https://api.unorouter.com/v1/",
 });
 
 createOpenAISubclassTests(LMStudio, {
