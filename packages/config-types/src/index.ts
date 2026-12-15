@@ -73,6 +73,7 @@ export const modelDescriptionSchema = z.object({
     "atlascloud",
     "malibu",
     "spark",
+    "abliteration",
   ]),
   model: z.string(),
   apiKey: z.string().optional(),

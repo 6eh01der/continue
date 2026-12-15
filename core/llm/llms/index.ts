@@ -9,6 +9,7 @@ import {
 } from "../..";
 import { renderTemplatedString } from "../../util/handlebars/renderTemplatedString";
 import { BaseLLM } from "../index";
+import Abliteration from "./Abliteration";
 import AceDataCloud from "./AceDataCloud";
 import AIgateway from "./AIgateway";
 import AmdTokenLab from "./AmdTokenLab";
@@ -111,6 +112,7 @@ import zAI from "./zAI";
 export const LLMClasses = [
   AmdTokenLab,
   AceDataCloud,
+  Abliteration,
   Anthropic,
   CloudRu,
   Selectel,
