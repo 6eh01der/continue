@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { evaluateTerminalCommandSecurity, ToolPolicy } from "../src/index.js";
+import { describe, expect, it } from "vitest";
+import { evaluateTerminalCommandSecurity } from "../src/index.js";
 
 describe("evaluateTerminalCommandSecurity", () => {
   describe("Critical Risk - Always Disabled", () => {
@@ -1359,6 +1359,13 @@ describe("evaluateTerminalCommandSecurity", () => {
         'echo "<(date)"',
       );
       expect(result).toBe("allowedWithoutPermission");
+    });
+    it("should evaluate critical commands inside process substitution", () => {
+      const result = evaluateTerminalCommandSecurity(
+        "allowedWithoutPermission",
+        "diff <(sudo cat /etc/shadow) expected.txt",
+      );
+      expect(result).toBe("disabled");
     });
   });
 
