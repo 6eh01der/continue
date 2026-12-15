@@ -104,6 +104,7 @@ import Together from "./Together";
 import TokenLab from "./TokenLab";
 import Tokenless from "./Tokenless";
 import Tokenmix from "./Tokenmix";
+import TrustedRouter from "./TrustedRouter";
 import UncensoredLabs from "./UncensoredLabs";
 import UnoRouter from "./UnoRouter";
 import Venice from "./Venice";
@@ -177,6 +178,7 @@ export const LLMClasses = [
   OrcaRouter,
   Requesty,
   ClawRouter,
+  TrustedRouter,
   Nvidia,
   Vllm,
   SambaNova,
