@@ -556,6 +556,15 @@ export const PROVIDER_TOOL_SUPPORT: Record<string, (model: string) => boolean> =
 
       return toolSupportingPrefixes.some((prefix) => lower.startsWith(prefix));
     },
+    avian: (model) => {
+      const lower = model.toLowerCase();
+      return (
+        lower.includes("deepseek") ||
+        lower.includes("glm") ||
+        lower.includes("kimi") ||
+        lower.includes("minimax")
+      );
+    },
     moonshot: (model) => {
       // support moonshot models
       // https://platform.moonshot.ai/docs/pricing/chat#concepts

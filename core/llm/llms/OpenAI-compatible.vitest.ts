@@ -39,6 +39,7 @@ import Voyage from "./Voyage.js";
 import xAI from "./xAI.js";
 // import Relace from "./Relace.js"; // Skip - causing import issues
 import AmdTokenLab from "./AmdTokenLab.js";
+import Avian from "./Avian.js";
 import DemonRoute from "./DemonRoute.js";
 import FunctionNetwork from "./FunctionNetwork.js";
 import Kitani from "./Kitani.js";
@@ -561,4 +562,9 @@ createOpenAISubclassTests(Selectel, {
 createOpenAISubclassTests(Yandex, {
   providerName: "yandex",
   defaultApiBase: "https://llm.api.cloud.yandex.net/v1/",
+});
+
+createOpenAISubclassTests(Avian, {
+  providerName: "avian",
+  defaultApiBase: "https://api.avian.io/v1/",
 });

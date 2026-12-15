@@ -18,6 +18,7 @@ import Anthropic from "./Anthropic";
 import ApiRoute from "./ApiRoute";
 import Asksage from "./Asksage";
 import AtlasCloud from "./AtlasCloud";
+import Avian from "./Avian";
 import Azure from "./Azure";
 import Bedrock from "./Bedrock";
 import BedrockImport from "./BedrockImport";
@@ -230,6 +231,7 @@ export const LLMClasses = [
   TARS,
   zAI,
   YApi,
+  Avian,
 ];
 
 export async function llmFromDescription(

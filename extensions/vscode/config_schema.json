@@ -267,7 +267,8 @@
             "outrcore",
             "inferock",
             "fantastico",
-            "api-route"
+            "api-route",
+            "avian"
           ],
           "markdownEnumDescriptions": [
             "### OpenAI\nUse gpt-4, gpt-3.5-turbo, or any other OpenAI model. See [here](https://openai.com/product#made-for-developers) to obtain an API key.\n\n> [Reference](https://continue.readthedocs.io/en/latest/reference/Model%20Providers/openai)",
@@ -347,7 +348,8 @@
             "### OutrCore\nOutrCore Cloud provides OpenAI-compatible inference with Strict Zero Data Retention (`X-OutrCore-ZDR: strict`) and prompt caching.\nTo get started, obtain an API key or claim a $5 GitHub free trial at [outrcore.com/cloud](https://outrcore.com/cloud).\n> [Models](https://api.outrcore.com/v1/models)",
             "### Inferock\nInferock Serve featuring Dane, a hybrid frontier-class reasoning model with a 1M context window and tool calling. Copy your API key and Gateway base URL from Settings -> Inferock keys at [inferock.ai](https://inferock.ai/docs/dane/).",
             "### Fantastico\nFantastico lets a company give each developer their own account key with a preallocated budget, while paying a single, controlled bill. It does not proxy inference: requests go directly to the model provider. To get started, ask your Fantastico administrator for an account key (`ck-fant-…`).\n> [Reference](https://docs.continue.dev/customize/model-providers/more/fantastico)",
-            "### API Route\nAPI Route is an enterprise-grade OpenAI-compatible API aggregation platform providing access to Claude 3.7, DeepSeek V3/R1, GPT-4o, Gemini 2.5, Qwen, and more with global routing acceleration.\nTo get started, create an account and get an API key at [api-route.com](https://www.api-route.com).\n> [Models](https://www.api-route.com)"
+            "### API Route\nAPI Route is an enterprise-grade OpenAI-compatible API aggregation platform providing access to Claude 3.7, DeepSeek V3/R1, GPT-4o, Gemini 2.5, Qwen, and more with global routing acceleration.\nTo get started, create an account and get an API key at [api-route.com](https://www.api-route.com).\n> [Models](https://www.api-route.com)",
+            "### Avian\nAvian provides an OpenAI-compatible API with access to leading AI models including DeepSeek, Kimi, GLM, and MiniMax. To get started, obtain an API key from [avian.io](https://avian.io)."
           ],
           "type": "string"
         },
@@ -601,7 +603,8 @@
                   "uncensoredlabs",
                   "hopbase",
                   "fantastico",
-                  "demonroute"
+                  "demonroute",
+                  "avian"
                 ]
               }
             },
