@@ -11,12 +11,10 @@ import {
 import type {
   EasyInputMessage,
   Response as OpenAIResponse,
-  ResponseFunctionCallArgumentsDeltaEvent,
   ResponseFunctionToolCall,
   ResponseInput,
   ResponseInputItem,
   ResponseInputMessageContentList,
-  ResponseOutputItem,
   ResponseOutputItemAddedEvent,
   ResponseOutputItemDoneEvent,
   ResponseOutputMessage,
@@ -27,7 +25,7 @@ import type {
   ResponseReasoningTextDeltaEvent,
   ResponseReasoningTextDoneEvent,
   ResponseStreamEvent,
-  ResponseTextDeltaEvent,
+  ResponseTextDeltaEvent
 } from "openai/resources/responses/responses.mjs";
 
 import {
@@ -157,20 +155,31 @@ export function toChatMessage(
     // Add tool calls if present. Keep provider extras such as Gemini's
     // extra_content.thought_signature so the next request is not rejected.
     if (message.toolCalls) {
-      msg.tool_calls = message.toolCalls.map((toolCall) => ({
-        id: toolCall.id!,
-        type: toolCall.type!,
-        function: {
-          name: toolCall.function?.name!,
-          arguments: toolCall.function?.arguments || "{}",
-        },
-        ...((toolCall as { extra_content?: unknown }).extra_content
-          ? {
-              extra_content: (toolCall as { extra_content?: unknown })
-                .extra_content,
-            }
-          : {}),
-      }));
+      msg.tool_calls = message.toolCalls.map((toolCall) => {
+        // Sanitize arguments — ensure valid JSON to prevent vLLM 400 errors
+        // when malformed tool arguments from previous turns are sent back in history
+        let args = toolCall.function?.arguments || "{}";
+        try {
+          JSON.parse(args);
+        } catch {
+          // If arguments are not valid JSON, wrap them to prevent server rejection
+          args = JSON.stringify({ _raw: args });
+        }
+        return {
+          id: toolCall.id!,
+          type: toolCall.type!,
+          function: {
+            name: toolCall.function?.name!,
+            arguments: args,
+          },
+          ...((toolCall as { extra_content?: unknown }).extra_content
+            ? {
+                extra_content: (toolCall as { extra_content?: unknown })
+                  .extra_content,
+              }
+            : {}),
+        };
+      });
     }
 
     if ((message as { extra_content?: unknown }).extra_content) {
