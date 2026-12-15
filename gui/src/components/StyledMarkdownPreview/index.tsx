@@ -76,6 +76,8 @@ const StyledMarkdown = styled.div<{
     max-width: 100%;
     overflow-x: ${(props) =>
       props.whiteSpace === "pre-wrap" ? "hidden" : "auto"};
+    box-sizing: border-box;
+    min-width: 0;
     overflow-y: hidden;
 
     padding: 8px;
@@ -85,6 +87,8 @@ const StyledMarkdown = styled.div<{
     span.line:empty {
       display: none;
     }
+    overflow-wrap: anywhere;
+    word-break: break-word;
     word-wrap: break-word;
     border-radius: 0.3125rem;
     background-color: ${vscEditorBackground};
