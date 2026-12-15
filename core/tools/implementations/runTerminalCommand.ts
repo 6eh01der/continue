@@ -66,10 +66,9 @@ function getShellCommand(command: string): { shell: string; args: string[] } {
         args: ["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-Command", command],
       };
     }
-    const cmd = process.env.COMSPEC || "cmd.exe";
     return {
-      shell: cmd,
-      args: ["/C", command],
+      shell: process.env.COMSPEC || "cmd.exe",
+      args: ["/D", "/S", "/C", command],
     };
   } else {
     // Unix/macOS: Use standard shell without login profile to ensure reliable agent output
@@ -384,7 +383,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
             }
           });
 
-          childProc.on("error", (error) => {
+          childProc.on("error", (error: NodeJS.ErrnoException) => {
             // Clear timeout on error
             if (timeoutId) {
               clearTimeout(timeoutId);
@@ -403,6 +402,15 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
               }
               // Remove from foreground tracking if it was tracked
               removeRunningProcess(toolCallId);
+            }
+
+            // If PowerShell failed to spawn on Windows (e.g., blocked by corporate policy),
+            // mark it unavailable so future calls fall back to cmd.exe automatically.
+            if (
+              process.platform === "win32" &&
+              (error.code === "UNKNOWN" || error.code === "ENOENT")
+            ) {
+              _powershellUnavailable = true;
             }
 
             reject(error);
@@ -510,7 +518,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
                 }
               });
 
-              childProc.on("error", (error) => {
+              childProc.on("error", (error: NodeJS.ErrnoException) => {
                 // Clear timeout on error
                 if (timeoutId) {
                   clearTimeout(timeoutId);
@@ -525,6 +533,16 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
                 if (toolCallId) {
                   removeRunningProcess(toolCallId);
                 }
+
+                // If PowerShell failed to spawn on Windows (e.g., blocked by corporate policy),
+                // mark it unavailable so future calls fall back to cmd.exe automatically.
+                if (
+                  process.platform === "win32" &&
+                  (error.code === "UNKNOWN" || error.code === "ENOENT")
+                ) {
+                  _powershellUnavailable = true;
+                }
+
                 reject(error);
               });
             },
@@ -573,9 +591,16 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
             }
           });
 
-          childProc.on("error", () => {
+          childProc.on("error", (error: NodeJS.ErrnoException) => {
             if (isProcessBackgrounded(toolCallId)) {
               removeBackgroundedProcess(toolCallId);
+            }
+            // If PowerShell failed to spawn on Windows, mark it unavailable for future calls.
+            if (
+              process.platform === "win32" &&
+              (error.code === "UNKNOWN" || error.code === "ENOENT")
+            ) {
+              _powershellUnavailable = true;
             }
           });
 

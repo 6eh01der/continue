@@ -61,15 +61,7 @@ export class DocumentHistoryTracker {
     const documentHistory = this.documentContentHistoryMap.get(documentPath);
 
     if (!astHistory || !documentHistory) {
-      const lowerPath = documentPath.toLowerCase();
-      if (
-        !lowerPath.endsWith(".yaml") &&
-        !lowerPath.endsWith(".yml") &&
-        !lowerPath.endsWith(".json") &&
-        !lowerPath.endsWith(".md")
-      ) {
-        console.error(`Document ${documentPath} not found in AST tracker`);
-      }
+      console.debug(`Document ${documentPath} not found in AST tracker, adding it`);
       this.addDocument(documentPath, documentContent, ast);
       return; // Early return - document was added with initial state
     }
