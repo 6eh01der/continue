@@ -1,0 +1,46 @@
+---
+title: "Selectel AI Router"
+description: "Configure Selectel AI Router with Continue to access third-party LLMs via a unified OpenAI-compatible API"
+---
+
+[Selectel AI Router](https://docs.selectel.ru/ai-router/) provides a unified OpenAI-compatible API gateway to generative AI models hosted on third-party infrastructure with pay-per-token billing.
+
+<Info>
+Sign in to the [Selectel Control Panel](https://my.selectel.ru/login), open **Products -> AI Router**, create a router instance, and generate an API key.
+</Info>
+
+## Chat Model
+
+Selectel AI Router uses the `<provider>/<model>` naming format (for example, `z-ai/glm-5.4` or `anthropic/claude-sonnet-4.6`). Configure it using the standard `openai` provider:
+
+<Tabs>
+  <Tab title="YAML">
+
+```yaml title="config.yaml"
+models:
+  - name: Selectel AI Router
+    provider: openai
+    apiBase: https://api.selectel.ru/aig/v1/
+    model: z-ai/glm-5.4
+    apiKey: \${{ secrets.SELECTEL_AI_ROUTER_KEY }}
+```
+
+  </Tab>
+  <Tab title="JSON (Deprecated)">
+
+```json title="config.json"
+{
+  "models": [
+    {
+      "title": "Selectel AI Router",
+      "provider": "openai",
+      "apiBase": "https://api.selectel.ru/aig/v1/",
+      "model": "z-ai/glm-5.4",
+      "apiKey": "<YOUR_SELECTEL_AI_ROUTER_KEY>"
+    }
+  ]
+}
+```
+
+  </Tab>
+</Tabs>
