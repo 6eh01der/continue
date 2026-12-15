@@ -73,6 +73,7 @@ const StepsDiv = styled.div`
   min-width: 0;
   max-width: 100%;
   background-color: transparent;
+  overflow-x: hidden;
 
   & > * {
     position: relative;
