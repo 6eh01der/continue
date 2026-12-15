@@ -98,6 +98,7 @@ import Tensorix from "./Tensorix";
 import TestLLM from "./Test";
 import TextGenWebUI from "./TextGenWebUI";
 import Together from "./Together";
+import TokenLab from "./TokenLab";
 import Tokenless from "./Tokenless";
 import UncensoredLabs from "./UncensoredLabs";
 import UnoRouter from "./UnoRouter";
@@ -204,6 +205,7 @@ export const LLMClasses = [
   ApiRoute,
   AIgateway,
   Scalattice,
+  TokenLab,
   Scaleway,
   Relace,
   Inception,
