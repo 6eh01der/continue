@@ -6,6 +6,7 @@ import { Azure } from "./providers/azure.js";
 import { Bedrock } from "./providers/bedrock.js";
 import { Cohere } from "./providers/cohere.js";
 import { CometAPI } from "./providers/cometapi.js";
+import { Forge } from "./providers/forge.js";
 import { Gemini } from "./providers/gemini.js";
 import { Inception } from "./providers/inception.js";
 import { Inferock } from "./providers/inferock.js";
@@ -35,6 +36,7 @@ export const allModelProviders: ModelProvider[] = [
   Bedrock,
   Cohere,
   CometAPI,
+  Forge,
   Inception,
   Inferock,
   MiniMax,

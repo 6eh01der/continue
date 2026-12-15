@@ -261,6 +261,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://proxy.gonkabroker.com/v1/", config);
     case "tokenmix":
       return openAICompatible("https://api.tokenmix.ai/v1/", config);
+    case "forge":
+      return openAICompatible("https://api.voxell.ai/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

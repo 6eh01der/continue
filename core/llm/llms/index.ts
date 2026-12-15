@@ -39,6 +39,7 @@ import EdenAI from "./EdenAI";
 import Fantastico from "./Fantastico";
 import Fireworks from "./Fireworks";
 import Flowise from "./Flowise";
+import Forge from "./Forge";
 import FunctionNetwork from "./FunctionNetwork";
 import FuturMix from "./FuturMix";
 import Gemini from "./Gemini";
@@ -164,6 +165,7 @@ export const LLMClasses = [
   DeepInfra,
   GitGot,
   Flowise,
+  Forge,
   Groq,
   Fantastico,
   Fireworks,
