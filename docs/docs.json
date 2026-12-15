@@ -132,6 +132,7 @@
                       "customize/model-providers/more/hopbase",
                       "customize/model-providers/more/ionet",
                       "customize/model-providers/more/inferenceapis",
+                      "customize/model-providers/more/litellm",
                       "customize/model-providers/more/llamacpp",
                       "customize/model-providers/more/llamastack",
                       "customize/model-providers/more/llamay",

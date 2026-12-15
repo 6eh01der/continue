@@ -53,6 +53,7 @@ import IONet from "./IONet";
 import Kindo from "./Kindo";
 import Kitani from "./Kitani";
 import Lemonade from "./Lemonade";
+import LiteLLM from "./LiteLLM";
 import LlamaCpp from "./LlamaCpp";
 import Llamafile from "./Llamafile";
 import LlamaStack from "./LlamaStack";
@@ -133,6 +134,7 @@ export const LLMClasses = [
   OpenAI,
   OVHcloud,
   Lemonade,
+  LiteLLM,
   LMStudio,
   Malibu,
   Mistral,
