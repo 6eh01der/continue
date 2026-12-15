@@ -9,7 +9,10 @@ import { generateLines } from "core/diff/util";
 import { ApplyAbortManager } from "core/edit/applyAbortManager";
 import { streamDiffLines } from "core/edit/streamDiffLines";
 import { pruneLinesFromBottom, pruneLinesFromTop } from "core/llm/countTokens";
-import { getMarkdownLanguageTagForFile } from "core/util";
+import {
+  getMarkdownLanguageTagForFile,
+  stripReasoningFromApplyContent,
+} from "core/util";
 import { VerticalDiffManager } from "../diff/vertical/manager";
 import { openEditorAndRevealRange } from "../util/vscode";
 import { VsCodeIde } from "../VsCodeIde";
@@ -33,6 +36,8 @@ export class ApplyManager {
     toolCallId,
     isSearchAndReplace,
   }: ApplyToFilePayload) {
+    text = stripReasoningFromApplyContent(text);
+
     const editor = await this.getOrCreateEditor(filepath);
     if (!editor) {
       void vscode.window.showErrorMessage("Failed to open editor for file");
