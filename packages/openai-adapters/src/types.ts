@@ -62,6 +62,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("msty"),
     z.literal("openrouter"),
     z.literal("orcarouter"),
+    z.literal("requesty"),
     z.literal("clawrouter"),
     z.literal("fantastico"),
     z.literal("manifest"),

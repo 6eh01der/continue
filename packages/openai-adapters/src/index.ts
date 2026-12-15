@@ -258,6 +258,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return new OpenRouterApi(config);
     case "orcarouter":
       return new OrcaRouterApi(config);
+    case "requesty":
+      return openAICompatible("https://router.requesty.ai/v1/", config);
     case "clawrouter":
       return new ClawRouterApi(config);
     case "cloudru":

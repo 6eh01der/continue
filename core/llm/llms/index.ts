@@ -86,6 +86,7 @@ import OutrCore from "./OutrCore";
 import OVHcloud from "./OVHcloud";
 import { Relace } from "./Relace";
 import Replicate from "./Replicate";
+import Requesty from "./Requesty";
 import SageMaker from "./SageMaker";
 import SaladCloud from "./SaladCloud";
 import SambaNova from "./SambaNova";
@@ -173,6 +174,7 @@ export const LLMClasses = [
   WatsonX,
   OpenRouter,
   OrcaRouter,
+  Requesty,
   ClawRouter,
   Nvidia,
   Vllm,
