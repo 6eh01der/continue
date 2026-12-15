@@ -155,6 +155,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "selectel",
   "yandex",
   "acedatacloud",
+  "minimax",
   "openai",
   "nanogpt",
   "ollama",
@@ -205,6 +206,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
+  /^minimax[- ]m[34]$/,
   /llava/,
   /gpt-4-turbo/,
   /gpt-4o/,

@@ -368,3 +368,20 @@ describe("modelSupportsNextEdit", () => {
     });
   });
 });
+
+it("recognizes image-capable MiniMax models and respects an explicit override", () => {
+  expect(
+    modelSupportsImages("minimax", "MiniMax-M4", undefined, undefined),
+  ).toBe(true);
+  expect(
+    modelSupportsImages("minimax", "MiniMax-M3", undefined, undefined),
+  ).toBe(true);
+  expect(
+    modelSupportsImages("minimax", "MiniMax-M2.7", undefined, undefined),
+  ).toBe(false);
+  expect(
+    modelSupportsImages("minimax", "MiniMax-M4", undefined, {
+      uploadImage: false,
+    }),
+  ).toBe(false);
+});
