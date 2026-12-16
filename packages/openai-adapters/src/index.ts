@@ -285,6 +285,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return openAICompatible("https://api.tokenmix.ai/v1/", config);
     case "forge":
       return openAICompatible("https://api.voxell.ai/v1/", config);
+    case "chaselux":
+      return openAICompatible("https://chaselux.com/v1/", config);
     case "openrouter":
       return new OpenRouterApi(config);
     case "orcarouter":

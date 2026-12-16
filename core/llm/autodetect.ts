@@ -118,6 +118,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "neurorouters",
   "abliteration",
   "gonkabroker",
+  "chaselux",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts

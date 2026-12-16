@@ -25,6 +25,7 @@ import Azure from "./Azure";
 import Bedrock from "./Bedrock";
 import BedrockImport from "./BedrockImport";
 import Cerebras from "./Cerebras";
+import ChaseLux from "./ChaseLux";
 import CheaperInference from "./CheaperInference";
 import Chutes from "./Chutes";
 import ClawRouter from "./ClawRouter";
@@ -201,6 +202,7 @@ export const LLMClasses = [
   Cerebras,
   CheaperInference,
   Chutes,
+  ChaseLux,
   Asksage,
   NanoGPT,
   Auxen,

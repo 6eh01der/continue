@@ -100,6 +100,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("gonkabroker"),
     z.literal("tokenmix"),
     z.literal("forge"),
+    z.literal("chaselux"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),
