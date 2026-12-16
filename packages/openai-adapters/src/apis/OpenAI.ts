@@ -65,6 +65,7 @@ export class OpenAIApi implements BaseLlmApi {
         "openai-organization": null,
         "openai-project": null,
       },
+      maxRetries: 8,
     });
   }
 
