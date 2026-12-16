@@ -76,6 +76,7 @@ export const modelDescriptionSchema = z.object({
     "spark",
     "abliteration",
     "avian",
+    "sinogate",
   ]),
   model: z.string(),
   apiKey: z.string().optional(),

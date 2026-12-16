@@ -17,6 +17,7 @@ import { Mistral } from "./providers/mistral.js";
 import { Mixlayer } from "./providers/mixlayer.js";
 import { Ollama } from "./providers/ollama.js";
 import { OpenAi } from "./providers/openai.js";
+import { SinoGate } from "./providers/sinogate.js";
 import { Spark } from "./providers/spark.js";
 import { Vllm } from "./providers/vllm.js";
 import { Voyage } from "./providers/voyage.js";
@@ -45,6 +46,7 @@ export const allModelProviders: ModelProvider[] = [
   AmdTokenLab,
   Mixlayer,
   Spark,
+  SinoGate,
   xAI,
   zAI,
   Avian,

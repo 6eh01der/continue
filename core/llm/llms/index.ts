@@ -102,6 +102,7 @@ import Scalattice from "./Scalattice";
 import Scaleway from "./Scaleway";
 import Selectel from "./Selectel";
 import SiliconFlow from "./SiliconFlow";
+import SinoGate from "./SinoGate";
 import Spark from "./Spark";
 import Synap from "./Synap";
 import TARS from "./TARS";
@@ -166,6 +167,7 @@ export const LLMClasses = [
   Mixlayer,
   AtlasCloud,
   Spark,
+  SinoGate,
   Bedrock,
   BedrockImport,
   SageMaker,

@@ -183,6 +183,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return new AtlasCloudApi(config);
     case "spark":
       return new SparkApi(config);
+    case "sinogate":
+      return openAICompatible("https://api.sinogate.ai/v1/", config);
     case "sambanova":
       return openAICompatible("https://api.sambanova.ai/v1/", config);
     case "text-gen-webui":
@@ -364,7 +366,7 @@ export { AiSdkApi } from "./apis/AiSdk.js";
 export type { BaseLlmApi } from "./apis/base.js";
 export {
   PERPLEXITY_INTEGRATION_HEADER,
-  PERPLEXITY_INTEGRATION_HEADERS,
+  PERPLEXITY_INTEGRATION_HEADERS
 } from "./integrationHeaders.js";
 export type {
   AiSdkConfig,
