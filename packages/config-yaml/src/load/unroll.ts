@@ -845,6 +845,7 @@ function parseYamlOrMarkdownContent<T>(
               description: rule.description,
               prompt: rule.rule,
               invokable: rule.invokable,
+              sourceFile: rule.sourceFile,
             },
           ],
         } as T;

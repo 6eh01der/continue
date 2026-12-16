@@ -1,4 +1,5 @@
 import { PackageIdentifier } from "../interfaces/slugs.js";
+import { ConfigYaml } from "../schemas/index.js";
 import {
   fillTemplateVariables,
   getTemplateVariables,
@@ -6,7 +7,6 @@ import {
   replaceInputsWithSecrets,
   unrollBlocks,
 } from "./unroll.js";
-import { ConfigYaml } from "../schemas/index.js";
 
 describe("parseMarkdownContentOrAssistantUnrolled tests", () => {
   it("parses valid YAML content as AssistantUnrolled", () => {
@@ -117,6 +117,41 @@ model: # should be models
     const prompt = result.prompts![0];
     expect(prompt).toHaveProperty("name", "foo/bar");
     expect(prompt).toHaveProperty("prompt", dubiousContent);
+  });
+
+  it("unrolls markdown files used in prompts as prompts", async () => {
+    const markdownContent = `
+---
+name: scotty
+description: A reusable prompt
+---
+Generate a concise repair plan.
+`;
+
+    const registry = {
+      getContent: async () => markdownContent,
+    };
+
+    const result = await unrollBlocks(
+      {
+        name: "Test Agent",
+        version: "1.0.0",
+        prompts: [{ uses: "file://prompts/scotty.md" }],
+      },
+      registry,
+      undefined,
+    );
+
+    expect(result.errors).toBeUndefined();
+    expect(result.config?.rules).toBeUndefined();
+    expect(result.config?.prompts).toEqual([
+      {
+        name: "scotty",
+        description: "A reusable prompt",
+        prompt: "Generate a concise repair plan.",
+        sourceFile: "prompts/scotty.md",
+      },
+    ]);
   });
 });
 
