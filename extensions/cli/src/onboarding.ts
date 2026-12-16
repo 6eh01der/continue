@@ -131,7 +131,7 @@ export async function initializeWithOnboarding(
   const firstTime = await isFirstTime();
 
   if (configPath !== undefined) {
-    // throw an early error is configPath is invalid or has errors
+    // throw an early error if configPath is invalid or has errors
     try {
       await loadConfiguration(
         authConfig,
@@ -145,15 +145,27 @@ export async function initializeWithOnboarding(
         `Failed to load config from "${configPath}": ${errorMessage}`,
       );
     }
-
-    if (firstTime && configPath) {
+    // A successful explicit --config load implies the user is set up.
+    // Mark onboarding complete so subsequent runs without --config can
+    // fall through to their existing configuration.
+    if (firstTime) {
       await markOnboardingComplete();
     }
-
     return;
   }
 
   if (!firstTime) return;
+
+  // If the user already has a `~/.continue/config.yaml`, treat them as
+  // already configured — match the IDE behaviour and the unauthenticated
+  // fallback in configLoader.ts. No prompt, no forced login.
+  if (
+    configPath === undefined &&
+    fs.existsSync(path.join(env.continueHome, "config.yaml"))
+  ) {
+    await markOnboardingComplete();
+    return;
+  }
 
   const wasOnboarded = await runOnboardingFlow(configPath);
   if (wasOnboarded) {
