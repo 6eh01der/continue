@@ -91,6 +91,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "spark",
   "groq",
   "chutes",
+  "perplexity",
   "gemini",
   "docker",
   "nous",

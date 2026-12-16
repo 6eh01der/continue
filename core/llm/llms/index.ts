@@ -89,6 +89,7 @@ import OpenRouter from "./OpenRouter";
 import OrcaRouter from "./OrcaRouter";
 import OutrCore from "./OutrCore";
 import OVHcloud from "./OVHcloud";
+import Perplexity from "./Perplexity";
 import { Relace } from "./Relace";
 import Replicate from "./Replicate";
 import Requesty from "./Requesty";
@@ -230,6 +231,7 @@ export const LLMClasses = [
   Inception,
   Inferock,
   Infer,
+  Perplexity,
   Voyage,
   LlamaStack,
   TARS,

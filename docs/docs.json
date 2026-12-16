@@ -170,6 +170,7 @@
                       "customize/model-providers/more/scalattice",
                       "customize/model-providers/more/neurorouters",
                       "customize/model-providers/more/qvac",
+                      "customize/model-providers/more/perplexity",
                       "customize/model-providers/more/tensorix",
                       "customize/model-providers/more/uncensoredlabs",
                       "customize/model-providers/more/together",
