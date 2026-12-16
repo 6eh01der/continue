@@ -7,6 +7,7 @@ import CloudRu from "./CloudRu.js";
 import DeepInfra from "./DeepInfra.js";
 import Deepseek from "./Deepseek.js";
 import Docker from "./Docker.js";
+import Doubao from "./Doubao.js";
 import Fireworks from "./Fireworks.js";
 import Gisoo from "./Gisoo.js";
 import GitGot from "./GitGot.js";
@@ -418,6 +419,11 @@ createOpenAISubclassTests(Venice, {
 createOpenAISubclassTests(Moonshot, {
   providerName: "moonshot",
   defaultApiBase: "https://api.moonshot.cn/v1/",
+});
+
+createOpenAISubclassTests(Doubao, {
+  providerName: "doubao",
+  defaultApiBase: "https://ark.cn-beijing.volces.com/api/v3/",
 });
 
 createOpenAISubclassTests(Novita, {

@@ -82,6 +82,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "unorouter",
   "manifest",
   "deepseek",
+  "doubao",
   "xAI",
   "minimax",
   "inferock",

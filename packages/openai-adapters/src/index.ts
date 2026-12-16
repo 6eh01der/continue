@@ -12,6 +12,7 @@ import { CometAPIApi } from "./apis/CometAPI.js";
 
 import { ClawRouterApi } from "./apis/ClawRouter.js";
 import { DeepSeekApi } from "./apis/DeepSeek.js";
+import { DoubaoApi } from "./apis/Doubao.js";
 import { FantasticoApi } from "./apis/Fantastico.js";
 import { GeminiApi } from "./apis/Gemini.js";
 import { InceptionApi } from "./apis/Inception.js";
@@ -131,6 +132,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       return new JinaApi(config);
     case "deepseek":
       return new DeepSeekApi(config);
+    case "doubao":
+      return new DoubaoApi(config);
     case "moonshot":
       return new MoonshotApi(config);
     case "relace":
@@ -363,9 +366,8 @@ export {
   normalizeInferockApiBase,
   sanitizeDaneRequestBody
 } from "./apis/Inferock.js";
-export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
+export { OPENROUTER_HEADERS, OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { ORCAROUTER_HEADERS } from "./apis/OrcaRouter.js";
 export { isResponsesModel } from "./apis/openaiResponses.js";
-export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { extractBase64FromDataUrl, parseDataUrl } from "./util/url.js";
 
