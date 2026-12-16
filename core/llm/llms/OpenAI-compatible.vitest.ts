@@ -1,6 +1,7 @@
 import { createOpenAISubclassTests } from "./test-utils/openai-test-utils.js";
 
 // Import all OpenAI-compatible providers
+import AtomicChat from "./AtomicChat.js";
 import Azure from "./Azure.js";
 import Cerebras from "./Cerebras.js";
 import CloudRu from "./CloudRu.js";
@@ -338,6 +339,11 @@ createOpenAISubclassTests(Malibu, {
 createOpenAISubclassTests(UnoRouter, {
   providerName: "unorouter",
   defaultApiBase: "https://api.unorouter.com/v1/",
+});
+
+createOpenAISubclassTests(AtomicChat, {
+  providerName: "atomic-chat",
+  defaultApiBase: "http://127.0.0.1:1337/v1/",
 });
 
 createOpenAISubclassTests(LMStudio, {

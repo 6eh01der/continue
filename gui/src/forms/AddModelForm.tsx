@@ -28,6 +28,7 @@ const MODEL_PROVIDERS_URL =
   "https://continue.readthedocs.io/en/latest/customize/model-providers";
 const CODESTRAL_URL = "https://console.mistral.ai/codestral";
 const CONTINUE_SETUP_URL = "https://continue.readthedocs.io/en/latest/setup/overview";
+const LOCAL_DYNAMIC_MODEL_PROVIDERS = ["atomic-chat"];
 
 export function AddModelForm({ onDone }: AddModelFormProps) {
   const [selectedProvider, setSelectedProvider] = useState<ProviderInfo>(
@@ -47,6 +48,8 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
   const selectedProviderRef = useRef(selectedProvider.provider);
   const fetchGenerationRef = useRef(0);
 
+  selectedProviderRef.current = selectedProvider.provider;
+
   useEffect(() => {
     void initializeDynamicModels(ideMessenger);
   }, []);
@@ -60,24 +63,31 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
   const handleFetchModels = useCallback(async () => {
     const apiKey = formMethods.watch("apiKey");
     const apiBase = formMethods.watch("apiBase");
-    if (!apiKey) return;
+    const providerAtFetchTime = selectedProviderRef.current;
+    const isLocalDynamic =
+      LOCAL_DYNAMIC_MODEL_PROVIDERS.includes(providerAtFetchTime);
+    if (!apiKey && !isLocalDynamic) return;
 
-    const providerAtFetchTime = selectedProvider.provider;
-    const fetchGeneration = fetchGenerationRef.current + 1;
-    fetchGenerationRef.current = fetchGeneration;
+    const fetchGeneration = ++fetchGenerationRef.current;
     setIsFetchingModels(true);
     try {
       const models = await fetchProviderModels(
         ideMessenger,
         providerAtFetchTime,
-        apiKey,
-        apiBase,
+        apiKey || undefined,
+        apiBase || selectedProvider.params?.apiBase,
       );
       if (
-        selectedProviderRef.current === providerAtFetchTime &&
-        fetchGenerationRef.current === fetchGeneration
+        fetchGenerationRef.current !== fetchGeneration ||
+        selectedProviderRef.current !== providerAtFetchTime
       ) {
-        setFetchedModelsList(models);
+        return;
+      }
+      setFetchedModelsList(models);
+      if (isLocalDynamic && models.length > 0) {
+        setSelectedModel((current) =>
+          current.params.model === "AUTODETECT" ? models[0] : current,
+        );
       }
     } catch (error) {
       console.error("Failed to fetch models:", error);
@@ -87,6 +97,12 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
       }
     }
   }, [ideMessenger, selectedProvider, formMethods]);
+
+  useEffect(() => {
+    if (LOCAL_DYNAMIC_MODEL_PROVIDERS.includes(selectedProvider.provider)) {
+      void handleFetchModels();
+    }
+  }, [selectedProvider.provider, handleFetchModels]);
 
   const popularProviderTitles = [
     providers["openai"]?.title || "",
@@ -118,6 +134,10 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
       : selectedProvider.apiKeyUrl;
 
   function isDisabled() {
+    if (selectedProvider.provider === "atomic-chat") {
+      return selectedModel.params.model === "AUTODETECT";
+    }
+
     if (selectedProvider.downloadUrl) {
       return false;
     }
@@ -133,10 +153,13 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
   }
 
   useEffect(() => {
-    setSelectedModel(selectedProvider.packages[0]);
+    const defaultModel =
+      selectedProvider.packages.find(
+        (pkg) => pkg.params.model !== "AUTODETECT",
+      ) ?? selectedProvider.packages[0];
+    setSelectedModel(defaultModel);
     formMethods.setValue("apiKey", "");
   }, [selectedProvider]);
-
   const requiresSkPrefix =
     selectedProvider.provider === "openai" ||
     selectedProvider.provider === "anthropic";
@@ -250,10 +273,13 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                   type="button"
                   title="Use entered API key to fetch available models"
                   className={`cursor-pointer border-none bg-transparent p-0 ${
-                    apiKeyValue &&
-                    apiKeyValue.length > 0 &&
-                    selectedProvider.provider !== "ollama" &&
-                    selectedProvider.provider !== "openrouter"
+                    (apiKeyValue &&
+                      apiKeyValue.length > 0 &&
+                      selectedProvider.provider !== "ollama" &&
+                      selectedProvider.provider !== "openrouter") ||
+                    LOCAL_DYNAMIC_MODEL_PROVIDERS.includes(
+                      selectedProvider.provider,
+                    )
                       ? `text-description-muted hover:text-foreground`
                       : "invisible"
                   }`}
@@ -265,6 +291,7 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                   />
                 </button>
               </div>
+
               <ModelSelectionListbox
                 selectedProvider={selectedModel}
                 setSelectedProvider={(val: DisplayInfo) => {
@@ -318,16 +345,17 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                 otherOptionsLabel="Additional models"
               />
             </div>
-
             {selectedModel.params.model.startsWith("codestral") && (
               <div className="my-2">
                 <Alert>
-                  <p className="m-0 text-sm font-bold">Codestral API key</p>
-                  <p className="m-0 mt-1">
-                    Codestral accepts either a Mistral API key or a
-                    Codestral-specific key. Continue detects which one you've
-                    entered and uses the matching endpoint.
-                  </p>
+                  <div className="flex flex-col gap-1">
+                    <span className="font-semibold">Codestral API key</span>
+                    <span>
+                      Codestral accepts either a Mistral API key or a
+                      Codestral-specific key. Continue detects which one you've
+                      entered and uses the matching endpoint.
+                    </span>
+                  </div>
                 </Alert>
               </div>
             )}
@@ -335,9 +363,7 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
             {selectedProvider.apiKeyUrl && (
               <div>
                 <>
-                  <label className="mb-1 block text-sm font-medium">
-                    API key
-                  </label>
+                  <label className="block text-sm font-medium">API key</label>
                   <Input
                     id="apiKey"
                     className={
@@ -352,23 +378,23 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                       {apiKeyWarning}
                     </span>
                   )}
-                  <span className="text-description-muted mt-1 block text-xs">
-                    <a
-                      className="cursor-pointer text-inherit underline hover:text-inherit hover:brightness-125"
-                      onClick={() => {
-                        if (selectedProviderApiKeyUrl) {
-                          ideMessenger.post(
-                            "openUrl",
-                            selectedProviderApiKeyUrl,
-                          );
-                        }
-                      }}
-                    >
-                      Click here
-                    </a>{" "}
-                    to create a {selectedProvider.title} API key
-                  </span>
                 </>
+                <span className="text-description-muted mt-1 block text-xs">
+                  <a
+                    className="cursor-pointer text-inherit underline hover:text-inherit hover:brightness-125"
+                    onClick={() => {
+                      if (selectedProviderApiKeyUrl) {
+                        ideMessenger.post(
+                          "openUrl",
+                          selectedProviderApiKeyUrl,
+                        );
+                      }
+                    }}
+                  >
+                    Click here
+                  </a>{" "}
+                  to create a {selectedProvider.title} API key
+                </span>
               </div>
             )}
 
@@ -385,7 +411,7 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                 .map((field) => (
                   <div key={field.key}>
                     <>
-                      <label className="mb-1 block text-sm font-medium">
+                      <label className="block text-sm font-medium">
                         {field.label}
                       </label>
                       <Input

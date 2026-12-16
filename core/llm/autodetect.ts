@@ -49,6 +49,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "selectel",
   "yandex",
   "acedatacloud",
+  "atomic-chat",
   "lmstudio",
   "lemonade",
   "openai",

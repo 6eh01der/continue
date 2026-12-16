@@ -18,6 +18,7 @@ import Anthropic from "./Anthropic";
 import ApiRoute from "./ApiRoute";
 import Asksage from "./Asksage";
 import AtlasCloud from "./AtlasCloud";
+import AtomicChat from "./AtomicChat";
 import Avian from "./Avian";
 import Azure from "./Azure";
 import Bedrock from "./Bedrock";
@@ -133,6 +134,7 @@ export const LLMClasses = [
   CloudRu,
   Selectel,
   Yandex,
+  AtomicChat,
   Cohere,
   CometAPI,
   CrowLLM,
