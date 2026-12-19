@@ -43,6 +43,8 @@ const ALLOWED_REDIRECT_DOMAINS = [
   "continue.readthedocs.io",
   "www.continue.dev",
   "changelog.continue.dev",
+  "github.com",
+  "www.github.com",
 ];
 
 export function resolveDocsRedirect(slug: string[]): string | null {
