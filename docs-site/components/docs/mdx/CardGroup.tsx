@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { resolveHref } from "@/lib/resolveHref";
+import Link from "next/link";
 
 export function CardGroup({
   cols = 2,
@@ -50,15 +50,14 @@ export function Card({
     </div>
   );
 
-  const resolve = resolveHref;
-
   if (href) {
-    const isExternal = href.startsWith("http");
+    const resolved = resolveHref(href);
+    const isExternal = resolved.startsWith("http");
 
     if (isExternal) {
       return (
         <a
-          href={href}
+          href={resolved}
           target="_blank"
           rel="noopener noreferrer"
           className="!text-inherit no-underline"
@@ -68,14 +67,12 @@ export function Card({
       );
     }
 
-    const internalPath = href.startsWith("/docs") ? href : `/docs${href}`;
-    const resolved = resolve(internalPath);
-
     return (
       <Link href={resolved} className="!text-inherit no-underline">
         {inner}
       </Link>
     );
+
   }
 
   return inner;

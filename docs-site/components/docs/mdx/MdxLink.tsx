@@ -1,3 +1,4 @@
+import { withBasePath } from "@/lib/basePath";
 import { resolveHref } from "@/lib/resolveHref";
 
 export function MdxLink({
@@ -6,8 +7,8 @@ export function MdxLink({
   ...props
 }: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   if (href?.startsWith("/")) {
-    const internalPath = href.startsWith("/docs") ? href : `/docs${href}`;
-    href = resolveHref(internalPath);
+    const resolved = resolveHref(href);
+    href = resolved.startsWith("/") ? withBasePath(resolved) : resolved;
   }
 
   return (

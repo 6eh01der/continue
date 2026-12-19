@@ -1,16 +1,16 @@
+import { withBasePath } from "@/lib/basePath";
 import type { MDXComponents } from "mdx/types";
 import { Callout } from "./Callout";
-import { CardGroup, Card } from "./CardGroup";
-import { Steps, Step } from "./Steps";
-import { DocsTabs, DocsTab } from "./DocsTabs";
-import { DocsAccordion, DocsAccordionGroup } from "./DocsAccordion";
-import { Columns } from "./Columns";
-import { ModelRecommendations } from "./ModelRecommendations";
-import { OSAutoDetect } from "./OSAutoDetect";
+import { Card, CardGroup } from "./CardGroup";
 import { CodeBlock } from "./CodeBlock";
 import { CodeGroup } from "./CodeGroup";
+import { Columns } from "./Columns";
+import { DocsAccordion, DocsAccordionGroup } from "./DocsAccordion";
+import { DocsTab, DocsTabs } from "./DocsTabs";
 import { MdxLink } from "./MdxLink";
-import { withBasePath } from "@/lib/basePath";
+import { ModelRecommendations } from "./ModelRecommendations";
+import { OSAutoDetect } from "./OSAutoDetect";
+import { Step, Steps } from "./Steps";
 
 export const mdxComponents: MDXComponents = {
   // Mintlify callout variants
@@ -63,11 +63,19 @@ export const mdxComponents: MDXComponents = {
 
   // Rewrite image paths — images are copied to public/images/docs/ at build time
   img: ({ src, alt, ...props }: any) => {
-    if (src && src.startsWith("/images/") && !src.startsWith("/images/docs/")) {
-      src = `/images/docs${src.slice("/images".length)}`;
-    }
-    // Prefix the deploy base path for raw absolute asset paths (GitHub Pages).
     if (src && src.startsWith("/")) {
+      // Убираем захардкоженный /en/latest, если он уже есть в MDX
+      if (src.startsWith("/en/latest/")) {
+        src = src.slice("/en/latest".length);
+      }
+      // Убираем дублирующийся /images/images/
+      if (src.startsWith("/images/images/")) {
+        src = src.slice("/images".length);
+      }
+      // Подставляем /images/docs/, если путь начинается с /images/
+      if (src.startsWith("/images/") && !src.startsWith("/images/docs/")) {
+        src = `/images/docs${src.slice("/images".length)}`;
+      }
       src = withBasePath(src);
     }
     return <img src={src} alt={alt || ""} {...props} />;
