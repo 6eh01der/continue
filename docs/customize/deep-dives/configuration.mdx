@@ -7,7 +7,7 @@ sidebarTitle: "Configuration"
 
 You can easily access your configuration from the Continue Chat sidebar. Open the sidebar by pressing <kbd>cmd/ctrl</kbd> + <kbd>L</kbd> (VS Code) or <kbd>cmd/ctrl</kbd> + <kbd>J</kbd> (JetBrains) and click the Agent selector above the main chat input. Then, you can hover over an agent and click the `gear` icon.
 
-![configure](/images/configure-continue.png)
+![configure](/en/latest/images/configure-continue.png)
 
 ## How to Configure Local Configs with YAML
 
@@ -18,11 +18,11 @@ Local user-level configuration is stored and can be edited in your home director
 
 To open this `config.yaml`, you need to open the configs dropdown in the top-right portion of the chat input. On that dropdown beside the "Local Config" option, select the cog icon. It will open the local `config.yaml`.
 
-![local-config-open-steps](/images/local-config-open-steps.png)
+![local-config-open-steps](/en/latest/images/local-config-open-steps.png)
 
 When editing this file, you can see the available options suggested as you type, or check the reference below. When you save a config file from the IDE, Continue will automatically refresh to take into account your changes. A config file is automatically created the first time you use Continue, and always automatically generated with default values if it doesn't exist.
 
-See the full reference for `config.yaml` [here](/reference).
+See the full reference for `config.yaml` [here](/en/latest/reference).
 
 ## `.continue` Directory Structure
 
@@ -99,10 +99,10 @@ Continue watches the `.continue/configs/` directory for changes — adding, edit
 ## Legacy Configuration Methods (Deprecated)
 
 <Info>
-  View the `config.json` migration guide [here](/reference/yaml-migration)
+  View the `config.json` migration guide [here](/en/latest/reference/yaml-migration)
 </Info>
 
-- [`config.json`](/reference) - The original configuration format which is stored in a file at the same location as `config.yaml`
+- [`config.json`](/en/latest/reference) - The original configuration format which is stored in a file at the same location as `config.yaml`
 - `.continuerc.json` - Workspace-level configuration
 - `config.ts` - Advanced configuration (probably unnecessary) - a TypeScript file in your home directory that can be used to programmatically modify (_merged_) the `config.json` schema:
   - `~/.continue/config.ts` (MacOS / Linux)

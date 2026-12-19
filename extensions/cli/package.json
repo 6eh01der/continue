@@ -1,6 +1,6 @@
 {
   "name": "@continuedev/cli",
-  "version": "0.0.1-dev",
+  "version": "2.1.0",
   "description": "Continue CLI",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -38,12 +38,12 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "https://github.com/continuedev/continue.git"
+    "url": "https://github.com/6eh01der/continue.git"
   },
   "bugs": {
-    "url": "https://github.com/continuedev/continue/issues"
+    "url": "https://github.com/6eh01der/continue/issues"
   },
-  "homepage": "https://continue.dev",
+  "homepage": "https://continue.readthedocs.io",
   "dependencies": {
     "fdir": "^6.4.2",
     "find-up": "^8.0.0",

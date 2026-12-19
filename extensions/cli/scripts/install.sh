@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Continue CLI Installer - Unix (macOS, Linux, WSL, Git Bash)
-# curl -fsSL https://continue.dev/install.sh | bash
+# curl -fsSL https://raw.githubusercontent.com/6eh01der/continue/refs/heads/main/extensions/cli/scripts/install.sh | bash
 
 REQUIRED_NODE_VERSION="22.14.0"
 PACKAGE_NAME="@continuedev/cli"

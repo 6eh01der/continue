@@ -9,18 +9,18 @@ These are the most commonly used model providers that offer a wide range of capa
 
 | Provider                                                       | Description                                                                     | Capabilities                                |
 | :------------------------------------------------------------- | :------------------------------------------------------------------------------ | :------------------------------------------ |
-| [Anthropic](/customize/model-providers/top-level/anthropic)    | Providers of Claude models, known for long context windows and strong reasoning | Chat, Edit, Apply, Embeddings               |
-| [OpenAI](/customize/model-providers/top-level/openai)          | Creators of GPT models with strong coding capabilities                          | Chat, Edit, Apply, Embeddings               |
-| [Azure](/customize/model-providers/top-level/azure)            | Microsoft's cloud platform offering OpenAI models                               | Chat, Edit, Apply, Embeddings               |
-| [Amazon Bedrock](/customize/model-providers/top-level/bedrock) | AWS service offering access to various foundation models                        | Chat, Edit, Apply, Embeddings               |
-| [Ollama](/customize/model-providers/top-level/ollama)          | Run open-source models locally with a simple interface                          | Chat, Edit, Apply, Embeddings, Autocomplete |
-| [Google Gemini](/customize/model-providers/top-level/gemini)   | Google's multimodal AI models                                                   | Chat, Edit, Apply, Embeddings               |
-| [DeepSeek](/customize/model-providers/more/deepseek)           | Specialized code models with strong performance                                 | Chat, Edit, Apply                           |
-| [Mistral](/customize/model-providers/more/mistral)             | High-performance open models with commercial offerings                          | Chat, Edit, Apply, Embeddings               |
-| [xAI](/customize/model-providers/more/xAI)                     | Grok models from xAI                                                            | Chat, Edit, Apply                           |
-| [Vertex AI](/customize/model-providers/top-level/vertexai)     | Google Cloud's machine learning platform                                        | Chat, Edit, Apply, Embeddings               |
-| [Inception](/customize/model-providers/top-level/inception)    | On-premises open-source model runners                                           | Chat, Edit, Apply                           |
-| [HuggingFace](/customize/model-providers/top-level/huggingfaceinference) | Platform for open source models with inference providers and endpoints           | Chat, Edit, Apply, Embeddings               |
+| [Anthropic](/en/latest/customize/model-providers/top-level/anthropic)    | Providers of Claude models, known for long context windows and strong reasoning | Chat, Edit, Apply, Embeddings               |
+| [OpenAI](/en/latest/customize/model-providers/top-level/openai)          | Creators of GPT models with strong coding capabilities                          | Chat, Edit, Apply, Embeddings               |
+| [Azure](/en/latest/customize/model-providers/top-level/azure)            | Microsoft's cloud platform offering OpenAI models                               | Chat, Edit, Apply, Embeddings               |
+| [Amazon Bedrock](/en/latest/customize/model-providers/top-level/bedrock) | AWS service offering access to various foundation models                        | Chat, Edit, Apply, Embeddings               |
+| [Ollama](/en/latest/customize/model-providers/top-level/ollama)          | Run open-source models locally with a simple interface                          | Chat, Edit, Apply, Embeddings, Autocomplete |
+| [Google Gemini](/en/latest/customize/model-providers/top-level/gemini)   | Google's multimodal AI models                                                   | Chat, Edit, Apply, Embeddings               |
+| [DeepSeek](/en/latest/customize/model-providers/more/deepseek)           | Specialized code models with strong performance                                 | Chat, Edit, Apply                           |
+| [Mistral](/en/latest/customize/model-providers/more/mistral)             | High-performance open models with commercial offerings                          | Chat, Edit, Apply, Embeddings               |
+| [xAI](/en/latest/customize/model-providers/more/xAI)                     | Grok models from xAI                                                            | Chat, Edit, Apply                           |
+| [Vertex AI](/en/latest/customize/model-providers/top-level/vertexai)     | Google Cloud's machine learning platform                                        | Chat, Edit, Apply, Embeddings               |
+| [Inception](/en/latest/customize/model-providers/top-level/inception)    | On-premises open-source model runners                                           | Chat, Edit, Apply                           |
+| [HuggingFace](/en/latest/customize/model-providers/top-level/huggingfaceinference) | Platform for open source models with inference providers and endpoints           | Chat, Edit, Apply, Embeddings               |
 
 ## Additional Model Providers
 
@@ -30,64 +30,64 @@ Beyond the top-level providers, Continue supports many other options:
 
 | Provider                                                               | Description                                                |
 | :--------------------------------------------------------------------- | :--------------------------------------------------------- |
-| [Groq](/customize/model-providers/more/groq)                           | Ultra-fast inference for various open models               |
-| [Perplexity](/customize/model-providers/more/perplexity)               | Sonar models with built-in web search                      |
-| [Together AI](/customize/model-providers/more/together)                | Platform for running a variety of open models              |
-| [DeepInfra](/customize/model-providers/more/deepinfra)                 | Hosting for various open source models                     |
-| [GitGot](/customize/model-providers/more/gitgot)                       | Open-weight models, including several with few other hosts |
-| [Scalattice](/customize/model-providers/more/scalattice)               | OpenAI-compatible marketplace for open-weight models      |
-| [OpenRouter](/customize/model-providers/top-level/openrouter)          | Gateway to multiple model providers                        |
-| [OrcaRouter](/customize/model-providers/more/orcarouter)               | OpenAI-compatible gateway aggregating ~120 chat models with adaptive routing |
-| [JZSTOKEN](/customize/model-providers/more/jzstoken)                   | OpenAI-compatible gateway for multiple model families      |
-| [OfoxAI](/customize/model-providers/more/ofoxai)                       | Unified LLM API gateway with OpenAI / Anthropic / Gemini protocol support |
-| [ClawRouter](/customize/model-providers/more/clawrouter)               | Open-source LLM router with automatic cost-optimized model selection |
-| [Nivana](/customize/model-providers/more/nivana)                       | Hosted LLM router that picks the model for each request              |
-| [Engy](/customize/model-providers/more/engy)                           | OpenAI-compatible inference API with zero data retention by default |
-| [LiteLLM](/customize/model-providers/more/litellm)                     | Open-source AI gateway exposing 100+ providers via an OpenAI-compatible proxy |
-| [TokenLab](/customize/model-providers/more/tokenlab)                   | Unified gateway for GPT, Claude, Gemini, Grok, DeepSeek, Qwen, Kimi, MiniMax, and more |
-| [Manifest](/customize/model-providers/more/manifest)                   | OpenAI-compatible gateway with multi-provider routing, cost tracking, and automatic fallback |
-| [app.nz](/customize/model-providers/more/appnz)                        | Hosted OpenAI-compatible gateway with automatic model routing |
-| [Tetrate Agent Router Service](/customize/model-providers/top-level/tetrate_agent_router_service) | Gateway with intelligent routing across multiple model providers |
-| [Cohere](/customize/model-providers/more/cohere)                       | Models specialized for semantic search and text generation |
-| [NVIDIA](/customize/model-providers/more/nvidia)                       | GPU-accelerated model hosting                              |
-| [Cloudflare](/customize/model-providers/more/cloudflare)               | Edge-based AI inference services                           |
-| [MiniMax](/customize/model-providers/more/minimax)                     | High-performance models with 200K+ context window          |
-| [AMD Token Lab](/customize/model-providers/more/amd-tokenlab)          | Free beta of open models served on AMD Instinct GPUs       |
-| [Inferock](/customize/model-providers/more/inferock)                   | Inferock Serve featuring Dane (1M context reasoning model) |
-| [HopBase](/customize/model-providers/more/hopbase)                     | Enterprise AI gateway for multiple model families behind one API key |
-| [Mixlayer](/customize/model-providers/more/mixlayer)                   | OpenAI-compatible inference for open-source models, with zero data retention |
-| [DemonRoute](/customize/model-providers/more/demonroute)               | OpenAI-compatible gateway for open-weight models           |
-| [Atlas Cloud](/customize/model-providers/more/atlascloud)              | OpenAI-compatible gateway to 300+ models from one endpoint  |
-| [Morse](/customize/model-providers/more/morse)                         | OpenAI-compatible inference for open-weight models         |
-| [Selectel Token Factory](/customize/model-providers/more/selectel)     | OpenAI-compatible inference for open models on Selectel infrastructure |
-| [Selectel AI Router](/customize/model-providers/more/selectel-ai-router) | Unified OpenAI-compatible gateway to third-party LLMs via Selectel |
-| [Cloud.ru](/customize/model-providers/more/cloudru)                    | OpenAI-compatible inference for LLMs, embeddings, and rerankers on Cloud.ru Evolution |
-| [Yandex AI Studio](/customize/model-providers/more/yandex)             | OpenAI-compatible API for Alice AI, YandexGPT, and embeddings on Yandex Cloud |
-| [iFLYTEK Spark](/customize/model-providers/more/spark)                 | iFLYTEK's Spark models via an OpenAI-compatible API         |
-| [Abliteration.ai](/customize/model-providers/more/abliteration)        | Inference API for unrestricted, uncensored models          |
-| [Avian](/customize/model-providers/more/avian)                         | OpenAI-compatible inference provider                       |
-| [SinoGate](/customize/model-providers/more/sinogate)                   | Unified gateway for DeepSeek, Qwen, GLM, Kimi & MiniMax    |
+| [Groq](/en/latest/customize/model-providers/more/groq)                           | Ultra-fast inference for various open models               |
+| [Perplexity](/en/latest/customize/model-providers/more/perplexity)               | Sonar models with built-in web search                      |
+| [Together AI](/en/latest/customize/model-providers/more/together)                | Platform for running a variety of open models              |
+| [DeepInfra](/en/latest/customize/model-providers/more/deepinfra)                 | Hosting for various open source models                     |
+| [GitGot](/en/latest/customize/model-providers/more/gitgot)                       | Open-weight models, including several with few other hosts |
+| [Scalattice](/en/latest/customize/model-providers/more/scalattice)               | OpenAI-compatible marketplace for open-weight models      |
+| [OpenRouter](/en/latest/customize/model-providers/top-level/openrouter)          | Gateway to multiple model providers                        |
+| [OrcaRouter](/en/latest/customize/model-providers/more/orcarouter)               | OpenAI-compatible gateway aggregating ~120 chat models with adaptive routing |
+| [JZSTOKEN](/en/latest/customize/model-providers/more/jzstoken)                   | OpenAI-compatible gateway for multiple model families      |
+| [OfoxAI](/en/latest/customize/model-providers/more/ofoxai)                       | Unified LLM API gateway with OpenAI / Anthropic / Gemini protocol support |
+| [ClawRouter](/en/latest/customize/model-providers/more/clawrouter)               | Open-source LLM router with automatic cost-optimized model selection |
+| [Nivana](/en/latest/customize/model-providers/more/nivana)                       | Hosted LLM router that picks the model for each request              |
+| [Engy](/en/latest/customize/model-providers/more/engy)                           | OpenAI-compatible inference API with zero data retention by default |
+| [LiteLLM](/en/latest/customize/model-providers/more/litellm)                     | Open-source AI gateway exposing 100+ providers via an OpenAI-compatible proxy |
+| [TokenLab](/en/latest/customize/model-providers/more/tokenlab)                   | Unified gateway for GPT, Claude, Gemini, Grok, DeepSeek, Qwen, Kimi, MiniMax, and more |
+| [Manifest](/en/latest/customize/model-providers/more/manifest)                   | OpenAI-compatible gateway with multi-provider routing, cost tracking, and automatic fallback |
+| [app.nz](/en/latest/customize/model-providers/more/appnz)                        | Hosted OpenAI-compatible gateway with automatic model routing |
+| [Tetrate Agent Router Service](/en/latest/customize/model-providers/top-level/tetrate_agent_router_service) | Gateway with intelligent routing across multiple model providers |
+| [Cohere](/en/latest/customize/model-providers/more/cohere)                       | Models specialized for semantic search and text generation |
+| [NVIDIA](/en/latest/customize/model-providers/more/nvidia)                       | GPU-accelerated model hosting                              |
+| [Cloudflare](/en/latest/customize/model-providers/more/cloudflare)               | Edge-based AI inference services                           |
+| [MiniMax](/en/latest/customize/model-providers/more/minimax)                     | High-performance models with 200K+ context window          |
+| [AMD Token Lab](/en/latest/customize/model-providers/more/amd-tokenlab)          | Free beta of open models served on AMD Instinct GPUs       |
+| [Inferock](/en/latest/customize/model-providers/more/inferock)                   | Inferock Serve featuring Dane (1M context reasoning model) |
+| [HopBase](/en/latest/customize/model-providers/more/hopbase)                     | Enterprise AI gateway for multiple model families behind one API key |
+| [Mixlayer](/en/latest/customize/model-providers/more/mixlayer)                   | OpenAI-compatible inference for open-source models, with zero data retention |
+| [DemonRoute](/en/latest/customize/model-providers/more/demonroute)               | OpenAI-compatible gateway for open-weight models           |
+| [Atlas Cloud](/en/latest/customize/model-providers/more/atlascloud)              | OpenAI-compatible gateway to 300+ models from one endpoint  |
+| [Morse](/en/latest/customize/model-providers/more/morse)                         | OpenAI-compatible inference for open-weight models         |
+| [Selectel Token Factory](/en/latest/customize/model-providers/more/selectel)     | OpenAI-compatible inference for open models on Selectel infrastructure |
+| [Selectel AI Router](/en/latest/customize/model-providers/more/selectel-ai-router) | Unified OpenAI-compatible gateway to third-party LLMs via Selectel |
+| [Cloud.ru](/en/latest/customize/model-providers/more/cloudru)                    | OpenAI-compatible inference for LLMs, embeddings, and rerankers on Cloud.ru Evolution |
+| [Yandex AI Studio](/en/latest/customize/model-providers/more/yandex)             | OpenAI-compatible API for Alice AI, YandexGPT, and embeddings on Yandex Cloud |
+| [iFLYTEK Spark](/en/latest/customize/model-providers/more/spark)                 | iFLYTEK's Spark models via an OpenAI-compatible API         |
+| [Abliteration.ai](/en/latest/customize/model-providers/more/abliteration)        | Inference API for unrestricted, uncensored models          |
+| [Avian](/en/latest/customize/model-providers/more/avian)                         | OpenAI-compatible inference provider                       |
+| [SinoGate](/en/latest/customize/model-providers/more/sinogate)                   | Unified gateway for DeepSeek, Qwen, GLM, Kimi & MiniMax    |
 
 ### Local Model Options
 
 | Provider                                                 | Description                                   |
 | :------------------------------------------------------- | :-------------------------------------------- |
-| [LM Studio](/customize/model-providers/top-level/lmstudio) | Desktop app for running models locally        |
-| [llama.cpp](/customize/model-providers/more/llamacpp)    | Optimized C++ implementation for running LLMs |
-| [LlamaStack](/customize/model-providers/more/llamastack) | Stack for running Llama models locally        |
-| [llamafile](/customize/model-providers/more/llamafile)   | Self-contained executable model files         |
-| [QVAC](/customize/model-providers/more/qvac)             | Local-first, OpenAI-compatible runtime        |
+| [LM Studio](/en/latest/customize/model-providers/top-level/lmstudio) | Desktop app for running models locally        |
+| [llama.cpp](/en/latest/customize/model-providers/more/llamacpp)    | Optimized C++ implementation for running LLMs |
+| [LlamaStack](/en/latest/customize/model-providers/more/llamastack) | Stack for running Llama models locally        |
+| [llamafile](/en/latest/customize/model-providers/more/llamafile)   | Self-contained executable model files         |
+| [QVAC](/en/latest/customize/model-providers/more/qvac)             | Local-first, OpenAI-compatible runtime        |
 
 ### Enterprise Solutions
 
 | Provider                                               | Description                           |
 | :----------------------------------------------------- | :------------------------------------ |
-| [SambaNova](/customize/model-providers/more/SambaNova) | Enterprise AI platform                |
-| [Watson x](/customize/model-providers/more/watsonx)    | IBM's enterprise AI platform          |
-| [Sagemaker](/customize/model-providers/more/sagemaker) | AWS machine learning platform         |
-| [Nebius](/customize/model-providers/more/nebius)       | OpenAI-compatible model inference API  |
-| [Kitani](/customize/model-providers/more/kitani)       | Open-weight models and fine-tunes     |
-| [Fantastico](/customize/model-providers/more/fantastico) | Per-developer keys and budgets, one company bill |
+| [SambaNova](/en/latest/customize/model-providers/more/SambaNova) | Enterprise AI platform                |
+| [Watson x](/en/latest/customize/model-providers/more/watsonx)    | IBM's enterprise AI platform          |
+| [Sagemaker](/en/latest/customize/model-providers/more/sagemaker) | AWS machine learning platform         |
+| [Nebius](/en/latest/customize/model-providers/more/nebius)       | OpenAI-compatible model inference API  |
+| [Kitani](/en/latest/customize/model-providers/more/kitani)       | Open-weight models and fine-tunes     |
+| [Fantastico](/en/latest/customize/model-providers/more/fantastico) | Per-developer keys and budgets, one company bill |
 
 ## Dynamic Model Fetching
 

@@ -1,5 +1,6 @@
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
+import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { homedir } from "os";
 import { isAbsolute } from "path";
 import { fileURLToPath } from "url";
@@ -15,7 +16,6 @@ import {
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 import { WebSocketClientTransport } from "@modelcontextprotocol/sdk/client/websocket.js";
-import { ErrorCode, McpError } from "@modelcontextprotocol/sdk/types.js";
 import { Agent as HttpsAgent } from "https";
 import {
   IDE,
@@ -210,7 +210,6 @@ class MCPConnection {
     if (unrendered.length > 0) {
       this.errors.push(
         `${this.options.name} MCP Server has unresolved secrets: ${unrendered.join(", ")}.
-For personal use you can set the secret in the hub at https://continue.dev/settings/secrets.
 Org-level secrets can only be used for MCP by Background Agents (https://continue.readthedocs.io/en/latest/hub/agents/overview) when \"Include in Env\" is enabled.`,
       );
     }
@@ -369,79 +368,6 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
 
               if (isCancelled()) {
                 return;
-              }
-              // Resources <—> Context Provider
-              if (capabilities?.resources) {
-                try {
-                  const { resources } = await this.client.listResources(
-                    {},
-                    { signal: timeoutController.signal },
-                  );
-                  this.resources = resources;
-                } catch (e) {
-                  let errorMessage = `Error loading resources for MCP Server ${this.options.name}`;
-                  if (e instanceof Error) {
-                    errorMessage += `: ${e.message}`;
-                  }
-                  this.errors.push(errorMessage);
-                }
-
-                // Resource templates
-                try {
-                  const { resourceTemplates } =
-                    await this.client.listResourceTemplates(
-                      {},
-                      { signal: timeoutController.signal },
-                    );
-
-                  this.resourceTemplates = resourceTemplates;
-                } catch (e) {
-                  // Templates are optional: servers can advertise resources without serving this method
-                  const isUnsupported =
-                    e instanceof McpError &&
-                    e.code === ErrorCode.MethodNotFound;
-                  if (!isUnsupported) {
-                    let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
-                    if (e instanceof Error) {
-                      errorMessage += `: ${e.message}`;
-                    }
-                    this.errors.push(errorMessage);
-                  }
-                }
-              }
-
-              // Tools <—> Tools
-              if (capabilities?.tools) {
-                try {
-                  const { tools } = await this.client.listTools(
-                    {},
-                    { signal: timeoutController.signal },
-                  );
-                  this.tools = tools;
-                } catch (e) {
-                  let errorMessage = `Error loading tools for MCP Server ${this.options.name}`;
-                  if (e instanceof Error) {
-                    errorMessage += `: ${e.message}`;
-                  }
-                  this.errors.push(errorMessage);
-                }
-              }
-
-              // Prompts <—> Slash commands
-              if (capabilities?.prompts) {
-                try {
-                  const { prompts } = await this.client.listPrompts(
-                    {},
-                    { signal: timeoutController.signal },
-                  );
-                  this.prompts = prompts;
-                } catch (e) {
-                  let errorMessage = `Error loading prompts for MCP Server ${this.options.name}`;
-                  if (e instanceof Error) {
-                    errorMessage += `: ${e.message}`;
-                  }
-                  this.errors.push(errorMessage);
-                }
               }
 
               this.status = "connected";
@@ -622,11 +548,16 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
         if (isCancelled()) {
           return;
         }
-        let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
-        if (e instanceof Error) {
-          errorMessage += `: ${e.message}`;
+        // Templates are optional: servers can advertise resources without serving this method
+        const isUnsupported =
+          e instanceof McpError && e.code === ErrorCode.MethodNotFound;
+        if (!isUnsupported) {
+          let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
+          if (e instanceof Error) {
+            errorMessage += `: ${e.message}`;
+          }
+          this.errors.push(errorMessage);
         }
-        this.errors.push(errorMessage);
       }
     }
 

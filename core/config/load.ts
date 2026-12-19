@@ -389,17 +389,11 @@ export async function intermediateToFinalConfig({
               for (const expandedLlm of detectedModels.filter(
                 (x) => typeof x !== "undefined",
               ) as BaseLLM[]) {
-                if (expandedLlm.providerName === "free-trial") {
-                  warnAboutFreeTrial = true;
-                } else {
-                  tabAutocompleteModels.push(expandedLlm);
-                }
+                tabAutocompleteModels.push(expandedLlm);
               }
             } catch (e) {
               console.warn("Error listing models: ", e);
             }
-          } else if (llm.providerName === "free-trial") {
-            warnAboutFreeTrial = true;
           } else {
             tabAutocompleteModels.push(llm);
           }
@@ -993,6 +987,5 @@ async function loadContinueConfigFromJson(
 export {
   finalToBrowserConfig,
   loadContinueConfigFromJson,
-  type BrowserSerializedContinueConfig
+  type BrowserSerializedContinueConfig,
 };
-

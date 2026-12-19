@@ -147,11 +147,9 @@ describe("doLoadConfig pre-read content bypass", () => {
 
     await doLoadConfig({
       ide: mockIde,
-
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
       overrideConfigYamlByPath: testPackageFileUri,
-      orgScopeId: null,
       packageIdentifier: createPackageIdentifier(false),
     });
 
@@ -162,11 +160,9 @@ describe("doLoadConfig pre-read content bypass", () => {
   it("should always include built-in init and guide slash commands", async () => {
     const result = await doLoadConfig({
       ide: mockIde,
-      controlPlaneClient: mockControlPlaneClient,
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
       overrideConfigYamlByPath: testPackageFileUri,
-      orgScopeId: null,
       packageIdentifier: createPackageIdentifier(true),
     });
 
@@ -187,11 +183,9 @@ describe("doLoadConfig pre-read content bypass", () => {
 
     const result = await doLoadConfig({
       ide: mockIde,
-      controlPlaneClient: mockControlPlaneClient,
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
       overrideConfigYamlByPath: testPackageFileUri,
-      orgScopeId: null,
       packageIdentifier: createPackageIdentifier(true),
     });
 
@@ -232,10 +226,8 @@ describe("doLoadConfig tabAutocompleteModel migration", () => {
 
     await doLoadConfig({
       ide: mockIde,
-      controlPlaneClient: mockControlPlaneClient,
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
-      orgScopeId: null,
       packageIdentifier,
     });
 
@@ -284,10 +276,8 @@ describe("doLoadConfig tabAutocompleteModel migration", () => {
 
     await doLoadConfig({
       ide: mockIde,
-      controlPlaneClient: mockControlPlaneClient,
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
-      orgScopeId: null,
       packageIdentifier,
     });
 
@@ -320,10 +310,8 @@ describe("doLoadConfig tabAutocompleteModel migration", () => {
 
     await doLoadConfig({
       ide: mockIde,
-      controlPlaneClient: mockControlPlaneClient,
       llmLogger: mockLlmLogger,
       profileId: "test-profile",
-      orgScopeId: null,
       packageIdentifier,
     });
 

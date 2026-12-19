@@ -189,7 +189,13 @@ const getColorEnv = () => ({
 // may report a non-standard remoteName even when running locally.  The
 // previous allowlist (["", "local"]) caused those forks to fall into the
 // remote path, silently dropping stdout from tool results.
-const KNOWN_REMOTE_NAMES = ["wsl", "ssh-remote", "dev-container", "codespaces", "tunnel"];
+const KNOWN_REMOTE_NAMES = [
+  "wsl",
+  "ssh-remote",
+  "dev-container",
+  "codespaces",
+  "tunnel",
+];
 const isLocalEnvironment = (remoteName: string) =>
   !KNOWN_REMOTE_NAMES.includes(remoteName);
 
@@ -296,12 +302,12 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
 
             const newOutput = getDecodedOutput(data);
             terminalOutput += newOutput;
-            
+
             // LOGGING
             try {
               require("fs").appendFileSync(
                 "/tmp/continue-agent-output.log",
-                `[STDOUT] newOutput: ${JSON.stringify(newOutput)} | terminalOutput: ${JSON.stringify(terminalOutput)}\n`
+                `[STDOUT] newOutput: ${JSON.stringify(newOutput)} | terminalOutput: ${JSON.stringify(terminalOutput)}\n`,
               );
             } catch (e) {}
 
@@ -462,7 +468,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
               process.platform === "win32" &&
               (error.code === "UNKNOWN" || error.code === "ENOENT")
             ) {
-              _powershellUnavailable = true;
+              _powerShellAvailable = false;
             }
 
             reject(error);
@@ -533,7 +539,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
                 try {
                   require("fs").appendFileSync(
                     "/tmp/continue-agent-output.log",
-                    `[STDOUT NON-STREAM] newOut: ${JSON.stringify(newOut)} | stdout: ${JSON.stringify(stdout)}\n`
+                    `[STDOUT NON-STREAM] newOut: ${JSON.stringify(newOut)} | stdout: ${JSON.stringify(stdout)}\n`,
                   );
                 } catch (e) {}
               });
@@ -592,7 +598,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
                   process.platform === "win32" &&
                   (error.code === "UNKNOWN" || error.code === "ENOENT")
                 ) {
-                  _powershellUnavailable = true;
+                  _powerShellAvailable = false;
                 }
 
                 reject(error);
@@ -654,7 +660,7 @@ export const runTerminalCommandImpl: ToolImpl = async (args, extras) => {
               process.platform === "win32" &&
               (error.code === "UNKNOWN" || error.code === "ENOENT")
             ) {
-              _powershellUnavailable = true;
+              _powerShellAvailable = false;
             }
           });
 

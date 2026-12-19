@@ -83,7 +83,7 @@ alwaysApply: false
 
 - Link to related sections using descriptive anchor text
 - Use relative links to other documentation pages
-- Format: `[descriptive text](/path/to/page)`
+- Format: `[descriptive text](/en/latest/path/to/page)`
 
 ### Platform Differences
 

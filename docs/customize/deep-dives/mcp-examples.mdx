@@ -5,9 +5,9 @@ keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify,
 
 Ready-to-use MCP server configurations for popular tools and services. Copy these into your `config.yaml` to get started.
 
-MCP servers are only available in **agent** mode. For configuration concepts and setup details, see the [MCP deep dive](/customize/deep-dives/mcp).
+MCP servers are only available in **agent** mode. For configuration concepts and setup details, see the [MCP deep dive](/en/latest/customize/deep-dives/mcp).
 
-For shared servers, use [tool policies](/ide-extensions/agent/how-to-customize#how-to-configure-tool-policies) to exclude tools you do not want sent to the model. Client-side exclusion does not restrict the server itself; a documentation-only server endpoint can expose a smaller tool set.
+For shared servers, use [tool policies](/en/latest/ide-extensions/agent/how-to-customize#how-to-configure-tool-policies) to exclude tools you do not want sent to the model. Client-side exclusion does not restrict the server itself; a documentation-only server endpoint can expose a smaller tool set.
 
 ## Sentry
 
@@ -37,7 +37,7 @@ mcpServers:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
 ```
 
-See also: [Sentry MCP Error Monitoring guide](/guides/sentry-mcp-error-monitoring)
+See also: [Sentry MCP Error Monitoring guide](/en/latest/guides/sentry-mcp-error-monitoring)
 
 ## Slack
 
@@ -72,7 +72,7 @@ mcpServers:
     apiKey: ${{ secrets.POSTHOG_API_KEY }}
 ```
 
-See also: [PostHog + GitHub Continuous AI guide](/guides/posthog-github-continuous-ai)
+See also: [PostHog + GitHub Continuous AI guide](/en/latest/guides/posthog-github-continuous-ai)
 
 ## Supabase
 
@@ -84,7 +84,7 @@ mcpServers:
     apiKey: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
 ```
 
-See also: [Supabase MCP Database Workflow guide](/guides/supabase-mcp-database-workflow)
+See also: [Supabase MCP Database Workflow guide](/en/latest/guides/supabase-mcp-database-workflow)
 
 ## Netlify
 
@@ -96,7 +96,7 @@ mcpServers:
     apiKey: ${{ secrets.NETLIFY_API_TOKEN }}
 ```
 
-See also: [Netlify MCP Continuous Deployment guide](/guides/netlify-mcp-continuous-deployment)
+See also: [Netlify MCP Continuous Deployment guide](/en/latest/guides/netlify-mcp-continuous-deployment)
 
 ## Atlassian
 
@@ -109,7 +109,7 @@ mcpServers:
       ATLASSIAN_API_TOKEN: ${{ secrets.ATLASSIAN_API_TOKEN }}
 ```
 
-See also: [Atlassian MCP cookbook](/guides/atlassian-mcp-continue-cookbook)
+See also: [Atlassian MCP cookbook](/en/latest/guides/atlassian-mcp-continue-cookbook)
 
 ## GitHub
 
@@ -124,7 +124,7 @@ mcpServers:
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 ```
 
-See also: [GitHub MCP cookbook](/guides/github-mcp-continue-cookbook)
+See also: [GitHub MCP cookbook](/en/latest/guides/github-mcp-continue-cookbook)
 
 ## Sanity
 
@@ -142,7 +142,7 @@ mcpServers:
       MCP_USER_ROLE: ${{ secrets.MCP_USER_ROLE }}
 ```
 
-See also: [Sanity MCP cookbook](/guides/sanity-mcp-continue-cookbook)
+See also: [Sanity MCP cookbook](/en/latest/guides/sanity-mcp-continue-cookbook)
 
 ## Snyk
 
@@ -157,7 +157,7 @@ mcpServers:
       SNYK_API_TOKEN: ${{ secrets.SNYK_API_TOKEN }}
 ```
 
-See also: [Snyk MCP cookbook](/guides/snyk-mcp-continue-cookbook)
+See also: [Snyk MCP cookbook](/en/latest/guides/snyk-mcp-continue-cookbook)
 
 ## dlt
 
@@ -170,7 +170,7 @@ mcpServers:
       - "dlthub/dlt-mcp"
 ```
 
-See also: [dlt MCP cookbook](/guides/dlt-mcp-continue-cookbook)
+See also: [dlt MCP cookbook](/en/latest/guides/dlt-mcp-continue-cookbook)
 
 ## Chrome DevTools
 
@@ -183,7 +183,7 @@ mcpServers:
       - "chrome-devtools-mcp@latest"
 ```
 
-See also: [Chrome DevTools MCP guide](/guides/chrome-devtools-mcp-performance)
+See also: [Chrome DevTools MCP guide](/en/latest/guides/chrome-devtools-mcp-performance)
 
 ## deja-vu (Session Memory)
 
@@ -355,4 +355,4 @@ Get your API key at [reach.misar.io/settings/api-keys](https://reach.misar.io/se
 
 These integrations have guides available but use direct API integration rather than MCP:
 
-- [Notion](/guides/notion-continue-guide)
+- [Notion](/en/latest/guides/notion-continue-guide)

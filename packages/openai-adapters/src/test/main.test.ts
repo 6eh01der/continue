@@ -291,7 +291,7 @@ describe("Configuration", () => {
       if (prevProject === undefined) delete process.env.OPENAI_PROJECT_ID;
       else process.env.OPENAI_PROJECT_ID = prevProject;
     }
-    
+  });
   it("should add empty DeepSeek reasoning_content when replaying assistant tool calls", () => {
     const deepseek = constructLlmApi({
       provider: "deepseek",
@@ -419,7 +419,9 @@ describe("Configuration", () => {
       apiKey: "sk-xxx",
       apiBase: "https://api.example.com",
     });
-    expect((forge2 as OpenAIApi).openai.baseURL).toBe("https://api.example.com");
+    expect((forge2 as OpenAIApi).openai.baseURL).toBe(
+      "https://api.example.com",
+    );
   });
 
   it("should configure Azure OpenAI client with root URL and trailing slash", () => {

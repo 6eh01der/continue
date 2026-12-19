@@ -1,16 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { VsCodeWebviewProtocol } from "./webviewProtocol";
 import { handleLLMError } from "./util/errorHandling";
+import { VsCodeWebviewProtocol } from "./webviewProtocol";
 
 vi.mock("uuid", () => ({
   v4: () => "test-uuid",
 }));
 
-vi.mock("vscode", () => ({
-  window: {
-    showInformationMessage: vi.fn(),
-  },
-}));
+vi.mock("vscode", () => ({}));
 
 vi.mock("./util/errorHandling", () => ({
   handleLLMError: vi.fn(),
@@ -77,34 +73,6 @@ describe("VsCodeWebviewProtocol", () => {
         status: "error",
       },
     });
-  });
-
-  it("shows proxy onboarding actions when the friendly message comes from the error cause", async () => {
-    const vscode = await import("vscode");
-    vi.mocked(vscode.window.showInformationMessage).mockResolvedValue(
-      undefined,
-    );
-
-    protocol.on("llm/streamChat" as any, async () => {
-      const error = new Error("Connection error.");
-      (error as any).cause = {
-        name: "ProxyError",
-        message: 'upstream failed\n{"message":"https://proxy-server exceeded"}',
-      };
-      throw error;
-    });
-
-    await listener({
-      messageType: "llm/streamChat",
-      messageId: "msg-3",
-      data: {},
-    });
-
-    expect(vscode.window.showInformationMessage).toHaveBeenCalledWith(
-      expect.stringContaining("set up a local model or use your own API key"),
-      "Add API Key",
-      "Use Local Model",
-    );
   });
 
   it("responds once when handleLLMError already handled the error", async () => {

@@ -12,11 +12,11 @@ function getFriendlyErrorMessage(error: any): string {
 
   if (error?.cause) {
     if (error.cause.name === "ConnectTimeoutError") {
-      return `Connection timed out. If you expect it to take a long time to connect, you can increase the timeout in your config by setting "requestOptions": { "timeout": 10000 }. You can find the full config reference here: https://docs.continue.dev/reference/config`;
+      return `Connection timed out. If you expect it to take a long time to connect, you can increase the timeout in your config by setting "requestOptions": { "timeout": 10000 }. You can find the full config reference here: https://continue.readthedocs.io/en/latest/reference/`;
     }
 
     if (error.cause.code === "ECONNREFUSED") {
-      return `Connection was refused. This likely means that there is no server running at the specified URL. If you are running your own server you may need to set the "apiBase" parameter in config.json. For example, you can set up an OpenAI-compatible server like here: https://docs.continue.dev/reference/Model%20Providers/openai#openai-compatible-servers--apis`;
+      return `Connection was refused. This likely means that there is no server running at the specified URL. If you are running your own server you may need to set the "apiBase" parameter in config.json. For example, you can set up an OpenAI-compatible server like here: https://continue.readthedocs.io/en/latest/customize/model-providers/top-level/openai/#openai-api-compatible-providers`;
     }
 
     message = `The request failed with "${error.cause.name}": ${error.cause.message}. If you're having trouble setting up Continue, please see the troubleshooting guide for help.`;
@@ -127,6 +127,8 @@ export class VsCodeWebviewProtocol
           }
 
           const message = getFriendlyErrorMessage(e);
+          respond({ done: true, error: message, status: "error" });
+
           const stringified = JSON.stringify({ msg }, null, 2);
           console.error(
             `Error handling webview message: ${stringified}\n\n${e}`,
@@ -137,16 +139,6 @@ export class VsCodeWebviewProtocol
             stringified.includes("chatDescriber/describe")
           ) {
             return;
-          }
-
-          if (e.cause) {
-            if (e.cause.name === "ConnectTimeoutError") {
-              message = `Connection timed out. If you expect it to take a long time to connect, you can increase the timeout in your config by setting "requestOptions": { "timeout": 10000 }. You can find the full config reference here: https://continue.readthedocs.io/en/latest/reference/config`;
-            } else if (e.cause.code === "ECONNREFUSED") {
-              message = `Connection was refused. This likely means that there is no server running at the specified URL. If you are running your own server you may need to set the "apiBase" parameter in config.json. For example, you can set up an OpenAI-compatible server like here: https://continue.readthedocs.io/en/latest/reference/Model%20Providers/openai#openai-compatible-servers--apis`;
-            } else {
-              message = `The request failed with "${e.cause.name}": ${e.cause.message}. If you're having trouble setting up Continue, please see the troubleshooting guide for help.`;
-            }
           }
         }
       }

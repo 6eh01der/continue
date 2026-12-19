@@ -254,17 +254,17 @@ function evaluateTokensSecurity(
       addWarnings(context, policyWithEmptyContext.warnings);
       addWarnings(context, policyWithoutEmptyContext.warnings);
 
-      // 3. Evaluate with variables preserved
       let policyWithEnv: ToolPolicy = basePolicy;
       try {
         const tokensWithEnv = parse(originalCommand, (key) => `$${key}`);
+        const policyWithEnvContext: EvaluationContext = { warnings: [] };
         policyWithEnv = evaluateTokens(
           tokensWithEnv,
           basePolicy,
           originalCommand,
-          context,
+          policyWithEnvContext,
         );
-        addWarnings(context, policyWithEnv.warnings);
+        addWarnings(context, policyWithEnvContext.warnings);
       } catch {
         // Fallback to existing policies if parsing fails
       }
@@ -283,11 +283,14 @@ function evaluateTokensSecurity(
   if (/\$[\w{]/.test(originalCommand)) {
     try {
       const tokensWithEnv = parse(originalCommand, (key) => `$${key}`);
+      const policyWithEnvContext: EvaluationContext = { warnings: [] };
       const policyWithEnv = evaluateTokens(
         tokensWithEnv,
         basePolicy,
         originalCommand,
+        policyWithEnvContext,
       );
+      addWarnings(context, policyWithEnvContext.warnings);
       if (policyWithEnv === "disabled") {
         return "disabled";
       }

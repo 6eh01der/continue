@@ -113,7 +113,7 @@ function migrateTabAutocompleteModelInYaml(
       "warning",
       "config.yaml: 'tabAutocompleteModel' is a config.json field. " +
         "In config.yaml, add 'roles: [autocomplete]' to your model entry instead. " +
-        "See https://docs.continue.dev/features/tab-autocomplete for migration details.",
+        "See https://continue.readthedocs.io/en/latest/customize/model-roles/autocomplete/ for migration details.",
     );
 
     return { ...packageIdentifier, content: YAML.stringify(transformed) };
@@ -184,10 +184,7 @@ export default async function doLoadConfig(options: {
       uniqueId,
       llmLogger,
       overrideConfigYaml,
-      controlPlaneClient,
-      orgScopeId,
       packageIdentifier: effectivePackageIdentifier,
-      workOsAccessToken,
     });
     newConfig = result.config;
     errors = result.errors;

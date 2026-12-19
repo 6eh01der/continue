@@ -45,12 +45,12 @@ You can switch to `Agent` in the mode selector below the chat input box. The mod
 - **Plan mode**: Read-only tools for safe exploration and planning
 - **Agent mode**: All tools available for making changes
 
-![How to select agent mode](/images/mode-select-agent.png)
+![How to select agent mode](/en/latest/images/mode-select-agent.png)
 
 <Info>
   If Agent mode or Plan mode is disabled with a `Not Supported` message, the selected
   model or provider doesn't support tools, or Continue doesn't yet support tools
-  with it. See [Model Blocks](/customize/models) for more information.
+  with it. See [Model Blocks](/en/latest/customize/models) for more information.
 </Info>
 
 <Tip>
@@ -59,7 +59,7 @@ You can switch to `Agent` in the mode selector below the chat input box. The mod
 
 ### How to Chat with Agent mode
 
-Agent mode lives within the same interface as [Chat](/ide-extensions/chat/how-it-works) mode, so the same [input](/ide-extensions/chat/quick-start#how-to-start-a-conversation) is used to send messages and you can still use the same manual methods of providing context, such as [`@` context providers](/ide-extensions/chat/context-selection) or adding [highlighted code from the editor](/ide-extensions/chat/quick-start#how-to-include-code-context).
+Agent mode lives within the same interface as [Chat](/en/latest/ide-extensions/chat/how-it-works) mode, so the same [input](/en/latest/ide-extensions/chat/quick-start#how-to-start-a-conversation) is used to send messages and you can still use the same manual methods of providing context, such as [`@` context providers](/en/latest/ide-extensions/chat/context-selection) or adding [highlighted code from the editor](/en/latest/ide-extensions/chat/quick-start#how-to-include-code-context).
 
 #### How to Use Natural Language with Agent mode
 
@@ -73,12 +73,12 @@ Agent mode will then decide which tools to use to get the job done.
 
 By default, Agent mode will ask permission when it wants to use a tool. Click `Continue` to allow Agent mode to proceed with the tool call or `Cancel` to reject it.
 
-![agent requesting permission](/images/ide-extensions/agent/images/agent-permission-c150919a5c43eb4f55d9d4a46ef8b2d6.png)
+![agent requesting permission](/en/latest/images/ide-extensions/agent/images/agent-permission-c150919a5c43eb4f55d9d4a46ef8b2d6.png)
 
-You can use tool policies to exclude or make usage automatic for specific tools. See [MCP Tools](/customize/mcp-tools) for more background.
+You can use tool policies to exclude or make usage automatic for specific tools. See [MCP Tools](/en/latest/customize/mcp-tools) for more background.
 
 ## How to View Tool Responses
 
 Any data returned from a tool call is automatically fed back into the model as a context item. Most errors are also caught and returned, so that Agent mode can decide how to proceed.
 
-![agent response](/images/ide-extensions/agent/images/agent-response-c7287c82aac93fb4376f9d85b352b2d7.png)
+![agent response](/en/latest/images/ide-extensions/agent/images/agent-response-c7287c82aac93fb4376f9d85b352b2d7.png)

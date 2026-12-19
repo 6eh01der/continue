@@ -15,6 +15,8 @@ import type {
   Response,
   ResponseStreamEvent,
 } from "openai/resources/responses/responses.js";
+import { z } from "zod";
+import { OpenAIConfigSchema } from "../types.js";
 import { customFetch } from "../util.js";
 import {
   BaseLlmApi,
@@ -46,7 +48,7 @@ export class OpenAIApi implements BaseLlmApi {
   openai: OpenAI;
   apiBase: string = "https://api.openai.com/v1/";
 
-  constructor(protected config: OpenAIApiConfig) {
+  constructor(protected config: z.infer<typeof OpenAIConfigSchema>) {
     this.apiBase = config.apiBase ?? this.apiBase;
 
     // Always create the original OpenAI client for fallback
@@ -64,6 +66,7 @@ export class OpenAIApi implements BaseLlmApi {
       defaultHeaders: {
         "openai-organization": null,
         "openai-project": null,
+        ...config.defaultHeaders,
       },
       maxRetries: 8,
     });

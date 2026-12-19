@@ -13,7 +13,7 @@ import CLIInstall from "/snippets/cli-install.mdx";
 
 It provides a battle-tested agent loop so you can simply plug in your model, rules, and tools.
 
-![cn](/images/cn-demo.gif)
+![cn](/en/latest/images/cn-demo.gif)
 
 ## Quick Start
 
@@ -53,21 +53,21 @@ echo "$(git diff) Generate a conventional commit name for the current git change
 
 ## How to Configure Continue CLI
 
-`cn` uses [`config.yaml`](/reference), the exact same configuration file as Continue. This means that you can use your existing local configuration.
+`cn` uses [`config.yaml`](/en/latest/reference), the exact same configuration file as Continue. This means that you can use your existing local configuration.
 
 To switch between configurations, you can use the `/config` slash command in `cn`, or you can start it with the `--config` flag (e.g. `cn --config continuedev/default-cli-config` or `cn --config ~/.continue/config.yaml`).
 
 ### How to Add Custom Models
 
-Learn how to add custom models [here](/customize/overview). Then, you can use the `/model` slash command to switch between them in `cn`.
+Learn how to add custom models [here](/en/latest/customize/overview). Then, you can use the `/model` slash command to switch between them in `cn`.
 
 ### How to Configure Rules
 
-`cn` supports [rules](/customize/deep-dives/rules) in the same way as the Continue IDE extensions. You can also use the `--rule` flag to manually include a rule. For example, `cn --rule nate/spanish` will tell `cn` to always speak in Spanish.
+`cn` supports [rules](/en/latest/customize/deep-dives/rules) in the same way as the Continue IDE extensions. You can also use the `--rule` flag to manually include a rule. For example, `cn --rule nate/spanish` will tell `cn` to always speak in Spanish.
 
 ### How to Configure Tools
 
-`cn` supports MCP tools, which can be configured in the [same way](/customize/deep-dives/mcp) as with the Continue IDE extensions.
+`cn` supports MCP tools, which can be configured in the [same way](/en/latest/customize/deep-dives/mcp) as with the Continue IDE extensions.
 
 #### How to Set Tool Permissions
 

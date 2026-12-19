@@ -109,6 +109,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("cloudru"),
     z.literal("selectel"),
   ]),
+  defaultHeaders: z.record(z.string()).optional(),
 });
 export type OpenAIConfig = z.infer<typeof OpenAIConfigSchema>;
 
@@ -349,7 +350,7 @@ export const VertexAIConfigSchema = BasePlusConfig.extend({
 });
 export type VertexAIConfig = z.infer<typeof VertexAIConfigSchema>;
 
-export const YandexConfigSchema = BasePlusConfig.extend({
+export const YandexConfigSchema = OpenAIConfigSchema.extend({
   provider: z.literal("yandex"),
   projectId: z.string().optional(),
 });
@@ -387,6 +388,6 @@ export const LLMConfigSchema = z.discriminatedUnion("provider", [
   CometAPIConfigSchema,
   AskSageConfigSchema,
   AiSdkConfigSchema,
-  YandexConfigSchema
+  YandexConfigSchema,
 ]);
 export type LLMConfig = z.infer<typeof LLMConfigSchema>;

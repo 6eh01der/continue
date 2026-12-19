@@ -193,10 +193,10 @@ function preprocessMdx(content: string, slug: string[]): string {
   // Rewrite image paths: /images/... → /images/docs/...
   result = result.replace(/src=["']\/images\//g, 'src="/images/docs/');
 
-  // Rewrite markdown image paths: ![alt](/images/...) → ![alt](/images/docs/...)
-  result = result.replace(/\]\(\/images\//g, "](/images/docs/");
+  // Rewrite markdown image paths: ![alt](/en/latest/images/...) → ![alt](/en/latest/images/docs/...)
+  result = result.replace(/\]\(\/images\//g, "](/en/latest/images/docs/");
 
-  // Rewrite relative image paths: ![alt](../images/...) → ![alt](/images/docs/...)
+  // Rewrite relative image paths: ![alt](../images/...) → ![alt](/en/latest/images/docs/...)
   // Resolve relative to the current file's directory
   const fileDir = slug.slice(0, -1).join("/");
   result = result.replace(
@@ -205,7 +205,7 @@ function preprocessMdx(content: string, slug: string[]): string {
       const resolved = path.posix.normalize(
         fileDir ? `${fileDir}/${relPath}` : relPath,
       );
-      return `](/images/docs/${resolved})`;
+      return `](/en/latest/images/docs/${resolved})`;
     },
   );
 

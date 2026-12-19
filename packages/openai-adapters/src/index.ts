@@ -296,7 +296,10 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
     case "clawrouter":
       return new ClawRouterApi(config);
     case "cloudru":
-      return openAICompatible("https://foundation-models.api.cloud.ru/v1/", config);
+      return openAICompatible(
+        "https://foundation-models.api.cloud.ru/v1/",
+        config,
+      );
     case "selectel":
       return openAICompatible("https://api.tf.selcloud.ru/v1/", config);
     case "yandex":
@@ -304,16 +307,9 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
         "https://llm.api.cloud.yandex.net/v1/",
         {
           ...config,
-          requestOptions: {
-            ...config.requestOptions,
-            headers: {
-              ...config.requestOptions?.headers,
-              ...(config.projectId
-                ? { "OpenAI-Project": config.projectId }
-                : {}),
-            },
-          },
+          provider: "openai",
         },
+        config.projectId ? { "openai-project": config.projectId } : undefined,
       );
     case "fantastico":
       return new FantasticoApi(config);
@@ -360,7 +356,7 @@ export {
   type Completion,
   type CompletionCreateParams,
   type CompletionCreateParamsNonStreaming,
-  type CompletionCreateParamsStreaming
+  type CompletionCreateParamsStreaming,
 } from "openai/resources/index";
 
 // export
@@ -368,7 +364,7 @@ export { AiSdkApi } from "./apis/AiSdk.js";
 export type { BaseLlmApi } from "./apis/base.js";
 export {
   PERPLEXITY_INTEGRATION_HEADER,
-  PERPLEXITY_INTEGRATION_HEADERS
+  PERPLEXITY_INTEGRATION_HEADERS,
 } from "./integrationHeaders.js";
 export type {
   AiSdkConfig,
@@ -377,22 +373,21 @@ export type {
   AskSageTool,
   AskSageToolCall,
   AskSageToolChoice,
-  LLMConfig
+  LLMConfig,
 } from "./types.js";
 
 export {
   addCacheControlToLastTwoUserMessages,
   getAnthropicErrorMessage,
   getAnthropicHeaders,
-  getAnthropicMediaTypeFromDataUrl
+  getAnthropicMediaTypeFromDataUrl,
 } from "./apis/AnthropicUtils.js";
 
 export {
   normalizeInferockApiBase,
-  sanitizeDaneRequestBody
+  sanitizeDaneRequestBody,
 } from "./apis/Inferock.js";
-export { OPENROUTER_HEADERS, OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
+export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { ORCAROUTER_HEADERS } from "./apis/OrcaRouter.js";
 export { isResponsesModel } from "./apis/openaiResponses.js";
 export { extractBase64FromDataUrl, parseDataUrl } from "./util/url.js";
-

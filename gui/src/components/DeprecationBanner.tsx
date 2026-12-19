@@ -7,7 +7,7 @@ import { getLocalStorage, setLocalStorage } from "../util/localStorage";
 
 const EXPIRATION_DATE = new Date("2026-09-09");
 const EXPORT_URL = "https://continue.dev/export";
-const REPO_URL = "https://github.com/continuedev/continue/blob/main/README.md";
+const REPO_URL = "https://github.com/6eh01der/continue/blob/main/README.md";
 
 interface DeprecationBannerProps {
   dismissable?: boolean;
