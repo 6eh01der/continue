@@ -47,7 +47,7 @@ We hope this codebase continues to serve as a foundation for others.
 ## Code friends
 
 <a href="https://github.com/6eh01der/continue/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=continuedev/continue&max=500" />
+  <img src="https://contrib.rocks/image?repo=6eh01der/continue&max=500" />
 </a>
 
 ## License
