@@ -5,13 +5,21 @@ import * as path from "node:path";
 import { describe, expect, it, vi } from "vitest";
 
 import { serviceContainer } from "./services/ServiceContainer.js";
-import * as systemMessageModule from "./systemMessage.js";
 
 // Use the actual implementation instead of the mocked one
 vi.unmock("./systemMessage.js");
 
+const systemMessageModule = await import("./systemMessage.js");
+
 const { constructSystemMessage, loadMarkdownRulesWithMetadata } =
   systemMessageModule;
+
+const { execSyncMock } = vi.hoisted(() => ({ execSyncMock: vi.fn() }));
+vi.mock("child_process", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("child_process")>();
+  execSyncMock.mockImplementation(actual.execSync);
+  return { ...actual, execSync: execSyncMock };
+});
 
 // Mock the service container to avoid "No factory registered for service 'config'" error
 vi.mock("./services/ServiceContainer.js", () => ({
@@ -344,5 +352,13 @@ Rule 3: Third rule`;
       fs.rmSync(tmpHome, { recursive: true, force: true });
       fs.rmSync(tmpProject, { recursive: true, force: true });
     }
+  });
+});
+
+describe("git status startup probe", () => {
+  it("disables core.fsmonitor at module load", () => {
+    const ran = execSyncMock.mock.calls.map(([cmd]) => String(cmd));
+    expect(ran).toContain("git -c core.fsmonitor=false status --porcelain");
+    expect(ran).not.toContain("git status --porcelain");
   });
 });
