@@ -104,6 +104,7 @@ import SambaNova from "./SambaNova";
 import Scalattice from "./Scalattice";
 import Scaleway from "./Scaleway";
 import Selectel from "./Selectel";
+import Sidehop from "./Sidehop";
 import SiliconFlow from "./SiliconFlow";
 import SinoGate from "./SinoGate";
 import Spark from "./Spark";
@@ -238,6 +239,7 @@ export const LLMClasses = [
   TokenLab,
   Tokenmix,
   Clod,
+  Sidehop,
   Scaleway,
   Relace,
   Inception,

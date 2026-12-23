@@ -121,6 +121,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "chaselux",
   "fluence",
   "clod",
+  "sidehop",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -377,6 +378,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "gonkabroker",
   "fluence",
   "clod",
+  "sidehop",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {

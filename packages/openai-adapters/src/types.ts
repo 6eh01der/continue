@@ -103,6 +103,7 @@ export const OpenAIConfigSchema = BasePlusConfig.extend({
     z.literal("forge"),
     z.literal("chaselux"),
     z.literal("clod"),
+    z.literal("sidehop"),
     z.literal("ncompass"),
     z.literal("outrcore"),
     z.literal("relace"),
