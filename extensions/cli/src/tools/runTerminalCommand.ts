@@ -17,8 +17,7 @@ import { backgroundSignalManager } from "../util/backgroundSignalManager.js";
 import { emitBashToolEnded, emitBashToolStarted } from "../util/cli.js";
 import { getToolSpawnOptions } from "../util/processTree.js";
 import {
-  parseEnvNumber,
-  truncateOutputFromStart,
+  parseEnvNumber
 } from "../util/truncateOutput.js";
 
 import { Tool, ToolRunContext } from "./types.js";
@@ -238,7 +237,7 @@ function getShellCommand(command: string): { shell: string; args: string[] } {
         "-NoLogo",
         "-NoProfile",
         "-NonInteractive",
-        "-NoProfile", "-ExecutionPolicy",
+        "-ExecutionPolicy",
         "Bypass",
         "-Command",
         command,
@@ -552,7 +551,7 @@ IMPORTANT: To edit files, use Edit/MultiEdit tools instead of bash commands (sed
       // Resolve on process exit (not close). Detached/background grandchildren can
       // keep inherited stdio pipes open after the shell exits, which would otherwise
       // leave the tool call hanging forever on the "close" event.
-      child.on("exit", (code) => {
+      child.on("exit", (code, signal) => {
         exitCode = code;
         if (isResolved) return;
 
@@ -565,21 +564,9 @@ IMPORTANT: To edit files, use Edit/MultiEdit tools instead of bash commands (sed
             clearTimeout(timeoutId);
           }
 
-          backgroundSignalManager.removeListener(
-            "backgroundRequested",
-            moveToBackground,
-          );
-
-          // Reject on any non-zero exit code; include stderr or stdout
-          // for diagnostics. Previously this required stderr to be non-empty,
-          // which left the promise hanging on Windows when PowerShell flushed
-          // CommandNotFoundException to stdout instead of stderr (see #13273).
-          if (exitCode !== 0) {
-            const errorDetail =
-              stderr || stdout || `Process exited with code ${exitCode}`;
-            reject(`Error (exit code ${exitCode}): ${errorDetail}`);
-            return;
-          }
+          backgroundSignalManager.off("backgroundRequested", moveToBackground);
+          child.stdout?.removeListener("data", onStdout);
+          child.stderr?.removeListener("data", onStderr);
 
           // Track specific git operations only after successful execution
           if (exitCode === 0) {
@@ -592,16 +579,26 @@ IMPORTANT: To edit files, use Edit/MultiEdit tools instead of bash commands (sed
 
           let output = stdout;
           if (stderr) {
-            output = stdout + `\nStderr: ${stderr}`;
+            output =
+              exitCode !== 0 && !stdout
+                ? stderr
+                : stdout + `\nStderr: ${stderr}`;
           }
 
-          const truncationResult = truncateOutputFromStart(output, {
-            maxChars,
-            maxLines,
-          });
-          const finalOutput = truncationResult.wasTruncated
-            ? appendParallelLimitNote(truncationResult.output)
-            : truncationResult.output;
+          const finalOutput = formatTerminalResult(output);
+
+          // Keep the status outside the truncation budget so it cannot be lost.
+          if (exitCode !== 0) {
+            const status = signal ? `signal ${signal}` : `exit code ${exitCode ?? "unknown"}`;
+            if (stderr) {
+              reject(`Error (${status}): ${finalOutput}`);
+            } else {
+              // Some commands use nonzero exits for ordinary results (e.g. grep).
+              resolve(`${finalOutput}\nCommand finished with ${status}.`);
+            }
+            return;
+          }
+
           resolve(finalOutput);
         });
       });
