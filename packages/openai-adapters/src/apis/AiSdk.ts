@@ -56,6 +56,11 @@ const PROVIDER_MAP: Record<string, AiSdkProviderCreator> = {
       ...options,
       baseURL: options.baseURL ?? "https://app.manifest.build/v1/",
     }),
+  fluence: (options) =>
+    createOpenAI({
+      ...options,
+      baseURL: options.baseURL ?? "https://api.fluence.cloud/v1/",
+    }),
 };
 
 export class AiSdkApi implements BaseLlmApi {

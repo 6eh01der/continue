@@ -137,6 +137,7 @@
                       "customize/model-providers/more/gonkabroker",
                       "customize/model-providers/more/empiriolabs",
                       "customize/model-providers/more/forge",
+                      "customize/model-providers/more/fluence",
                       "customize/model-providers/more/groq",
                       "customize/model-providers/more/inferock",
                       "customize/model-providers/more/infer",

@@ -276,7 +276,8 @@ export function AddModelForm({ onDone }: AddModelFormProps) {
                     (apiKeyValue &&
                       apiKeyValue.length > 0 &&
                       selectedProvider.provider !== "ollama" &&
-                      selectedProvider.provider !== "openrouter") ||
+                      selectedProvider.provider !== "openrouter" &&
+                    selectedProvider.provider !== "fluence") ||
                     LOCAL_DYNAMIC_MODEL_PROVIDERS.includes(
                       selectedProvider.provider,
                     )

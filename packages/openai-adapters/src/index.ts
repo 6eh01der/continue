@@ -216,6 +216,8 @@ export function constructLlmApi(config: LLMConfig): BaseLlmApi | undefined {
       // of truth; fall back to the marketing root only so the type-system
       // is satisfied.
       return openAICompatible("https://api.auxen.ai/v1/", config);
+    case "fluence":
+      return openAICompatible("https://api.fluence.cloud/v1/", config);
     case "together":
       return openAICompatible("https://api.together.xyz/v1/", config);
     case "ncompass":
@@ -356,7 +358,7 @@ export {
   type Completion,
   type CompletionCreateParams,
   type CompletionCreateParamsNonStreaming,
-  type CompletionCreateParamsStreaming,
+  type CompletionCreateParamsStreaming
 } from "openai/resources/index";
 
 // export
@@ -364,7 +366,7 @@ export { AiSdkApi } from "./apis/AiSdk.js";
 export type { BaseLlmApi } from "./apis/base.js";
 export {
   PERPLEXITY_INTEGRATION_HEADER,
-  PERPLEXITY_INTEGRATION_HEADERS,
+  PERPLEXITY_INTEGRATION_HEADERS
 } from "./integrationHeaders.js";
 export type {
   AiSdkConfig,
@@ -373,21 +375,22 @@ export type {
   AskSageTool,
   AskSageToolCall,
   AskSageToolChoice,
-  LLMConfig,
+  LLMConfig
 } from "./types.js";
 
 export {
   addCacheControlToLastTwoUserMessages,
   getAnthropicErrorMessage,
   getAnthropicHeaders,
-  getAnthropicMediaTypeFromDataUrl,
+  getAnthropicMediaTypeFromDataUrl
 } from "./apis/AnthropicUtils.js";
 
 export {
   normalizeInferockApiBase,
-  sanitizeDaneRequestBody,
+  sanitizeDaneRequestBody
 } from "./apis/Inferock.js";
 export { OPENROUTER_HEADERS } from "./apis/OpenRouter.js";
 export { ORCAROUTER_HEADERS } from "./apis/OrcaRouter.js";
 export { isResponsesModel } from "./apis/openaiResponses.js";
 export { extractBase64FromDataUrl, parseDataUrl } from "./util/url.js";
+

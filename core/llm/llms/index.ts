@@ -45,6 +45,7 @@ import EdenAI from "./EdenAI";
 import Fantastico from "./Fantastico";
 import Fireworks from "./Fireworks";
 import Flowise from "./Flowise";
+import Fluence from "./Fluence";
 import Forge from "./Forge";
 import FunctionNetwork from "./FunctionNetwork";
 import FuturMix from "./FuturMix";
@@ -179,6 +180,7 @@ export const LLMClasses = [
   Groq,
   Fantastico,
   Fireworks,
+  Fluence,
   NCompass,
   Cloudflare,
   Deepseek,

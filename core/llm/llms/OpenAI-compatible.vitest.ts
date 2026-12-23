@@ -10,6 +10,7 @@ import Deepseek from "./Deepseek.js";
 import Docker from "./Docker.js";
 import Doubao from "./Doubao.js";
 import Fireworks from "./Fireworks.js";
+import Fluence from "./Fluence.js";
 import Gisoo from "./Gisoo.js";
 import GitGot from "./GitGot.js";
 import Groq from "./Groq.js";
@@ -579,4 +580,9 @@ createOpenAISubclassTests(Yandex, {
 createOpenAISubclassTests(Avian, {
   providerName: "avian",
   defaultApiBase: "https://api.avian.io/v1/",
+});
+
+createOpenAISubclassTests(Fluence, {
+  providerName: "fluence",
+  defaultApiBase: "https://api.fluence.cloud/v1/",
 });

@@ -8,6 +8,7 @@ import { Bedrock } from "./providers/bedrock.js";
 import { Chutes } from "./providers/chutes.js";
 import { Cohere } from "./providers/cohere.js";
 import { CometAPI } from "./providers/cometapi.js";
+import { Fluence } from "./providers/fluence.js";
 import { Forge } from "./providers/forge.js";
 import { Gemini } from "./providers/gemini.js";
 import { Inception } from "./providers/inception.js";
@@ -40,6 +41,7 @@ export const allModelProviders: ModelProvider[] = [
   Cohere,
   CometAPI,
   Forge,
+  Fluence,
   Inception,
   Inferock,
   MiniMax,
