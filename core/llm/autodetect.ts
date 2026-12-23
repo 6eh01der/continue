@@ -120,6 +120,7 @@ const PROVIDER_HANDLES_TEMPLATING: string[] = [
   "gonkabroker",
   "chaselux",
   "fluence",
+  "clod",
   // TODO add these, change to inverted logic so only the ones that need templating are hardcoded
   // Asksage.ts
   // Azure.ts
@@ -213,6 +214,7 @@ const PROVIDER_SUPPORTS_IMAGES: string[] = [
   "neurorouters",
   "abliteration",
   "fluence",
+  "clod",
 ];
 
 const MODEL_SUPPORTS_IMAGES: RegExp[] = [
@@ -374,6 +376,7 @@ const PARALLEL_PROVIDERS: string[] = [
   "abliteration",
   "gonkabroker",
   "fluence",
+  "clod",
 ];
 
 function llmCanGenerateInParallel(provider: string, model: string): boolean {

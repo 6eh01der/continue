@@ -29,6 +29,7 @@ import ChaseLux from "./ChaseLux";
 import CheaperInference from "./CheaperInference";
 import Chutes from "./Chutes";
 import ClawRouter from "./ClawRouter";
+import Clod from "./Clod";
 import Cloudflare from "./Cloudflare";
 import CloudRu from "./CloudRu";
 import Cohere from "./Cohere";
@@ -236,6 +237,7 @@ export const LLMClasses = [
   Scalattice,
   TokenLab,
   Tokenmix,
+  Clod,
   Scaleway,
   Relace,
   Inception,

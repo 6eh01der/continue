@@ -126,6 +126,7 @@
                       "customize/model-providers/more/aigateway",
                       "customize/model-providers/more/crusoe",
                       "customize/model-providers/more/manifest",
+                      "customize/model-providers/more/clod",
                       "customize/model-providers/more/deepseek",
                       "customize/model-providers/more/deepinfra",
                       "customize/model-providers/more/denizenblu",
