@@ -25,30 +25,17 @@ export function getRangeInString(content: string, range: Range): string {
 }
 
 export function intersection(a: Range, b: Range): Range | null {
-  const startLine = Math.max(a.start.line, b.start.line);
-  const endLine = Math.min(a.end.line, b.end.line);
+  const start = maxPosition(a.start, b.start);
+  const end = minPosition(a.end, b.end);
 
-  if (startLine > endLine) {
+  if (
+    start.line > end.line ||
+    (start.line === end.line && start.character > end.character)
+  ) {
     return null;
   }
 
-  const startCharacter = Math.max(
-    a.start.line === startLine ? a.start.character : 0,
-    b.start.line === startLine ? b.start.character : 0,
-  );
-  const endCharacter = Math.min(
-    a.end.line === endLine ? a.end.character : Infinity,
-    b.end.line === endLine ? b.end.character : Infinity,
-  );
-
-  if (startLine === endLine && startCharacter > endCharacter) {
-    return null;
-  }
-
-  return {
-    start: { line: startLine, character: startCharacter },
-    end: { line: endLine, character: endCharacter },
-  };
+  return { start, end };
 }
 
 export function union(a: Range, b: Range): Range {
