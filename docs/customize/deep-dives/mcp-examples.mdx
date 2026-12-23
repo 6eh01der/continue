@@ -1,6 +1,6 @@
 ---
 title: "Example MCP Servers"
-keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana, misarmail, misarblog, misarreach, email, blogging, sales, outreach, clickhouse-loom]
+keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana, misarmail, misarblog, misarreach, email, blogging, sales, outreach, clickhouse-loom, kling]
 ---
 
 Ready-to-use MCP server configurations for popular tools and services. Copy these into your `config.yaml` to get started.
@@ -366,6 +366,30 @@ mcpServers:
 ```
 
 For single-user local servers without auth headers or stdio clients via `mcp-remote`, see the [ClickHouse Loom MCP clients guide](https://loom.clickhouse.com/docs/features/integrations/mcp-clients).
+
+## Kling AI
+
+Generate AI videos (**Kling 4.5 Preview**, Image-to-Video, Omni-Reference, Motion Control), images (Image 4.0), and reusable Elements via the official **Kling AI Remote MCP** servers using Streamable HTTP and OAuth 2.1 (PKCE + Dynamic Client Registration, zero API key setup).
+
+**Global (`kling.ai`)**:
+
+```yaml
+mcpServers:
+  - name: Kling AI
+    type: streamable-http
+    url: https://kling.ai/mcp/plugin
+```
+
+**China Mainland (`klingai.com`)**:
+
+```yaml
+mcpServers:
+  - name: Kling AI (China)
+    type: streamable-http
+    url: https://klingai.com/mcp/plugin
+```
+
+See also: [Kling AI Global MCP Guide](https://kling.ai/app/mcp/guide) · [China Mainland Guide](https://klingai.com/app/mcp/guide)
 
 ## Other guides
 
