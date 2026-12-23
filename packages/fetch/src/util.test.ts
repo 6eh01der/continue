@@ -114,6 +114,7 @@ test("patternMatchesHostname with domain suffix", () => {
   expect(patternMatchesHostname("example.com", ".example.com")).toBe(true);
   expect(patternMatchesHostname("badexample.com", ".example.com")).toBe(false);
   expect(patternMatchesHostname("different.com", ".example.com")).toBe(false);
+  expect(patternMatchesHostname("notexample.com", ".example.com")).toBe(false);
 });
 
 test("patternMatchesHostname with case insensitivity", () => {
@@ -199,6 +200,7 @@ test("shouldBypassProxy works with domain suffix", () => {
   expect(shouldBypassProxy("example.com", undefined)).toBe(true);
   expect(shouldBypassProxy("badexample.com", undefined)).toBe(false);
   expect(shouldBypassProxy("different.com", undefined)).toBe(false);
+  expect(shouldBypassProxy("notexample.com", undefined)).toBe(false);
 });
 
 test("shouldBypassProxy handles multiple entries with different patterns", () => {
