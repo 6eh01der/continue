@@ -214,7 +214,8 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
       return;
     }
 
-    const connectionPromise = Promise.race([
+    let connectionPromise: Promise<unknown> | null = null;
+    connectionPromise = Promise.race([
       // If aborted by a refresh or other, cancel and don't do anything
       new Promise((resolve) => {
         externalSignal.addEventListener("abort", () => {
@@ -400,7 +401,8 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
                 } catch (e) {
                   // Templates are optional: servers can advertise resources without serving this method
                   const isUnsupported =
-                    e instanceof McpError && e.code === ErrorCode.MethodNotFound;
+                    e instanceof McpError &&
+                    e.code === ErrorCode.MethodNotFound;
                   if (!isUnsupported) {
                     let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
                     if (e instanceof Error) {
