@@ -147,6 +147,7 @@
                       "customize/model-providers/more/inferenceapis",
                       "customize/model-providers/more/litellm",
                       "customize/model-providers/more/kunavo",
+                      "customize/model-providers/more/hefu",
                       "customize/model-providers/more/llamacpp",
                       "customize/model-providers/more/llamastack",
                       "customize/model-providers/more/llamay",
