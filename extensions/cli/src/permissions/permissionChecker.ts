@@ -70,7 +70,7 @@ export function matchesToolPattern(
         const escaped = commandPattern.replace(/[.+^${}()|[\]\\]/g, "\\$&");
         // Convert * and ? to their regex equivalents
         const regexPattern = escaped.replace(/\*/g, ".*").replace(/\?/g, ".");
-        const regex = new RegExp(`^${regexPattern}$`);
+        const regex = new RegExp(`^${regexPattern}$`, "s");
         return regex.test(command);
       }
 
@@ -108,12 +108,12 @@ function toPosixPath(value: string): string {
   return path.sep === "/" ? value : value.split(path.sep).join("/");
 }
 
-function globToRegExp(pattern: string): RegExp {
+function globToRegExp(pattern: string, flags = ""): RegExp {
   // Escape all regex metacharacters except * and ?
   const escaped = pattern.replace(/[.+^${}()|[\]\\]/g, "\\$&");
   // Convert * and ? to their regex equivalents
   const regexPattern = escaped.replace(/\*/g, ".*").replace(/\?/g, ".");
-  return new RegExp(`^${regexPattern}$`);
+  return new RegExp(`^${regexPattern}$`, flags);
 }
 
 /**
@@ -219,7 +219,7 @@ export function matchesArguments(
 
       // Convert argValue to string for pattern matching
       const stringValue = String(argValue ?? "");
-      const regex = globToRegExp(pattern);
+      const regex = globToRegExp(pattern, "s");
 
       if (!regex.test(stringValue)) {
         return false;
