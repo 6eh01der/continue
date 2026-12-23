@@ -202,9 +202,9 @@ function calculateOpenAICost(
 
   // Define pricing per million tokens (MTok) by model family prefix
   const pricing: Record<string, { input: number; output: number }> = {
-    // GPT-4.1 models (must be listed so they don't fall back to base GPT-4)
-    "gpt-4.1-nano": { input: 0.1, output: 0.4 },
+    // GPT-4.1 models (most specific first)
     "gpt-4.1-mini": { input: 0.4, output: 1.6 },
+    "gpt-4.1-nano": { input: 0.1, output: 0.4 },
     "gpt-4.1": { input: 2, output: 8 },
 
     // GPT-4o models (most specific first)
