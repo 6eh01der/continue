@@ -1,6 +1,6 @@
 ---
 title: "Example MCP Servers"
-keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana, misarmail, misarblog, misarreach, email, blogging, sales, outreach]
+keywords: [mcp, integrations, sentry, slack, linear, posthog, supabase, netlify, atlassian, github, sanity, snyk, dlt, chrome-devtools, deja-vu, ace-music, suno, seedance, happyhorse, gpt-image, nano-banana, misarmail, misarblog, misarreach, email, blogging, sales, outreach, clickhouse-loom]
 ---
 
 Ready-to-use MCP server configurations for popular tools and services. Copy these into your `config.yaml` to get started.
@@ -350,6 +350,22 @@ mcpServers:
 ```
 
 Get your API key at [reach.misar.io/settings/api-keys](https://reach.misar.io/settings/api-keys).
+
+## ClickHouse Loom
+
+[ClickHouse Loom](https://github.com/ClickHouse/loom) is an open-source, self-hosted context plane for coding agents — linking shared memory, code index, and documents on one server so lessons follow your code and get flagged when it changes.
+
+```yaml
+mcpServers:
+  - name: ClickHouse Loom
+    type: streamable-http
+    url: https://<your-loom-host>/mcp?toolset=coding
+    requestOptions:
+      headers:
+        Authorization: Bearer ${{ secrets.LOOM_TOKEN }}
+```
+
+For single-user local servers without auth headers or stdio clients via `mcp-remote`, see the [ClickHouse Loom MCP clients guide](https://loom.clickhouse.com/docs/features/integrations/mcp-clients).
 
 ## Other guides
 
