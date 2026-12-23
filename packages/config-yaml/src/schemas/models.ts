@@ -72,6 +72,7 @@ export const completionOptionsSchema = z.object({
   reasoningBudgetTokens: z.number().optional(),
   thinking: thinkingConfigSchema.optional(),
   output_config: outputConfigSchema.optional(),
+  sendReasoningContent: z.boolean().optional(),
   promptCaching: z.boolean().optional(),
   stream: z.boolean().optional(),
   keepAlive: z.number().optional(),

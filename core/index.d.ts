@@ -1232,6 +1232,8 @@ export interface BaseCompletionOptions {
   output_config?: {
     effort?: "low" | "medium" | "high";
   };
+  /** Send prior thinking content back as reasoning_content on assistant messages. */
+  sendReasoningContent?: boolean;
   promptCaching?: boolean;
 }
 
