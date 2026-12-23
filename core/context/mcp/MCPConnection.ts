@@ -88,7 +88,7 @@ class MCPConnection {
     public extras?: MCPExtras,
   ) {
     // Don't construct transport in constructor to avoid blocking
-    this.transport = null; // Will be set in connectClient
+    this.transport = null; // Will be set in connectClient once the connection succeeds
 
     this.client = new Client(
       {
@@ -124,9 +124,7 @@ class MCPConnection {
       await this.client.close();
     } finally {
       try {
-        if (transport && typeof transport.close === "function") {
-          await transport.close();
-        }
+        await this.closeTransportSafely(transport);
       } finally {
         this.status = disable ? "disabled" : "not-connected";
       }
@@ -146,7 +144,6 @@ class MCPConnection {
       isProtectedResource: this.isProtectedResource,
     };
   }
-
   async connectClient(forceRefresh: boolean, externalSignal: AbortSignal) {
     if (this.status === "disabled") {
       return;
@@ -175,7 +172,6 @@ class MCPConnection {
 
     this.abortController.abort();
     this.abortController = new AbortController();
-    const internalSignal = this.abortController.signal;
 
     // currently support oauth for sse transports only
     if (this.options.type === "sse") {
@@ -214,168 +210,251 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
       );
     }
 
-    if (externalSignal.aborted || internalSignal.aborted) {
+    if (externalSignal.aborted || this.abortController.signal.aborted) {
       return;
     }
 
-    const timeoutController = new AbortController();
-    let pendingTransport: Transport | null = null;
-    let onExternalAbort: (() => void) | undefined;
-    let onInternalAbort: (() => void) | undefined;
-    let onTimeoutAbort: (() => void) | undefined;
-    let connectionTimeout: ReturnType<typeof setTimeout> | undefined;
-
-    const isAborted = () => externalSignal.aborted || internalSignal.aborted;
-    const isCancelled = () => isAborted() || timeoutController.signal.aborted;
-
-    const closePendingTransport = () => {
-      const transport = pendingTransport;
-      pendingTransport = null;
-      return this.closeTransportSafely(transport);
-    };
-
-    const clearConnectionTimeout = () => {
-      if (connectionTimeout !== undefined) {
-        clearTimeout(connectionTimeout);
-        connectionTimeout = undefined;
-      }
-    };
-
-    const cleanupListeners = () => {
-      if (onExternalAbort) {
-        externalSignal.removeEventListener("abort", onExternalAbort);
-        onExternalAbort = undefined;
-      }
-      if (onInternalAbort) {
-        internalSignal.removeEventListener("abort", onInternalAbort);
-        onInternalAbort = undefined;
-      }
-      if (onTimeoutAbort) {
-        timeoutController.signal.removeEventListener("abort", onTimeoutAbort);
-        onTimeoutAbort = undefined;
-      }
-      clearConnectionTimeout();
-    };
-
-    const connectTransport = async (
-      transport: Transport,
-      retryOnStdioAlreadyStarted = false,
-    ): Promise<boolean> => {
-      if (isCancelled()) {
-        void this.closeTransportSafely(transport);
-        return false;
-      }
-
-      pendingTransport = transport;
-      try {
-        await this.client.connect(transport, {});
-      } catch (error) {
-        if (isCancelled()) {
-          void closePendingTransport();
-          return false;
-        }
-        // Allow the case where for whatever reason is already connected
-        if (
-          retryOnStdioAlreadyStarted &&
-          error instanceof Error &&
-          error.message.startsWith("StdioClientTransport already started")
-        ) {
-          await this.client.close();
-          if (isCancelled()) {
-            void closePendingTransport();
-            return false;
-          }
-          try {
-            await this.client.connect(transport);
-          } catch (retryError) {
-            if (isCancelled()) {
-              void closePendingTransport();
-              return false;
-            }
-            await closePendingTransport();
-            throw retryError;
-          }
-        } else {
-          await closePendingTransport();
-          throw error;
-        }
-      }
-
-      if (isCancelled()) {
-        void closePendingTransport();
-        return false;
-      }
-
-      this.transport = transport;
-      pendingTransport = null;
-      return true;
-    };
-
     const connectionPromise = Promise.race([
       // If aborted by a refresh or other, cancel and don't do anything
-      new Promise<void>((resolve) => {
-        onExternalAbort = () => {
-          clearConnectionTimeout();
-          void closePendingTransport();
+      new Promise((resolve) => {
+        externalSignal.addEventListener("abort", () => {
           resolve(undefined);
-        };
-        externalSignal.addEventListener("abort", onExternalAbort, {
-          once: true,
         });
       }),
-      new Promise<void>((resolve) => {
-        onInternalAbort = () => {
-          clearConnectionTimeout();
-          void closePendingTransport();
+      new Promise((resolve) => {
+        this.abortController.signal.addEventListener("abort", () => {
           resolve(undefined);
-        };
-        internalSignal.addEventListener("abort", onInternalAbort, {
-          once: true,
         });
       }),
       (async () => {
-        connectionTimeout = setTimeout(
+        const timeoutController = new AbortController();
+        const connectionTimeout = setTimeout(
           () => timeoutController.abort(),
           this.options.timeout ?? DEFAULT_MCP_TIMEOUT,
         );
 
+        // Capture the controller of this attempt; this.abortController can be
+        // replaced by a newer connection attempt while this one is in flight.
+        const abortSignal = this.abortController.signal;
+
+        // A transport that is being connected but has not been assigned to
+        // this.transport yet. It must be closed if the connection is aborted,
+        // times out, or fails, otherwise stdio child processes and sockets leak.
+        let pendingTransport: Transport | null = null;
+
+        const closePendingTransport = async () => {
+          const transport = pendingTransport;
+          pendingTransport = null;
+          if (transport && transport !== this.transport) {
+            await this.closeTransportSafely(transport);
+          }
+        };
+
+        const isAborted = () =>
+          externalSignal.aborted ||
+          abortSignal.aborted ||
+          timeoutController.signal.aborted;
+
+        const onAbort = () => {
+          void closePendingTransport();
+        };
+        externalSignal.addEventListener("abort", onAbort, { once: true });
+        abortSignal.addEventListener("abort", onAbort, { once: true });
+        timeoutController.signal.addEventListener("abort", onAbort, {
+          once: true,
+        });
+
+        // Connects a transport and only promotes it to this.transport when the
+        // connection succeeded and was not aborted in the meantime.
+        const connectTransport = async (transport: Transport) => {
+          pendingTransport = transport;
+          if (isAborted()) {
+            await closePendingTransport();
+            return false;
+          }
+          await this.client.connect(transport, {});
+          if (isAborted()) {
+            await closePendingTransport();
+            return false;
+          }
+          this.transport = transport;
+          pendingTransport = null;
+          return true;
+        };
+
         try {
           await Promise.race([
-            new Promise<never>((_, reject) => {
-              onTimeoutAbort = () => {
-                void closePendingTransport();
+            new Promise((_, reject) => {
+              timeoutController.signal.addEventListener("abort", () => {
                 reject(new Error("Connection timed out"));
-              };
-              timeoutController.signal.addEventListener(
-                "abort",
-                onTimeoutAbort,
-                { once: true },
-              );
+              });
             }),
             (async () => {
-              const connected = await this.establishTransport(
-                connectTransport,
-                isCancelled,
-              );
-              if (!connected || isCancelled()) {
-                return;
+              if ("command" in this.options) {
+                // STDIO: no need to check type, just if command is present
+                const transport = await this.constructStdioTransport(
+                  this.options,
+                );
+                try {
+                  if (!(await connectTransport(transport))) {
+                    return;
+                  }
+                } catch (error) {
+                  // Allow the case where for whatever reason is already connected
+                  if (
+                    error instanceof Error &&
+                    error.message.startsWith(
+                      "StdioClientTransport already started",
+                    )
+                  ) {
+                    await this.client.close();
+                    if (!(await connectTransport(transport))) {
+                      return;
+                    }
+                  } else {
+                    throw error;
+                  }
+                }
+              } else {
+                // SSE/HTTP: if type isn't explicit: try http and fall back to sse
+                if (this.options.type === "sse") {
+                  const transport = this.constructSseTransport(this.options);
+                  if (!(await connectTransport(transport))) {
+                    return;
+                  }
+                } else if (this.options.type === "streamable-http") {
+                  const transport = this.constructHttpTransport(this.options);
+                  if (!(await connectTransport(transport))) {
+                    return;
+                  }
+                } else if (this.options.type === "websocket") {
+                  const transport = this.constructWebsocketTransport(
+                    this.options,
+                  );
+                  if (!(await connectTransport(transport))) {
+                    return;
+                  }
+                } else if (this.options.type) {
+                  throw new Error(
+                    `Unsupported transport type: ${this.options.type}`,
+                  );
+                } else {
+                  try {
+                    const transport = this.constructHttpTransport({
+                      ...this.options,
+                      type: "streamable-http",
+                    });
+                    if (!(await connectTransport(transport))) {
+                      return;
+                    }
+                  } catch (e) {
+                    await closePendingTransport();
+                    try {
+                      const transport = this.constructSseTransport({
+                        ...this.options,
+                        type: "sse",
+                      });
+                      if (!(await connectTransport(transport))) {
+                        return;
+                      }
+                    } catch (e) {
+                      throw new Error(
+                        `MCP config with URL and no type specified failed both SSE and HTTP connection: ${e instanceof Error ? e.message : String(e)}`,
+                      );
+                    }
+                  }
+                }
               }
 
-              await this.loadServerCapabilities(
-                timeoutController.signal,
-                isCancelled,
-              );
+              // TODO register server notification handlers
+              // this.client.transport?.onmessage(msg => console.log())
+              // this.client.setNotificationHandler(, notification => {
+              //   console.log(notification)
+              // })
+              const capabilities = this.client.getServerCapabilities();
 
-              if (isCancelled()) {
-                return;
+              // Resources <-> Context Provider
+              if (capabilities?.resources) {
+                try {
+                  const { resources } = await this.client.listResources(
+                    {},
+                    { signal: timeoutController.signal },
+                  );
+                  this.resources = resources;
+                } catch (e) {
+                  let errorMessage = `Error loading resources for MCP Server ${this.options.name}`;
+                  if (e instanceof Error) {
+                    errorMessage += `: ${e.message}`;
+                  }
+                  this.errors.push(errorMessage);
+                }
+
+                // Resource templates
+                try {
+                  const { resourceTemplates } =
+                    await this.client.listResourceTemplates(
+                      {},
+                      { signal: timeoutController.signal },
+                    );
+                  this.resourceTemplates = resourceTemplates;
+                } catch (e) {
+                  // Templates are optional: servers can advertise resources without serving this method
+                  const isUnsupported =
+                    e instanceof McpError && e.code === ErrorCode.MethodNotFound;
+                  if (!isUnsupported) {
+                    let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
+                    if (e instanceof Error) {
+                      errorMessage += `: ${e.message}`;
+                    }
+                    this.errors.push(errorMessage);
+                  }
+                }
               }
 
+              // Tools <-> Tools
+              if (capabilities?.tools) {
+                try {
+                  const { tools } = await this.client.listTools(
+                    {},
+                    { signal: timeoutController.signal },
+                  );
+                  this.tools = tools;
+                } catch (e) {
+                  let errorMessage = `Error loading tools for MCP Server ${this.options.name}`;
+                  if (e instanceof Error) {
+                    errorMessage += `: ${e.message}`;
+                  }
+                  this.errors.push(errorMessage);
+                }
+              }
+
+              // Prompts <-> Slash commands
+              if (capabilities?.prompts) {
+                try {
+                  const { prompts } = await this.client.listPrompts(
+                    {},
+                    { signal: timeoutController.signal },
+                  );
+                  this.prompts = prompts;
+                } catch (e) {
+                  let errorMessage = `Error loading prompts for MCP Server ${this.options.name}`;
+                  if (e instanceof Error) {
+                    errorMessage += `: ${e.message}`;
+                  }
+                  this.errors.push(errorMessage);
+                }
+              }
+
+              if (isAborted()) {
+                return;
+              }
               this.status = "connected";
             })(),
           ]);
         } catch (error) {
-          void closePendingTransport();
-          if (isAborted()) {
+          // Don't report an error for an attempt that was aborted: a newer
+          // connection attempt may already be in progress.
+          if (externalSignal.aborted || abortSignal.aborted) {
             return;
           }
 
@@ -422,196 +501,20 @@ Org-level secrets can only be used for MCP by Background Agents (https://continu
           this.status = "error";
           this.errors.push(errorMessage);
         } finally {
-          clearConnectionTimeout();
+          externalSignal.removeEventListener("abort", onAbort);
+          abortSignal.removeEventListener("abort", onAbort);
+          timeoutController.signal.removeEventListener("abort", onAbort);
+          await closePendingTransport();
+          if (this.connectionPromise === connectionPromise) {
+            this.connectionPromise = null;
+          }
+          clearTimeout(connectionTimeout);
         }
       })(),
-    ]).finally(() => {
-      cleanupListeners();
-      if (this.connectionPromise === connectionPromise) {
-        this.connectionPromise = null;
-      }
-    });
+    ]);
 
     this.connectionPromise = connectionPromise;
     await connectionPromise;
-  }
-
-  private async establishTransport(
-    connectTransport: (
-      transport: Transport,
-      retryOnStdioAlreadyStarted?: boolean,
-    ) => Promise<boolean>,
-    isCancelled: () => boolean,
-  ): Promise<boolean> {
-    if ("command" in this.options) {
-      // STDIO: no need to check type, just if command is present
-      const transport = await this.constructStdioTransport(this.options);
-      return await connectTransport(transport, true);
-    }
-
-    if (isCancelled()) {
-      return false;
-    }
-
-    // SSE/HTTP: if type isn't explicit: try http and fall back to sse
-    if (this.options.type === "sse") {
-      const transport = this.constructSseTransport(this.options);
-      return await connectTransport(transport);
-    } else if (this.options.type === "streamable-http") {
-      const transport = this.constructHttpTransport(this.options);
-      return await connectTransport(transport);
-    } else if (this.options.type === "websocket") {
-      const transport = this.constructWebsocketTransport(this.options);
-      return await connectTransport(transport);
-    } else if (this.options.type) {
-      throw new Error(`Unsupported transport type: ${this.options.type}`);
-    }
-
-    try {
-      const transport = this.constructHttpTransport({
-        ...this.options,
-        type: "streamable-http",
-      });
-      return await connectTransport(transport);
-    } catch {
-      if (isCancelled()) {
-        return false;
-      }
-      try {
-        const transport = this.constructSseTransport({
-          ...this.options,
-          type: "sse",
-        });
-        return await connectTransport(transport);
-      } catch (e) {
-        if (isCancelled()) {
-          return false;
-        }
-        throw new Error(
-          `MCP config with URL and no type specified failed both SSE and HTTP connection: ${e instanceof Error ? e.message : String(e)}`,
-        );
-      }
-    }
-  }
-
-  private async loadServerCapabilities(
-    timeoutSignal: AbortSignal,
-    isCancelled: () => boolean,
-  ): Promise<void> {
-    // TODO register server notification handlers
-    // this.client.transport?.onmessage(msg => console.log())
-    // this.client.setNotificationHandler(, notification => {
-    //   console.log(notification)
-    // })
-    const capabilities = this.client.getServerCapabilities();
-
-    // Resources <—> Context Provider
-    if (capabilities?.resources) {
-      if (isCancelled()) {
-        return;
-      }
-      try {
-        const { resources } = await this.client.listResources(
-          {},
-          { signal: timeoutSignal },
-        );
-        if (isCancelled()) {
-          return;
-        }
-        this.resources = resources;
-      } catch (e) {
-        if (isCancelled()) {
-          return;
-        }
-        let errorMessage = `Error loading resources for MCP Server ${this.options.name}`;
-        if (e instanceof Error) {
-          errorMessage += `: ${e.message}`;
-        }
-        this.errors.push(errorMessage);
-      }
-
-      // Resource templates
-      if (isCancelled()) {
-        return;
-      }
-      try {
-        const { resourceTemplates } = await this.client.listResourceTemplates(
-          {},
-          { signal: timeoutSignal },
-        );
-        if (isCancelled()) {
-          return;
-        }
-
-        this.resourceTemplates = resourceTemplates;
-      } catch (e) {
-        if (isCancelled()) {
-          return;
-        }
-        // Templates are optional: servers can advertise resources without serving this method
-        const isUnsupported =
-          e instanceof McpError && e.code === ErrorCode.MethodNotFound;
-        if (!isUnsupported) {
-          let errorMessage = `Error loading resource templates for MCP Server ${this.options.name}`;
-          if (e instanceof Error) {
-            errorMessage += `: ${e.message}`;
-          }
-          this.errors.push(errorMessage);
-        }
-      }
-    }
-
-    // Tools <—> Tools
-    if (capabilities?.tools) {
-      if (isCancelled()) {
-        return;
-      }
-      try {
-        const { tools } = await this.client.listTools(
-          {},
-          { signal: timeoutSignal },
-        );
-        if (isCancelled()) {
-          return;
-        }
-        this.tools = tools;
-      } catch (e) {
-        if (isCancelled()) {
-          return;
-        }
-        let errorMessage = `Error loading tools for MCP Server ${this.options.name}`;
-        if (e instanceof Error) {
-          errorMessage += `: ${e.message}`;
-        }
-        this.errors.push(errorMessage);
-      }
-    }
-
-    // Prompts <—> Slash commands
-    if (capabilities?.prompts) {
-      if (isCancelled()) {
-        return;
-      }
-      try {
-        const { prompts } = await this.client.listPrompts(
-          {},
-          { signal: timeoutSignal },
-        );
-        if (isCancelled()) {
-          return;
-        }
-        this.prompts = prompts;
-      } catch (e) {
-        if (isCancelled()) {
-          return;
-        }
-        let errorMessage = `Error loading prompts for MCP Server ${this.options.name}`;
-        if (e instanceof Error) {
-          errorMessage += `: ${e.message}`;
-        }
-        this.errors.push(errorMessage);
-      }
-    }
   }
 
   /**
