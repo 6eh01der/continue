@@ -1,5 +1,5 @@
 import { fetchwithRequestOptions } from "@continuedev/fetch";
-
+import { getAnthropicHeaders } from "@continuedev/openai-adapters";
 import type { RequestOptions } from "../index.js";
 import { LLMClasses, llmFromProviderAndOptions } from "./llms/index.js";
 
@@ -171,10 +171,7 @@ async function fetchAnthropicModels(
   const response = await fetchwithRequestOptions(
     "https://api.anthropic.com/v1/models?limit=100",
     {
-      headers: {
-        "x-api-key": apiKey ?? "",
-        "anthropic-version": "2023-06-01",
-      },
+      headers: getAnthropicHeaders(apiKey ?? "", false),
     },
     requestOptions,
   );
