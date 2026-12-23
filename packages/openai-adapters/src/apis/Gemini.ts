@@ -1,5 +1,4 @@
 // IMPORTANT: Import nativeFetch FIRST to preserve native fetch before any pollution
-import { withNativeFetch } from "../util/nativeFetch.js";
 import { GoogleGenAI } from "@google/genai";
 import { OpenAI } from "openai/index";
 import {
@@ -17,6 +16,7 @@ import {
   EmbeddingCreateParams,
   Model,
 } from "openai/resources/index";
+import { withNativeFetch } from "../util/nativeFetch.js";
 
 import { v4 as uuidv4 } from "uuid";
 import { GeminiConfig } from "../types.js";
@@ -516,10 +516,12 @@ export class GeminiApi implements BaseLlmApi {
       },
     );
 
-    const data = (await response.json()) as any;
+    const { embeddings } = (await response.json()) as {
+      embeddings: { values: number[] }[];
+    };
     return embedding({
       model: body.model,
-      data: data.embeddings.map((embedding: any) => embedding.values),
+      data: embeddings.map(({ values }) => values),
     });
   }
 

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { GeminiApi } from "./Gemini.js";
+import * as util from "../util.js";
 
 // Mock the fetch package so the embeddings test can stub the HTTP response.
 vi.mock("@continuedev/fetch", async () => {
@@ -15,6 +16,30 @@ describe("GeminiApi", () => {
   const api = new GeminiApi({
     provider: "gemini",
     apiKey: "test-key",
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("preserves batch embedding order and defaults missing usage to zero", async () => {
+    const response = Response.json({
+      embeddings: [{ values: [0.1, 0.2] }, { values: [0.3, 0.4] }],
+    });
+    vi.spyOn(util, "customFetch").mockReturnValue(
+      vi.fn().mockResolvedValue(response),
+    );
+
+    const result = await api.embed({
+      model: "models/gemini-embedding-001",
+      input: ["first", "second"],
+    });
+
+    expect(result.data).toEqual([
+      { object: "embedding", index: 0, embedding: [0.1, 0.2] },
+      { object: "embedding", index: 1, embedding: [0.3, 0.4] },
+    ]);
+    expect(result.usage).toEqual({ prompt_tokens: 0, total_tokens: 0 });
   });
 
   describe("_convertBody merges consecutive same-role messages", () => {
